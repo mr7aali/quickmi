@@ -5,7 +5,6 @@ erDiagram
         string role
         string full_name
         string phone
-        string email
         boolean is_verified
         boolean is_blocked
         timestamp created_at
