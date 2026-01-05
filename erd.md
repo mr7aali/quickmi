@@ -1,5 +1,3 @@
-````mermaid
-erDiagram
 ```mermaid
 erDiagram
     USERS {
@@ -149,10 +147,4 @@ erDiagram
     ORDERS ||--o{ RATINGS : generates
     USERS ||--o{ RATINGS : gives
     USERS ||--o{ RATINGS : receives
-````
-
-...
-
-```
-
 ```
