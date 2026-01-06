@@ -1,11 +1,8 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-// import { PrismaClient } from '@prisma/client';
 import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from 'src/generated/prisma/client';
-// import { PrismaClient } from './../../generated/prisma/client';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class PrismaService
@@ -13,28 +10,25 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   constructor() {
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    const pool = new Pool({
+      connectionString: ConfigService.get<string>('DATABASE_URL') as string,
+    });
     const adapter = new PrismaPg(pool);
     super({ adapter });
   }
 
   async onModuleInit() {
-    await this.$connect();
+    try {
+      await this.$connect();
+      // 🔍 Connection test
+      await this.$queryRaw`SELECT 1`;
+
+      console.log('✅ Prisma connected to PostgreSQL successfully');
+    } catch (error) {
+      console.error('❌ Prisma failed to connect to PostgreSQL', error);
+      throw error;
+    }
   }
-
-  //   async onModuleInit() {
-  //     try {
-  //       await this.$connect();
-
-  //       // 🔍 Connection test
-  //       await this.$queryRaw`SELECT 1`;
-
-  //       console.log('✅ Prisma connected to PostgreSQL successfully');
-  //     } catch (error) {
-  //       console.error('❌ Prisma failed to connect to PostgreSQL', error);
-  //       throw error;
-  //     }
-  //   }
 
   async onModuleDestroy() {
     console.log('disconnect the database');
