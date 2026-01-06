@@ -1,26 +1,27 @@
-import { Module } from "@nestjs/common"
-import { AppController } from "./app.controller"
-import { AppService } from "./app.service"
-import { PrismaModule } from "./prisma/prisma.module"
-import { ConfigModule } from "@nestjs/config"
-import { UsersModule } from "./users/users.module"
-import { OrdersModule } from "./orders/orders.module"
-import { RidersModule } from "./riders/riders.module"
-import { MerchantsModule } from "./merchants/merchants.module"
-import { WalletsModule } from "./wallets/wallets.module"
-import { TrackingModule } from "./tracking/tracking.module"
-import { ChatModule } from "./chat/chat.module"
-import { VerificationModule } from "./verification/verification.module"
-import { RestrictionsModule } from "./restrictions/restrictions.module"
-import { NotificationsModule } from "./notifications/notifications.module"
-import { RatingsModule } from "./ratings/ratings.module"
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { PrismaModule } from './prisma/prisma.module';
+import { ConfigModule } from '@nestjs/config';
+import { UsersModule } from './users/users.module';
+import { OrdersModule } from './orders/orders.module';
+import { RidersModule } from './riders/riders.module';
+import { MerchantsModule } from './merchants/merchants.module';
+import { WalletsModule } from './wallets/wallets.module';
+import { TrackingModule } from './tracking/tracking.module';
+import { ChatModule } from './chat/chat.module';
+import { VerificationModule } from './verification/verification.module';
+import { RestrictionsModule } from './restrictions/restrictions.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { RatingsModule } from './ratings/ratings.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
     PrismaModule,
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ".env",
+      envFilePath: '.env',
     }),
     UsersModule,
     OrdersModule,
@@ -33,6 +34,7 @@ import { RatingsModule } from "./ratings/ratings.module"
     RestrictionsModule,
     NotificationsModule,
     RatingsModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],

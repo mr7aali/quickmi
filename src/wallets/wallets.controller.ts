@@ -31,6 +31,7 @@ export class WalletsController {
 
   @Get('transactions')
   getTransactionHistory(@CurrentUser() user: JwtPayload) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return this.walletsService.getTransactionHistory(user.sub);
   }
 

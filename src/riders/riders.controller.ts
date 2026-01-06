@@ -1,12 +1,22 @@
+// import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Controller, Get, Post, Patch, Param, Body } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Param,
+  Body,
+  UseGuards,
+} from '@nestjs/common';
 import { RidersService } from './riders.service';
 import { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
 import { UpdateRiderProfileDto } from './dto/update-rider-profile.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 
-// @UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard)
 @Controller('riders')
 export class RidersController {
   constructor(private readonly ridersService: RidersService) {}
@@ -16,6 +26,7 @@ export class RidersController {
     @CurrentUser() user: any,
     @Body() createDto: CreateRiderProfileDto,
   ) {
+    console.log(user);
     return this.ridersService.createProfile(user.sub, createDto);
   }
 
