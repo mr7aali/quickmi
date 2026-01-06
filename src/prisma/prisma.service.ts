@@ -4,7 +4,8 @@ import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 // import { PrismaClient } from '@prisma/client';
 import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from './../../generated/prisma/client';
+import { PrismaClient } from 'src/generated/prisma/client';
+// import { PrismaClient } from './../../generated/prisma/client';
 
 @Injectable()
 export class PrismaService
@@ -18,12 +19,25 @@ export class PrismaService
   }
 
   async onModuleInit() {
-    console.log('init the prisma');
     await this.$connect();
   }
 
+  //   async onModuleInit() {
+  //     try {
+  //       await this.$connect();
+
+  //       // 🔍 Connection test
+  //       await this.$queryRaw`SELECT 1`;
+
+  //       console.log('✅ Prisma connected to PostgreSQL successfully');
+  //     } catch (error) {
+  //       console.error('❌ Prisma failed to connect to PostgreSQL', error);
+  //       throw error;
+  //     }
+  //   }
+
   async onModuleDestroy() {
-    console.log('disconnect the prisma');
+    console.log('disconnect the database');
     await this.$disconnect();
   }
 }
