@@ -4,6 +4,7 @@ import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { ValidationPipe } from '@nestjs/common';
+import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 // import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
@@ -17,6 +18,8 @@ async function bootstrap() {
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
+
+  app.useGlobalInterceptors(new ResponseInterceptor());
 
   // Register global exception filter
   app.useGlobalFilters(new AllExceptionsFilter());

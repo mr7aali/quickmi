@@ -28,12 +28,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
         : 'Internal server error';
 
     const errorResponse = {
+      success: false,
       statusCode: status,
       timestamp: new Date().toISOString(),
       path: request.url,
       method: request.method,
       message,
-      exception,
+      err: exception,
     };
 
     // Log the error for debugging
