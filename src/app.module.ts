@@ -1,18 +1,38 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { PrismaModule } from './prisma/prisma.module';
-import { ConfigModule } from '@nestjs/config';
-import { UsersModule } from './users/users.module';
+import { Module } from "@nestjs/common"
+import { AppController } from "./app.controller"
+import { AppService } from "./app.service"
+import { PrismaModule } from "./prisma/prisma.module"
+import { ConfigModule } from "@nestjs/config"
+import { UsersModule } from "./users/users.module"
+import { OrdersModule } from "./orders/orders.module"
+import { RidersModule } from "./riders/riders.module"
+import { MerchantsModule } from "./merchants/merchants.module"
+import { WalletsModule } from "./wallets/wallets.module"
+import { TrackingModule } from "./tracking/tracking.module"
+import { ChatModule } from "./chat/chat.module"
+import { VerificationModule } from "./verification/verification.module"
+import { RestrictionsModule } from "./restrictions/restrictions.module"
+import { NotificationsModule } from "./notifications/notifications.module"
+import { RatingsModule } from "./ratings/ratings.module"
 
 @Module({
   imports: [
     PrismaModule,
     ConfigModule.forRoot({
-      isGlobal: true, // 👈 makes env available everywhere
-      envFilePath: '.env',
+      isGlobal: true,
+      envFilePath: ".env",
     }),
     UsersModule,
+    OrdersModule,
+    RidersModule,
+    MerchantsModule,
+    WalletsModule,
+    TrackingModule,
+    ChatModule,
+    VerificationModule,
+    RestrictionsModule,
+    NotificationsModule,
+    RatingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
