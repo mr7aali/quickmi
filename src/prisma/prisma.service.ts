@@ -1,37 +1,36 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Pool } from 'pg';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from 'src/generated/prisma/client';
-import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
-  constructor() {
+  constructor(private readonly configService: ConfigService) {
+    const databaseUrl = configService.get<string>('DATABASE_URL');
+    console.log(databaseUrl);
+    if (!databaseUrl) {
+      throw new Error('DATABASE_URL is not defined');
+    }
+
     const pool = new Pool({
-      connectionString: ConfigService.get<string>('DATABASE_URL') as string,
+      connectionString: databaseUrl,
     });
+
     const adapter = new PrismaPg(pool);
     super({ adapter });
   }
 
   async onModuleInit() {
-    try {
-      await this.$connect();
-      // 🔍 Connection test
-      await this.$queryRaw`SELECT 1`;
-
-      console.log('✅ Prisma connected to PostgreSQL successfully');
-    } catch (error) {
-      console.error('❌ Prisma failed to connect to PostgreSQL', error);
-      throw error;
-    }
+    await this.$connect();
+    await this.$queryRaw`SELECT 1`;
+    console.log('✅ Prisma connected to PostgreSQL');
   }
 
   async onModuleDestroy() {
-    console.log('disconnect the database');
     await this.$disconnect();
   }
 }
