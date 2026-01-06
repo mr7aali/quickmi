@@ -51,8 +51,20 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  UserTest: 'UserTest',
-  PostTest: 'PostTest'
+  User: 'User',
+  UserVerification: 'UserVerification',
+  RiderProfile: 'RiderProfile',
+  MerchantProfile: 'MerchantProfile',
+  Order: 'Order',
+  OrderProof: 'OrderProof',
+  LiveTracking: 'LiveTracking',
+  Wallet: 'Wallet',
+  WalletTransaction: 'WalletTransaction',
+  CancellationLog: 'CancellationLog',
+  Restriction: 'Restriction',
+  ChatMessage: 'ChatMessage',
+  Notification: 'Notification',
+  Rating: 'Rating'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -71,24 +83,174 @@ export const TransactionIsolationLevel = {
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const UserTestScalarFieldEnum = {
+export const UserScalarFieldEnum = {
   id: 'id',
-  email: 'email',
-  name: 'name'
+  role: 'role',
+  fullName: 'fullName',
+  phone: 'phone',
+  isVerified: 'isVerified',
+  isBlocked: 'isBlocked',
+  createdAt: 'createdAt'
 } as const
 
-export type UserTestScalarFieldEnum = (typeof UserTestScalarFieldEnum)[keyof typeof UserTestScalarFieldEnum]
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const PostTestScalarFieldEnum = {
+export const UserVerificationScalarFieldEnum = {
   id: 'id',
+  userId: 'userId',
+  verificationType: 'verificationType',
+  documentUrl: 'documentUrl',
+  status: 'status',
+  verifiedAt: 'verifiedAt'
+} as const
+
+export type UserVerificationScalarFieldEnum = (typeof UserVerificationScalarFieldEnum)[keyof typeof UserVerificationScalarFieldEnum]
+
+
+export const RiderProfileScalarFieldEnum = {
+  userId: 'userId',
+  riderType: 'riderType',
+  vehicleNumber: 'vehicleNumber',
+  isOnline: 'isOnline',
+  rating: 'rating'
+} as const
+
+export type RiderProfileScalarFieldEnum = (typeof RiderProfileScalarFieldEnum)[keyof typeof RiderProfileScalarFieldEnum]
+
+
+export const MerchantProfileScalarFieldEnum = {
+  userId: 'userId',
+  businessName: 'businessName',
+  approved: 'approved',
+  createdAt: 'createdAt'
+} as const
+
+export type MerchantProfileScalarFieldEnum = (typeof MerchantProfileScalarFieldEnum)[keyof typeof MerchantProfileScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  riderId: 'riderId',
+  orderType: 'orderType',
+  category: 'category',
+  pickupAddress: 'pickupAddress',
+  dropoffAddress: 'dropoffAddress',
+  pickupLat: 'pickupLat',
+  pickupLng: 'pickupLng',
+  dropLat: 'dropLat',
+  dropLng: 'dropLng',
+  scheduledTime: 'scheduledTime',
+  status: 'status',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const OrderProofScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  proofType: 'proofType',
+  imageUrl: 'imageUrl',
+  videoUrl: 'videoUrl',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderProofScalarFieldEnum = (typeof OrderProofScalarFieldEnum)[keyof typeof OrderProofScalarFieldEnum]
+
+
+export const LiveTrackingScalarFieldEnum = {
+  orderId: 'orderId',
+  lat: 'lat',
+  lng: 'lng',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LiveTrackingScalarFieldEnum = (typeof LiveTrackingScalarFieldEnum)[keyof typeof LiveTrackingScalarFieldEnum]
+
+
+export const WalletScalarFieldEnum = {
+  userId: 'userId',
+  balance: 'balance',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WalletScalarFieldEnum = (typeof WalletScalarFieldEnum)[keyof typeof WalletScalarFieldEnum]
+
+
+export const WalletTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  orderId: 'orderId',
+  type: 'type',
+  amount: 'amount',
+  reference: 'reference',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type WalletTransactionScalarFieldEnum = (typeof WalletTransactionScalarFieldEnum)[keyof typeof WalletTransactionScalarFieldEnum]
+
+
+export const CancellationLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  orderId: 'orderId',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type CancellationLogScalarFieldEnum = (typeof CancellationLogScalarFieldEnum)[keyof typeof CancellationLogScalarFieldEnum]
+
+
+export const RestrictionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  reason: 'reason',
+  restrictedUntil: 'restrictedUntil',
+  createdAt: 'createdAt'
+} as const
+
+export type RestrictionScalarFieldEnum = (typeof RestrictionScalarFieldEnum)[keyof typeof RestrictionScalarFieldEnum]
+
+
+export const ChatMessageScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  senderId: 'senderId',
+  message: 'message',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
   title: 'title',
-  content: 'content',
-  published: 'published',
-  authorId: 'authorId'
+  body: 'body',
+  isRead: 'isRead',
+  createdAt: 'createdAt'
 } as const
 
-export type PostTestScalarFieldEnum = (typeof PostTestScalarFieldEnum)[keyof typeof PostTestScalarFieldEnum]
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const RatingScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  raterId: 'raterId',
+  rateeId: 'rateeId',
+  rating: 'rating',
+  comment: 'comment',
+  createdAt: 'createdAt'
+} as const
+
+export type RatingScalarFieldEnum = (typeof RatingScalarFieldEnum)[keyof typeof RatingScalarFieldEnum]
 
 
 export const SortOrder = {

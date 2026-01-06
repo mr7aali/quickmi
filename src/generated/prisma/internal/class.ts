@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.2.0",
   "engineVersion": "0c8ef2ce45c83248ab3df073180d5eda9e8be7a3",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\" // or mysql, sqlite, etc.\n}\n\nmodel UserTest {\n  id    Int        @id @default(autoincrement())\n  email String     @unique\n  name  String?\n  posts PostTest[]\n}\n\nmodel PostTest {\n  id        Int       @id @default(autoincrement())\n  title     String\n  content   String?\n  published Boolean?  @default(false)\n  author    UserTest? @relation(fields: [authorId], references: [id])\n  authorId  Int?\n}\n",
+  "inlineSchema": "generator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\" // or mysql, sqlite, etc.\n}\n\nmodel User {\n  id         String   @id @default(uuid()) @db.Uuid\n  role       String\n  fullName   String\n  phone      String   @unique\n  isVerified Boolean  @default(false)\n  isBlocked  Boolean  @default(false)\n  createdAt  DateTime @default(now())\n\n  // Relations\n  verifications      UserVerification[]\n  riderProfile       RiderProfile?\n  merchantProfile    MerchantProfile?\n  ordersPlaced       Order[]             @relation(\"CustomerOrders\")\n  ordersFulfilled    Order[]             @relation(\"RiderOrders\")\n  wallet             Wallet?\n  walletTransactions WalletTransaction[]\n  cancellationLogs   CancellationLog[]\n  restrictions       Restriction[]\n  chatMessages       ChatMessage[]\n  notifications      Notification[]\n  ratingsGiven       Rating[]            @relation(\"RatingsGiven\")\n  ratingsReceived    Rating[]            @relation(\"RatingsReceived\")\n}\n\nmodel UserVerification {\n  id               String    @id @default(uuid()) @db.Uuid\n  userId           String    @db.Uuid\n  verificationType String\n  documentUrl      String\n  status           String\n  verifiedAt       DateTime?\n\n  user User @relation(fields: [userId], references: [id])\n}\n\nmodel RiderProfile {\n  userId        String  @id @db.Uuid\n  riderType     String\n  vehicleNumber String\n  isOnline      Boolean @default(false)\n  rating        Float?\n\n  user User @relation(fields: [userId], references: [id])\n}\n\nmodel MerchantProfile {\n  userId       String   @id @db.Uuid\n  businessName String\n  approved     Boolean  @default(false)\n  createdAt    DateTime @default(now())\n\n  user User @relation(fields: [userId], references: [id])\n}\n\nmodel Order {\n  id             String    @id @default(uuid()) @db.Uuid\n  customerId     String    @db.Uuid\n  riderId        String?   @db.Uuid\n  orderType      String\n  category       String\n  pickupAddress  String\n  dropoffAddress String\n  pickupLat      Float\n  pickupLng      Float\n  dropLat        Float\n  dropLng        Float\n  scheduledTime  DateTime?\n  status         String\n  amount         Decimal   @db.Decimal(10, 2)\n  createdAt      DateTime  @default(now())\n\n  customer User  @relation(\"CustomerOrders\", fields: [customerId], references: [id])\n  rider    User? @relation(\"RiderOrders\", fields: [riderId], references: [id])\n\n  proofs       OrderProof[]\n  liveTracking LiveTracking?\n  walletTxns   WalletTransaction[]\n  chatMessages ChatMessage[]\n  ratings      Rating[]\n\n  cancellationLogs CancellationLog[]\n}\n\nmodel OrderProof {\n  id        String   @id @default(uuid()) @db.Uuid\n  orderId   String   @db.Uuid\n  proofType String\n  imageUrl  String?\n  videoUrl  String?\n  createdAt DateTime @default(now())\n\n  order Order @relation(fields: [orderId], references: [id])\n}\n\nmodel LiveTracking {\n  orderId   String   @id @db.Uuid\n  lat       Float\n  lng       Float\n  updatedAt DateTime @updatedAt\n\n  order Order @relation(fields: [orderId], references: [id])\n}\n\nmodel Wallet {\n  userId    String   @id @db.Uuid\n  balance   Decimal  @default(0) @db.Decimal(12, 2)\n  updatedAt DateTime @updatedAt\n\n  user User @relation(fields: [userId], references: [id])\n}\n\nmodel WalletTransaction {\n  id        String   @id @default(uuid()) @db.Uuid\n  userId    String   @db.Uuid\n  orderId   String?  @db.Uuid\n  type      String\n  amount    Decimal  @db.Decimal(10, 2)\n  reference String\n  status    String\n  createdAt DateTime @default(now())\n\n  user  User   @relation(fields: [userId], references: [id])\n  order Order? @relation(fields: [orderId], references: [id])\n}\n\nmodel CancellationLog {\n  id        String   @id @default(uuid()) @db.Uuid\n  userId    String   @db.Uuid\n  orderId   String   @db.Uuid\n  reason    String\n  createdAt DateTime @default(now())\n\n  user  User  @relation(fields: [userId], references: [id])\n  order Order @relation(fields: [orderId], references: [id])\n}\n\nmodel Restriction {\n  id              String    @id @default(uuid()) @db.Uuid\n  userId          String    @db.Uuid\n  reason          String\n  restrictedUntil DateTime?\n  createdAt       DateTime  @default(now())\n\n  user User @relation(fields: [userId], references: [id])\n}\n\nmodel ChatMessage {\n  id        String   @id @default(uuid()) @db.Uuid\n  orderId   String   @db.Uuid\n  senderId  String   @db.Uuid\n  message   String\n  createdAt DateTime @default(now())\n\n  order  Order @relation(fields: [orderId], references: [id])\n  sender User  @relation(fields: [senderId], references: [id])\n}\n\nmodel Notification {\n  id        String   @id @default(uuid()) @db.Uuid\n  userId    String   @db.Uuid\n  title     String\n  body      String\n  isRead    Boolean  @default(false)\n  createdAt DateTime @default(now())\n\n  user User @relation(fields: [userId], references: [id])\n}\n\nmodel Rating {\n  id        String   @id @default(uuid()) @db.Uuid\n  orderId   String   @db.Uuid\n  raterId   String   @db.Uuid\n  rateeId   String   @db.Uuid\n  rating    Int\n  comment   String?\n  createdAt DateTime @default(now())\n\n  order Order @relation(fields: [orderId], references: [id])\n  rater User  @relation(\"RatingsGiven\", fields: [raterId], references: [id])\n  ratee User  @relation(\"RatingsReceived\", fields: [rateeId], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -28,7 +28,7 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"UserTest\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"posts\",\"kind\":\"object\",\"type\":\"PostTest\",\"relationName\":\"PostTestToUserTest\"}],\"dbName\":null},\"PostTest\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"content\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"published\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"author\",\"kind\":\"object\",\"type\":\"UserTest\",\"relationName\":\"PostTestToUserTest\"},{\"name\":\"authorId\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"fullName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"isVerified\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"isBlocked\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"verifications\",\"kind\":\"object\",\"type\":\"UserVerification\",\"relationName\":\"UserToUserVerification\"},{\"name\":\"riderProfile\",\"kind\":\"object\",\"type\":\"RiderProfile\",\"relationName\":\"RiderProfileToUser\"},{\"name\":\"merchantProfile\",\"kind\":\"object\",\"type\":\"MerchantProfile\",\"relationName\":\"MerchantProfileToUser\"},{\"name\":\"ordersPlaced\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"CustomerOrders\"},{\"name\":\"ordersFulfilled\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"RiderOrders\"},{\"name\":\"wallet\",\"kind\":\"object\",\"type\":\"Wallet\",\"relationName\":\"UserToWallet\"},{\"name\":\"walletTransactions\",\"kind\":\"object\",\"type\":\"WalletTransaction\",\"relationName\":\"UserToWalletTransaction\"},{\"name\":\"cancellationLogs\",\"kind\":\"object\",\"type\":\"CancellationLog\",\"relationName\":\"CancellationLogToUser\"},{\"name\":\"restrictions\",\"kind\":\"object\",\"type\":\"Restriction\",\"relationName\":\"RestrictionToUser\"},{\"name\":\"chatMessages\",\"kind\":\"object\",\"type\":\"ChatMessage\",\"relationName\":\"ChatMessageToUser\"},{\"name\":\"notifications\",\"kind\":\"object\",\"type\":\"Notification\",\"relationName\":\"NotificationToUser\"},{\"name\":\"ratingsGiven\",\"kind\":\"object\",\"type\":\"Rating\",\"relationName\":\"RatingsGiven\"},{\"name\":\"ratingsReceived\",\"kind\":\"object\",\"type\":\"Rating\",\"relationName\":\"RatingsReceived\"}],\"dbName\":null},\"UserVerification\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"verificationType\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"documentUrl\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"verifiedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"UserToUserVerification\"}],\"dbName\":null},\"RiderProfile\":{\"fields\":[{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"riderType\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"vehicleNumber\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"isOnline\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"rating\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RiderProfileToUser\"}],\"dbName\":null},\"MerchantProfile\":{\"fields\":[{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"businessName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"approved\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"MerchantProfileToUser\"}],\"dbName\":null},\"Order\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"customerId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"riderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"orderType\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"category\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"pickupAddress\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"dropoffAddress\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"pickupLat\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"pickupLng\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"dropLat\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"dropLng\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"scheduledTime\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"amount\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"customer\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"CustomerOrders\"},{\"name\":\"rider\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RiderOrders\"},{\"name\":\"proofs\",\"kind\":\"object\",\"type\":\"OrderProof\",\"relationName\":\"OrderToOrderProof\"},{\"name\":\"liveTracking\",\"kind\":\"object\",\"type\":\"LiveTracking\",\"relationName\":\"LiveTrackingToOrder\"},{\"name\":\"walletTxns\",\"kind\":\"object\",\"type\":\"WalletTransaction\",\"relationName\":\"OrderToWalletTransaction\"},{\"name\":\"chatMessages\",\"kind\":\"object\",\"type\":\"ChatMessage\",\"relationName\":\"ChatMessageToOrder\"},{\"name\":\"ratings\",\"kind\":\"object\",\"type\":\"Rating\",\"relationName\":\"OrderToRating\"},{\"name\":\"cancellationLogs\",\"kind\":\"object\",\"type\":\"CancellationLog\",\"relationName\":\"CancellationLogToOrder\"}],\"dbName\":null},\"OrderProof\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"orderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"proofType\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"imageUrl\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"videoUrl\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"order\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"OrderToOrderProof\"}],\"dbName\":null},\"LiveTracking\":{\"fields\":[{\"name\":\"orderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lat\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"lng\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"order\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"LiveTrackingToOrder\"}],\"dbName\":null},\"Wallet\":{\"fields\":[{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"balance\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"UserToWallet\"}],\"dbName\":null},\"WalletTransaction\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"orderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"amount\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"reference\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"UserToWalletTransaction\"},{\"name\":\"order\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"OrderToWalletTransaction\"}],\"dbName\":null},\"CancellationLog\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"orderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"reason\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"CancellationLogToUser\"},{\"name\":\"order\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"CancellationLogToOrder\"}],\"dbName\":null},\"Restriction\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"reason\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"restrictedUntil\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RestrictionToUser\"}],\"dbName\":null},\"ChatMessage\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"orderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"senderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"message\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"order\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"ChatMessageToOrder\"},{\"name\":\"sender\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"ChatMessageToUser\"}],\"dbName\":null},\"Notification\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"body\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"isRead\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"NotificationToUser\"}],\"dbName\":null},\"Rating\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"orderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"raterId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rateeId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rating\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"comment\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"order\",\"kind\":\"object\",\"type\":\"Order\",\"relationName\":\"OrderToRating\"},{\"name\":\"rater\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RatingsGiven\"},{\"name\":\"ratee\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RatingsReceived\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
   const { Buffer } = await import('node:buffer')
@@ -58,8 +58,8 @@ export interface PrismaClientConstructor {
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more UserTests
-   * const userTests = await prisma.userTest.findMany()
+   * // Fetch zero or more Users
+   * const users = await prisma.user.findMany()
    * ```
    * 
    * Read more in our [docs](https://pris.ly/d/client).
@@ -80,8 +80,8 @@ export interface PrismaClientConstructor {
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more UserTests
- * const userTests = await prisma.userTest.findMany()
+ * // Fetch zero or more Users
+ * const users = await prisma.user.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -175,24 +175,144 @@ export interface PrismaClient<
   }>>
 
       /**
-   * `prisma.userTest`: Exposes CRUD operations for the **UserTest** model.
+   * `prisma.user`: Exposes CRUD operations for the **User** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more UserTests
-    * const userTests = await prisma.userTest.findMany()
+    * // Fetch zero or more Users
+    * const users = await prisma.user.findMany()
     * ```
     */
-  get userTest(): Prisma.UserTestDelegate<ExtArgs, { omit: OmitOpts }>;
+  get user(): Prisma.UserDelegate<ExtArgs, { omit: OmitOpts }>;
 
   /**
-   * `prisma.postTest`: Exposes CRUD operations for the **PostTest** model.
+   * `prisma.userVerification`: Exposes CRUD operations for the **UserVerification** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more PostTests
-    * const postTests = await prisma.postTest.findMany()
+    * // Fetch zero or more UserVerifications
+    * const userVerifications = await prisma.userVerification.findMany()
     * ```
     */
-  get postTest(): Prisma.PostTestDelegate<ExtArgs, { omit: OmitOpts }>;
+  get userVerification(): Prisma.UserVerificationDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.riderProfile`: Exposes CRUD operations for the **RiderProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RiderProfiles
+    * const riderProfiles = await prisma.riderProfile.findMany()
+    * ```
+    */
+  get riderProfile(): Prisma.RiderProfileDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.merchantProfile`: Exposes CRUD operations for the **MerchantProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MerchantProfiles
+    * const merchantProfiles = await prisma.merchantProfile.findMany()
+    * ```
+    */
+  get merchantProfile(): Prisma.MerchantProfileDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.order`: Exposes CRUD operations for the **Order** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Orders
+    * const orders = await prisma.order.findMany()
+    * ```
+    */
+  get order(): Prisma.OrderDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.orderProof`: Exposes CRUD operations for the **OrderProof** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrderProofs
+    * const orderProofs = await prisma.orderProof.findMany()
+    * ```
+    */
+  get orderProof(): Prisma.OrderProofDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.liveTracking`: Exposes CRUD operations for the **LiveTracking** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LiveTrackings
+    * const liveTrackings = await prisma.liveTracking.findMany()
+    * ```
+    */
+  get liveTracking(): Prisma.LiveTrackingDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.wallet`: Exposes CRUD operations for the **Wallet** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Wallets
+    * const wallets = await prisma.wallet.findMany()
+    * ```
+    */
+  get wallet(): Prisma.WalletDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.walletTransaction`: Exposes CRUD operations for the **WalletTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WalletTransactions
+    * const walletTransactions = await prisma.walletTransaction.findMany()
+    * ```
+    */
+  get walletTransaction(): Prisma.WalletTransactionDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.cancellationLog`: Exposes CRUD operations for the **CancellationLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CancellationLogs
+    * const cancellationLogs = await prisma.cancellationLog.findMany()
+    * ```
+    */
+  get cancellationLog(): Prisma.CancellationLogDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.restriction`: Exposes CRUD operations for the **Restriction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Restrictions
+    * const restrictions = await prisma.restriction.findMany()
+    * ```
+    */
+  get restriction(): Prisma.RestrictionDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.chatMessage`: Exposes CRUD operations for the **ChatMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChatMessages
+    * const chatMessages = await prisma.chatMessage.findMany()
+    * ```
+    */
+  get chatMessage(): Prisma.ChatMessageDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.rating`: Exposes CRUD operations for the **Rating** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Ratings
+    * const ratings = await prisma.rating.findMany()
+    * ```
+    */
+  get rating(): Prisma.RatingDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {
