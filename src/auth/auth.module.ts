@@ -24,7 +24,8 @@ import { ConfigService } from '@nestjs/config';
       useFactory: (config: ConfigService) => ({
         secret: config.get<string>('JWT_SECRET'),
         signOptions: {
-          expiresIn: '15m',
+          // expiresIn: '15m',
+          expiresIn: '360d',
         },
       }),
     }),
