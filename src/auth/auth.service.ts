@@ -6,6 +6,7 @@ import { JwtService } from '@nestjs/jwt';
 // import { PrismaService } from '../prisma/prisma.service';
 import { FirebaseService } from '../firebase/firebase.service';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { JWTPayload } from 'src/@types/jwt';
 // import { Role } from 'src/generated/prisma/client';
 
 @Injectable()
@@ -38,7 +39,7 @@ export class AuthService {
       });
     }
 
-    const payload = {
+    const payload: JWTPayload = {
       sub: user.id,
       role: user.role,
     };
