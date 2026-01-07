@@ -1,29 +1,29 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-// import { PrismaService } from '../prisma/prisma.service';
-import { FirebaseService } from '../firebase/firebase.service';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { TwilioService } from './twilio.service';
 import { JWTPayload } from 'src/@types/jwt';
-// import { Role } from 'src/generated/prisma/client';
 
 @Injectable()
 export class AuthService {
   constructor(
     private prisma: PrismaService,
-    private firebase: FirebaseService,
+    private twilio: TwilioService,
     private jwt: JwtService,
   ) {}
 
-  async verifyOtp(idToken: string) {
-    const decoded = await this.firebase.verifyIdToken(idToken);
+  async sendOtp(phone: string) {
+    await this.twilio.sendOtp(phone);
+    return { message: 'OTP sent successfully' };
+  }
 
-    const phone = decoded.phone_number;
-    if (!phone) {
-      return;
+  async verifyOtp(phone: string, code: string) {
+    const result = await this.twilio.verifyOtp(phone, code);
+
+    if (result.status !== 'approved') {
+      throw new UnauthorizedException('Invalid OTP');
     }
+
     let user = await this.prisma.user.findUnique({
       where: { phone },
     });
@@ -31,8 +31,8 @@ export class AuthService {
     if (!user) {
       user = await this.prisma.user.create({
         data: {
-          fullName: 'new usr',
           phone,
+          fullName: 'New User',
           role: 'USER',
           isVerified: true,
         },

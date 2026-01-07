@@ -6,6 +6,7 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { PrismaModule } from 'src/prisma/prisma.module';
 import { FirebaseModule } from 'src/firebase/firebase.module';
+import { TwilioService } from './twilio.service';
 // import { FirebaseService } from 'src/firebase/firebase.service';
 
 @Module({
@@ -19,7 +20,7 @@ import { FirebaseModule } from 'src/firebase/firebase.module';
     }),
   ],
   controllers: [AuthController],
-  providers: [JwtStrategy, AuthService],
+  providers: [JwtStrategy, AuthService, AuthService, TwilioService],
   exports: [JwtModule, AuthService],
 })
 export class AuthModule {}

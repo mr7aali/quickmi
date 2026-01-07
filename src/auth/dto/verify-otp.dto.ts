@@ -1,7 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-import { IsString } from 'class-validator';
+import { IsPhoneNumber, IsString, Length } from 'class-validator';
 
 export class VerifyOtpDto {
+  @IsPhoneNumber()
+  phone: string;
+
   @IsString()
-  idToken: string; // Firebase OTP result
+  @Length(4, 6)
+  code: string;
 }
