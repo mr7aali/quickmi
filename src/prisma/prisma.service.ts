@@ -11,7 +11,6 @@ export class PrismaService
 {
   constructor(private readonly configService: ConfigService) {
     const databaseUrl = configService.get<string>('DATABASE_URL');
-    console.log(databaseUrl);
     if (!databaseUrl) {
       throw new Error('DATABASE_URL is not defined');
     }

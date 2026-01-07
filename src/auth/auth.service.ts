@@ -8,6 +8,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { TwilioService } from './twilio.service';
 import { JWTPayload } from 'src/@types/jwt';
 import * as bcrypt from 'bcrypt';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AuthService {
@@ -15,6 +16,7 @@ export class AuthService {
     private prisma: PrismaService,
     private twilio: TwilioService,
     private jwt: JwtService,
+    private config: ConfigService,
   ) {}
 
   // ================= SEND OTP =================
@@ -61,8 +63,8 @@ export class AuthService {
     });
 
     const refreshToken = this.jwt.sign(payload, {
-      secret: process.env.JWT_REFRESH_SECRET,
-      expiresIn: '7d',
+      secret: this.config.get<string>('JWT_REFRESH_SECRET'),
+      expiresIn: '365d',
     });
 
     const hash = await bcrypt.hash(refreshToken, 10);
