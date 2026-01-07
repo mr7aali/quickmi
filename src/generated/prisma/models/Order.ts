@@ -759,10 +759,6 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type OrderCreateNestedOneWithoutProofsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutProofsInput, Prisma.OrderUncheckedCreateWithoutProofsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutProofsInput

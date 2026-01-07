@@ -90,7 +90,8 @@ export const UserScalarFieldEnum = {
   phone: 'phone',
   isVerified: 'isVerified',
   isBlocked: 'isBlocked',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  refreshTokenHash: 'refreshTokenHash'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

@@ -16,7 +16,7 @@ import { TwilioService } from './twilio.service';
     PassportModule,
     JwtModule.register({
       secret: process.env.JWT_SECRET || 'secret123',
-      signOptions: { expiresIn: '7d' },
+      signOptions: { expiresIn: '15m' },
     }),
   ],
   controllers: [AuthController],

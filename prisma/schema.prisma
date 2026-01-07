@@ -9,13 +9,14 @@ datasource db {
 }
 
 model User {
-  id         String   @id @default(uuid()) @db.Uuid
-  role       String
-  fullName   String
-  phone      String   @unique
-  isVerified Boolean  @default(false)
-  isBlocked  Boolean  @default(false)
-  createdAt  DateTime @default(now())
+  id               String   @id @default(uuid()) @db.Uuid
+  role             String
+  fullName         String
+  phone            String   @unique
+  isVerified       Boolean  @default(false)
+  isBlocked        Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  refreshTokenHash String? // 👈 IMPORTANT
 
   // Relations
   verifications      UserVerification[]

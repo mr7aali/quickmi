@@ -1,8 +1,13 @@
+/* eslint-disable @typescript-eslint/require-await */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { TwilioService } from './twilio.service';
 import { JWTPayload } from 'src/@types/jwt';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -12,11 +17,13 @@ export class AuthService {
     private jwt: JwtService,
   ) {}
 
+  // ================= SEND OTP =================
   async sendOtp(phone: string) {
     await this.twilio.sendOtp(phone);
     return { message: 'OTP sent successfully' };
   }
 
+  // ================= VERIFY OTP =================
   async verifyOtp(phone: string, code: string) {
     const result = await this.twilio.verifyOtp(phone, code);
 
@@ -39,14 +46,62 @@ export class AuthService {
       });
     }
 
+    return this.issueTokens(user.id, user.role);
+  }
+
+  // ================= TOKEN ISSUER =================
+  private async issueTokens(userId: string, role: string) {
     const payload: JWTPayload = {
-      sub: user.id,
-      role: user.role,
+      sub: userId,
+      role,
     };
 
+    const accessToken = this.jwt.sign(payload, {
+      expiresIn: '15m',
+    });
+
+    const refreshToken = this.jwt.sign(payload, {
+      secret: process.env.JWT_REFRESH_SECRET,
+      expiresIn: '7d',
+    });
+
+    const hash = await bcrypt.hash(refreshToken, 10);
+
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { refreshTokenHash: hash },
+    });
+
     return {
-      accessToken: this.jwt.sign(payload),
-      user,
+      accessToken,
+      refreshToken,
     };
+  }
+
+  // ================= REFRESH TOKEN =================
+  async refreshTokens(userId: string, refreshToken: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user || !user.refreshTokenHash) {
+      throw new UnauthorizedException();
+    }
+
+    const isValid = await bcrypt.compare(refreshToken, user.refreshTokenHash);
+
+    if (!isValid) {
+      throw new UnauthorizedException();
+    }
+
+    return this.issueTokens(user.id, user.role);
+  }
+
+  // ================= LOGOUT =================
+  async logout(userId: string) {
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { refreshTokenHash: null },
+    });
   }
 }
