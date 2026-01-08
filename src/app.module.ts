@@ -21,7 +21,7 @@ import { AuthModule } from './auth/auth.module';
     PrismaModule,
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: '.env',
+      // envFilePath: '.env',
     }),
     UsersModule,
     OrdersModule,

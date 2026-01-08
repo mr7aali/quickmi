@@ -1,13 +1,24 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-import { Controller, Get, Post, Body, Patch, Param } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  NotFoundException,
+  UseGuards,
+} from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { CancelOrderDto } from './dto/cancel-order.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+import { JWTPayload } from 'src/@types/jwt';
 
-// @UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard)
 @Controller('orders')
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
@@ -21,7 +32,11 @@ export class OrdersController {
   // ✅ GET ALL ORDERS (ROLE AWARE)
   @Get()
   findAll(@CurrentUser() user: any) {
-    return this.ordersService.findAll(user.sub, user.role);
+    const userPayload = user as JWTPayload;
+    if (!user) {
+      throw new NotFoundException('User id and role not found.');
+    }
+    return this.ordersService.findAll(userPayload.sub, userPayload.role);
   }
 
   // ✅ GET SINGLE ORDER

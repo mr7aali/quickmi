@@ -233,8 +233,8 @@ export type RatingWhereInput = {
   comment?: Prisma.StringNullableFilter<"Rating"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
-  rater?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   ratee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  rater?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type RatingOrderByWithRelationInput = {
@@ -246,8 +246,8 @@ export type RatingOrderByWithRelationInput = {
   comment?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
-  rater?: Prisma.UserOrderByWithRelationInput
   ratee?: Prisma.UserOrderByWithRelationInput
+  rater?: Prisma.UserOrderByWithRelationInput
 }
 
 export type RatingWhereUniqueInput = Prisma.AtLeast<{
@@ -262,8 +262,8 @@ export type RatingWhereUniqueInput = Prisma.AtLeast<{
   comment?: Prisma.StringNullableFilter<"Rating"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
-  rater?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   ratee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  rater?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type RatingOrderByWithAggregationInput = {
@@ -300,8 +300,8 @@ export type RatingCreateInput = {
   comment?: string | null
   createdAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutRatingsInput
-  rater: Prisma.UserCreateNestedOneWithoutRatingsGivenInput
   ratee: Prisma.UserCreateNestedOneWithoutRatingsReceivedInput
+  rater: Prisma.UserCreateNestedOneWithoutRatingsGivenInput
 }
 
 export type RatingUncheckedCreateInput = {
@@ -320,8 +320,8 @@ export type RatingUpdateInput = {
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutRatingsNestedInput
-  rater?: Prisma.UserUpdateOneRequiredWithoutRatingsGivenNestedInput
   ratee?: Prisma.UserUpdateOneRequiredWithoutRatingsReceivedNestedInput
+  rater?: Prisma.UserUpdateOneRequiredWithoutRatingsGivenNestedInput
 }
 
 export type RatingUncheckedUpdateInput = {
@@ -409,13 +409,6 @@ export type RatingSumOrderByAggregateInput = {
   rating?: Prisma.SortOrder
 }
 
-export type RatingCreateNestedManyWithoutRaterInput = {
-  create?: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput> | Prisma.RatingCreateWithoutRaterInput[] | Prisma.RatingUncheckedCreateWithoutRaterInput[]
-  connectOrCreate?: Prisma.RatingCreateOrConnectWithoutRaterInput | Prisma.RatingCreateOrConnectWithoutRaterInput[]
-  createMany?: Prisma.RatingCreateManyRaterInputEnvelope
-  connect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
-}
-
 export type RatingCreateNestedManyWithoutRateeInput = {
   create?: Prisma.XOR<Prisma.RatingCreateWithoutRateeInput, Prisma.RatingUncheckedCreateWithoutRateeInput> | Prisma.RatingCreateWithoutRateeInput[] | Prisma.RatingUncheckedCreateWithoutRateeInput[]
   connectOrCreate?: Prisma.RatingCreateOrConnectWithoutRateeInput | Prisma.RatingCreateOrConnectWithoutRateeInput[]
@@ -423,7 +416,7 @@ export type RatingCreateNestedManyWithoutRateeInput = {
   connect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
 }
 
-export type RatingUncheckedCreateNestedManyWithoutRaterInput = {
+export type RatingCreateNestedManyWithoutRaterInput = {
   create?: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput> | Prisma.RatingCreateWithoutRaterInput[] | Prisma.RatingUncheckedCreateWithoutRaterInput[]
   connectOrCreate?: Prisma.RatingCreateOrConnectWithoutRaterInput | Prisma.RatingCreateOrConnectWithoutRaterInput[]
   createMany?: Prisma.RatingCreateManyRaterInputEnvelope
@@ -437,18 +430,11 @@ export type RatingUncheckedCreateNestedManyWithoutRateeInput = {
   connect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
 }
 
-export type RatingUpdateManyWithoutRaterNestedInput = {
+export type RatingUncheckedCreateNestedManyWithoutRaterInput = {
   create?: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput> | Prisma.RatingCreateWithoutRaterInput[] | Prisma.RatingUncheckedCreateWithoutRaterInput[]
   connectOrCreate?: Prisma.RatingCreateOrConnectWithoutRaterInput | Prisma.RatingCreateOrConnectWithoutRaterInput[]
-  upsert?: Prisma.RatingUpsertWithWhereUniqueWithoutRaterInput | Prisma.RatingUpsertWithWhereUniqueWithoutRaterInput[]
   createMany?: Prisma.RatingCreateManyRaterInputEnvelope
-  set?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
-  disconnect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
-  delete?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
   connect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
-  update?: Prisma.RatingUpdateWithWhereUniqueWithoutRaterInput | Prisma.RatingUpdateWithWhereUniqueWithoutRaterInput[]
-  updateMany?: Prisma.RatingUpdateManyWithWhereWithoutRaterInput | Prisma.RatingUpdateManyWithWhereWithoutRaterInput[]
-  deleteMany?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
 }
 
 export type RatingUpdateManyWithoutRateeNestedInput = {
@@ -465,7 +451,7 @@ export type RatingUpdateManyWithoutRateeNestedInput = {
   deleteMany?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
 }
 
-export type RatingUncheckedUpdateManyWithoutRaterNestedInput = {
+export type RatingUpdateManyWithoutRaterNestedInput = {
   create?: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput> | Prisma.RatingCreateWithoutRaterInput[] | Prisma.RatingUncheckedCreateWithoutRaterInput[]
   connectOrCreate?: Prisma.RatingCreateOrConnectWithoutRaterInput | Prisma.RatingCreateOrConnectWithoutRaterInput[]
   upsert?: Prisma.RatingUpsertWithWhereUniqueWithoutRaterInput | Prisma.RatingUpsertWithWhereUniqueWithoutRaterInput[]
@@ -490,6 +476,20 @@ export type RatingUncheckedUpdateManyWithoutRateeNestedInput = {
   connect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
   update?: Prisma.RatingUpdateWithWhereUniqueWithoutRateeInput | Prisma.RatingUpdateWithWhereUniqueWithoutRateeInput[]
   updateMany?: Prisma.RatingUpdateManyWithWhereWithoutRateeInput | Prisma.RatingUpdateManyWithWhereWithoutRateeInput[]
+  deleteMany?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
+}
+
+export type RatingUncheckedUpdateManyWithoutRaterNestedInput = {
+  create?: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput> | Prisma.RatingCreateWithoutRaterInput[] | Prisma.RatingUncheckedCreateWithoutRaterInput[]
+  connectOrCreate?: Prisma.RatingCreateOrConnectWithoutRaterInput | Prisma.RatingCreateOrConnectWithoutRaterInput[]
+  upsert?: Prisma.RatingUpsertWithWhereUniqueWithoutRaterInput | Prisma.RatingUpsertWithWhereUniqueWithoutRaterInput[]
+  createMany?: Prisma.RatingCreateManyRaterInputEnvelope
+  set?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
+  disconnect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
+  delete?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
+  connect?: Prisma.RatingWhereUniqueInput | Prisma.RatingWhereUniqueInput[]
+  update?: Prisma.RatingUpdateWithWhereUniqueWithoutRaterInput | Prisma.RatingUpdateWithWhereUniqueWithoutRaterInput[]
+  updateMany?: Prisma.RatingUpdateManyWithWhereWithoutRaterInput | Prisma.RatingUpdateManyWithWhereWithoutRaterInput[]
   deleteMany?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
 }
 
@@ -543,34 +543,6 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type RatingCreateWithoutRaterInput = {
-  id?: string
-  rating: number
-  comment?: string | null
-  createdAt?: Date | string
-  order: Prisma.OrderCreateNestedOneWithoutRatingsInput
-  ratee: Prisma.UserCreateNestedOneWithoutRatingsReceivedInput
-}
-
-export type RatingUncheckedCreateWithoutRaterInput = {
-  id?: string
-  orderId: string
-  rateeId: string
-  rating: number
-  comment?: string | null
-  createdAt?: Date | string
-}
-
-export type RatingCreateOrConnectWithoutRaterInput = {
-  where: Prisma.RatingWhereUniqueInput
-  create: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput>
-}
-
-export type RatingCreateManyRaterInputEnvelope = {
-  data: Prisma.RatingCreateManyRaterInput | Prisma.RatingCreateManyRaterInput[]
-  skipDuplicates?: boolean
-}
-
 export type RatingCreateWithoutRateeInput = {
   id?: string
   rating: number
@@ -599,33 +571,32 @@ export type RatingCreateManyRateeInputEnvelope = {
   skipDuplicates?: boolean
 }
 
-export type RatingUpsertWithWhereUniqueWithoutRaterInput = {
+export type RatingCreateWithoutRaterInput = {
+  id?: string
+  rating: number
+  comment?: string | null
+  createdAt?: Date | string
+  order: Prisma.OrderCreateNestedOneWithoutRatingsInput
+  ratee: Prisma.UserCreateNestedOneWithoutRatingsReceivedInput
+}
+
+export type RatingUncheckedCreateWithoutRaterInput = {
+  id?: string
+  orderId: string
+  rateeId: string
+  rating: number
+  comment?: string | null
+  createdAt?: Date | string
+}
+
+export type RatingCreateOrConnectWithoutRaterInput = {
   where: Prisma.RatingWhereUniqueInput
-  update: Prisma.XOR<Prisma.RatingUpdateWithoutRaterInput, Prisma.RatingUncheckedUpdateWithoutRaterInput>
   create: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput>
 }
 
-export type RatingUpdateWithWhereUniqueWithoutRaterInput = {
-  where: Prisma.RatingWhereUniqueInput
-  data: Prisma.XOR<Prisma.RatingUpdateWithoutRaterInput, Prisma.RatingUncheckedUpdateWithoutRaterInput>
-}
-
-export type RatingUpdateManyWithWhereWithoutRaterInput = {
-  where: Prisma.RatingScalarWhereInput
-  data: Prisma.XOR<Prisma.RatingUpdateManyMutationInput, Prisma.RatingUncheckedUpdateManyWithoutRaterInput>
-}
-
-export type RatingScalarWhereInput = {
-  AND?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
-  OR?: Prisma.RatingScalarWhereInput[]
-  NOT?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Rating"> | string
-  orderId?: Prisma.UuidFilter<"Rating"> | string
-  raterId?: Prisma.UuidFilter<"Rating"> | string
-  rateeId?: Prisma.UuidFilter<"Rating"> | string
-  rating?: Prisma.IntFilter<"Rating"> | number
-  comment?: Prisma.StringNullableFilter<"Rating"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
+export type RatingCreateManyRaterInputEnvelope = {
+  data: Prisma.RatingCreateManyRaterInput | Prisma.RatingCreateManyRaterInput[]
+  skipDuplicates?: boolean
 }
 
 export type RatingUpsertWithWhereUniqueWithoutRateeInput = {
@@ -644,13 +615,42 @@ export type RatingUpdateManyWithWhereWithoutRateeInput = {
   data: Prisma.XOR<Prisma.RatingUpdateManyMutationInput, Prisma.RatingUncheckedUpdateManyWithoutRateeInput>
 }
 
+export type RatingScalarWhereInput = {
+  AND?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
+  OR?: Prisma.RatingScalarWhereInput[]
+  NOT?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Rating"> | string
+  orderId?: Prisma.UuidFilter<"Rating"> | string
+  raterId?: Prisma.UuidFilter<"Rating"> | string
+  rateeId?: Prisma.UuidFilter<"Rating"> | string
+  rating?: Prisma.IntFilter<"Rating"> | number
+  comment?: Prisma.StringNullableFilter<"Rating"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
+}
+
+export type RatingUpsertWithWhereUniqueWithoutRaterInput = {
+  where: Prisma.RatingWhereUniqueInput
+  update: Prisma.XOR<Prisma.RatingUpdateWithoutRaterInput, Prisma.RatingUncheckedUpdateWithoutRaterInput>
+  create: Prisma.XOR<Prisma.RatingCreateWithoutRaterInput, Prisma.RatingUncheckedCreateWithoutRaterInput>
+}
+
+export type RatingUpdateWithWhereUniqueWithoutRaterInput = {
+  where: Prisma.RatingWhereUniqueInput
+  data: Prisma.XOR<Prisma.RatingUpdateWithoutRaterInput, Prisma.RatingUncheckedUpdateWithoutRaterInput>
+}
+
+export type RatingUpdateManyWithWhereWithoutRaterInput = {
+  where: Prisma.RatingScalarWhereInput
+  data: Prisma.XOR<Prisma.RatingUpdateManyMutationInput, Prisma.RatingUncheckedUpdateManyWithoutRaterInput>
+}
+
 export type RatingCreateWithoutOrderInput = {
   id?: string
   rating: number
   comment?: string | null
   createdAt?: Date | string
-  rater: Prisma.UserCreateNestedOneWithoutRatingsGivenInput
   ratee: Prisma.UserCreateNestedOneWithoutRatingsReceivedInput
+  rater: Prisma.UserCreateNestedOneWithoutRatingsGivenInput
 }
 
 export type RatingUncheckedCreateWithoutOrderInput = {
@@ -688,15 +688,6 @@ export type RatingUpdateManyWithWhereWithoutOrderInput = {
   data: Prisma.XOR<Prisma.RatingUpdateManyMutationInput, Prisma.RatingUncheckedUpdateManyWithoutOrderInput>
 }
 
-export type RatingCreateManyRaterInput = {
-  id?: string
-  orderId: string
-  rateeId: string
-  rating: number
-  comment?: string | null
-  createdAt?: Date | string
-}
-
 export type RatingCreateManyRateeInput = {
   id?: string
   orderId: string
@@ -706,31 +697,13 @@ export type RatingCreateManyRateeInput = {
   createdAt?: Date | string
 }
 
-export type RatingUpdateWithoutRaterInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  order?: Prisma.OrderUpdateOneRequiredWithoutRatingsNestedInput
-  ratee?: Prisma.UserUpdateOneRequiredWithoutRatingsReceivedNestedInput
-}
-
-export type RatingUncheckedUpdateWithoutRaterInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderId?: Prisma.StringFieldUpdateOperationsInput | string
-  rateeId?: Prisma.StringFieldUpdateOperationsInput | string
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type RatingUncheckedUpdateManyWithoutRaterInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  orderId?: Prisma.StringFieldUpdateOperationsInput | string
-  rateeId?: Prisma.StringFieldUpdateOperationsInput | string
-  rating?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type RatingCreateManyRaterInput = {
+  id?: string
+  orderId: string
+  rateeId: string
+  rating: number
+  comment?: string | null
+  createdAt?: Date | string
 }
 
 export type RatingUpdateWithoutRateeInput = {
@@ -760,6 +733,33 @@ export type RatingUncheckedUpdateManyWithoutRateeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type RatingUpdateWithoutRaterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  order?: Prisma.OrderUpdateOneRequiredWithoutRatingsNestedInput
+  ratee?: Prisma.UserUpdateOneRequiredWithoutRatingsReceivedNestedInput
+}
+
+export type RatingUncheckedUpdateWithoutRaterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  rateeId?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RatingUncheckedUpdateManyWithoutRaterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  rateeId?: Prisma.StringFieldUpdateOperationsInput | string
+  rating?: Prisma.IntFieldUpdateOperationsInput | number
+  comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type RatingCreateManyOrderInput = {
   id?: string
   raterId: string
@@ -774,8 +774,8 @@ export type RatingUpdateWithoutOrderInput = {
   rating?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  rater?: Prisma.UserUpdateOneRequiredWithoutRatingsGivenNestedInput
   ratee?: Prisma.UserUpdateOneRequiredWithoutRatingsReceivedNestedInput
+  rater?: Prisma.UserUpdateOneRequiredWithoutRatingsGivenNestedInput
 }
 
 export type RatingUncheckedUpdateWithoutOrderInput = {
@@ -807,8 +807,8 @@ export type RatingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   comment?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   ratee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rating"]>
 
 export type RatingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -820,8 +820,8 @@ export type RatingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   comment?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   ratee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rating"]>
 
 export type RatingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -833,8 +833,8 @@ export type RatingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   comment?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   ratee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rating"]>
 
 export type RatingSelectScalar = {
@@ -850,26 +850,26 @@ export type RatingSelectScalar = {
 export type RatingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "raterId" | "rateeId" | "rating" | "comment" | "createdAt", ExtArgs["result"]["rating"]>
 export type RatingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   ratee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type RatingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   ratee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type RatingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
-  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   ratee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  rater?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $RatingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Rating"
   objects: {
     order: Prisma.$OrderPayload<ExtArgs>
-    rater: Prisma.$UserPayload<ExtArgs>
     ratee: Prisma.$UserPayload<ExtArgs>
+    rater: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1274,8 +1274,8 @@ readonly fields: RatingFieldRefs;
 export interface Prisma__RatingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   order<T extends Prisma.OrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  rater<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   ratee<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  rater<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

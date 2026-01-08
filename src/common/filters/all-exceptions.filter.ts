@@ -70,6 +70,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       timestamp: new Date().toISOString(),
       path: request.url,
       method: request.method,
+      hints: exception,
     };
 
     this.logger.error(

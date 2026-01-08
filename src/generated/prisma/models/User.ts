@@ -206,19 +206,19 @@ export type UserWhereInput = {
   isBlocked?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   refreshTokenHash?: Prisma.StringNullableFilter<"User"> | string | null
-  verifications?: Prisma.UserVerificationListRelationFilter
-  riderProfile?: Prisma.XOR<Prisma.RiderProfileNullableScalarRelationFilter, Prisma.RiderProfileWhereInput> | null
+  cancellationLogs?: Prisma.CancellationLogListRelationFilter
+  chatMessages?: Prisma.ChatMessageListRelationFilter
   merchantProfile?: Prisma.XOR<Prisma.MerchantProfileNullableScalarRelationFilter, Prisma.MerchantProfileWhereInput> | null
+  notifications?: Prisma.NotificationListRelationFilter
   ordersPlaced?: Prisma.OrderListRelationFilter
   ordersFulfilled?: Prisma.OrderListRelationFilter
+  ratingsReceived?: Prisma.RatingListRelationFilter
+  ratingsGiven?: Prisma.RatingListRelationFilter
+  restrictions?: Prisma.RestrictionListRelationFilter
+  riderProfile?: Prisma.XOR<Prisma.RiderProfileNullableScalarRelationFilter, Prisma.RiderProfileWhereInput> | null
+  verifications?: Prisma.UserVerificationListRelationFilter
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   walletTransactions?: Prisma.WalletTransactionListRelationFilter
-  cancellationLogs?: Prisma.CancellationLogListRelationFilter
-  restrictions?: Prisma.RestrictionListRelationFilter
-  chatMessages?: Prisma.ChatMessageListRelationFilter
-  notifications?: Prisma.NotificationListRelationFilter
-  ratingsGiven?: Prisma.RatingListRelationFilter
-  ratingsReceived?: Prisma.RatingListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -230,19 +230,19 @@ export type UserOrderByWithRelationInput = {
   isBlocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
-  verifications?: Prisma.UserVerificationOrderByRelationAggregateInput
-  riderProfile?: Prisma.RiderProfileOrderByWithRelationInput
+  cancellationLogs?: Prisma.CancellationLogOrderByRelationAggregateInput
+  chatMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
   merchantProfile?: Prisma.MerchantProfileOrderByWithRelationInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
   ordersPlaced?: Prisma.OrderOrderByRelationAggregateInput
   ordersFulfilled?: Prisma.OrderOrderByRelationAggregateInput
+  ratingsReceived?: Prisma.RatingOrderByRelationAggregateInput
+  ratingsGiven?: Prisma.RatingOrderByRelationAggregateInput
+  restrictions?: Prisma.RestrictionOrderByRelationAggregateInput
+  riderProfile?: Prisma.RiderProfileOrderByWithRelationInput
+  verifications?: Prisma.UserVerificationOrderByRelationAggregateInput
   wallet?: Prisma.WalletOrderByWithRelationInput
   walletTransactions?: Prisma.WalletTransactionOrderByRelationAggregateInput
-  cancellationLogs?: Prisma.CancellationLogOrderByRelationAggregateInput
-  restrictions?: Prisma.RestrictionOrderByRelationAggregateInput
-  chatMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
-  notifications?: Prisma.NotificationOrderByRelationAggregateInput
-  ratingsGiven?: Prisma.RatingOrderByRelationAggregateInput
-  ratingsReceived?: Prisma.RatingOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -257,19 +257,19 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isBlocked?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   refreshTokenHash?: Prisma.StringNullableFilter<"User"> | string | null
-  verifications?: Prisma.UserVerificationListRelationFilter
-  riderProfile?: Prisma.XOR<Prisma.RiderProfileNullableScalarRelationFilter, Prisma.RiderProfileWhereInput> | null
+  cancellationLogs?: Prisma.CancellationLogListRelationFilter
+  chatMessages?: Prisma.ChatMessageListRelationFilter
   merchantProfile?: Prisma.XOR<Prisma.MerchantProfileNullableScalarRelationFilter, Prisma.MerchantProfileWhereInput> | null
+  notifications?: Prisma.NotificationListRelationFilter
   ordersPlaced?: Prisma.OrderListRelationFilter
   ordersFulfilled?: Prisma.OrderListRelationFilter
+  ratingsReceived?: Prisma.RatingListRelationFilter
+  ratingsGiven?: Prisma.RatingListRelationFilter
+  restrictions?: Prisma.RestrictionListRelationFilter
+  riderProfile?: Prisma.XOR<Prisma.RiderProfileNullableScalarRelationFilter, Prisma.RiderProfileWhereInput> | null
+  verifications?: Prisma.UserVerificationListRelationFilter
   wallet?: Prisma.XOR<Prisma.WalletNullableScalarRelationFilter, Prisma.WalletWhereInput> | null
   walletTransactions?: Prisma.WalletTransactionListRelationFilter
-  cancellationLogs?: Prisma.CancellationLogListRelationFilter
-  restrictions?: Prisma.RestrictionListRelationFilter
-  chatMessages?: Prisma.ChatMessageListRelationFilter
-  notifications?: Prisma.NotificationListRelationFilter
-  ratingsGiven?: Prisma.RatingListRelationFilter
-  ratingsReceived?: Prisma.RatingListRelationFilter
 }, "id" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -309,19 +309,19 @@ export type UserCreateInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -333,19 +333,19 @@ export type UserUncheckedCreateInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserUpdateInput = {
@@ -357,19 +357,19 @@ export type UserUpdateInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -381,19 +381,19 @@ export type UserUncheckedUpdateInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -644,24 +644,16 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
 }
 
-export type UserCreateNestedOneWithoutRatingsGivenInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutRatingsGivenInput, Prisma.UserUncheckedCreateWithoutRatingsGivenInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRatingsGivenInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
 export type UserCreateNestedOneWithoutRatingsReceivedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRatingsReceivedInput, Prisma.UserUncheckedCreateWithoutRatingsReceivedInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRatingsReceivedInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutRatingsGivenNestedInput = {
+export type UserCreateNestedOneWithoutRatingsGivenInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRatingsGivenInput, Prisma.UserUncheckedCreateWithoutRatingsGivenInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRatingsGivenInput
-  upsert?: Prisma.UserUpsertWithoutRatingsGivenInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRatingsGivenInput, Prisma.UserUpdateWithoutRatingsGivenInput>, Prisma.UserUncheckedUpdateWithoutRatingsGivenInput>
 }
 
 export type UserUpdateOneRequiredWithoutRatingsReceivedNestedInput = {
@@ -670,6 +662,14 @@ export type UserUpdateOneRequiredWithoutRatingsReceivedNestedInput = {
   upsert?: Prisma.UserUpsertWithoutRatingsReceivedInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRatingsReceivedInput, Prisma.UserUpdateWithoutRatingsReceivedInput>, Prisma.UserUncheckedUpdateWithoutRatingsReceivedInput>
+}
+
+export type UserUpdateOneRequiredWithoutRatingsGivenNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRatingsGivenInput, Prisma.UserUncheckedCreateWithoutRatingsGivenInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRatingsGivenInput
+  upsert?: Prisma.UserUpsertWithoutRatingsGivenInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRatingsGivenInput, Prisma.UserUpdateWithoutRatingsGivenInput>, Prisma.UserUncheckedUpdateWithoutRatingsGivenInput>
 }
 
 export type UserCreateWithoutVerificationsInput = {
@@ -681,18 +681,18 @@ export type UserCreateWithoutVerificationsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutVerificationsInput = {
@@ -704,18 +704,18 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutVerificationsInput = {
@@ -743,18 +743,18 @@ export type UserUpdateWithoutVerificationsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationsInput = {
@@ -766,18 +766,18 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserCreateWithoutRiderProfileInput = {
@@ -789,18 +789,18 @@ export type UserCreateWithoutRiderProfileInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutRiderProfileInput = {
@@ -812,18 +812,18 @@ export type UserUncheckedCreateWithoutRiderProfileInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutRiderProfileInput = {
@@ -851,18 +851,18 @@ export type UserUpdateWithoutRiderProfileInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRiderProfileInput = {
@@ -874,18 +874,18 @@ export type UserUncheckedUpdateWithoutRiderProfileInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserCreateWithoutMerchantProfileInput = {
@@ -897,18 +897,18 @@ export type UserCreateWithoutMerchantProfileInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
-  ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
-  ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
-  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
+  ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
   ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMerchantProfileInput = {
@@ -920,18 +920,18 @@ export type UserUncheckedCreateWithoutMerchantProfileInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
-  ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
-  ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
+  ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
   ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMerchantProfileInput = {
@@ -959,18 +959,18 @@ export type UserUpdateWithoutMerchantProfileInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
-  ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
-  ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
-  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
+  ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
   ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMerchantProfileInput = {
@@ -982,18 +982,18 @@ export type UserUncheckedUpdateWithoutMerchantProfileInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
-  ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
-  ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
+  ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
   ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersPlacedInput = {
@@ -1005,18 +1005,18 @@ export type UserCreateWithoutOrdersPlacedInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutOrdersPlacedInput = {
@@ -1028,18 +1028,18 @@ export type UserUncheckedCreateWithoutOrdersPlacedInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutOrdersPlacedInput = {
@@ -1056,18 +1056,18 @@ export type UserCreateWithoutOrdersFulfilledInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutOrdersFulfilledInput = {
@@ -1079,18 +1079,18 @@ export type UserUncheckedCreateWithoutOrdersFulfilledInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutOrdersFulfilledInput = {
@@ -1118,18 +1118,18 @@ export type UserUpdateWithoutOrdersPlacedInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersPlacedInput = {
@@ -1141,18 +1141,18 @@ export type UserUncheckedUpdateWithoutOrdersPlacedInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUpsertWithoutOrdersFulfilledInput = {
@@ -1175,18 +1175,18 @@ export type UserUpdateWithoutOrdersFulfilledInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersFulfilledInput = {
@@ -1198,18 +1198,18 @@ export type UserUncheckedUpdateWithoutOrdersFulfilledInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserCreateWithoutWalletInput = {
@@ -1221,18 +1221,18 @@ export type UserCreateWithoutWalletInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
-  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
   ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWalletInput = {
@@ -1244,18 +1244,18 @@ export type UserUncheckedCreateWithoutWalletInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
   ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWalletInput = {
@@ -1283,18 +1283,18 @@ export type UserUpdateWithoutWalletInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
-  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
   ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWalletInput = {
@@ -1306,18 +1306,18 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
   ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWalletTransactionsInput = {
@@ -1329,18 +1329,18 @@ export type UserCreateWithoutWalletTransactionsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
   ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWalletTransactionsInput = {
@@ -1352,18 +1352,18 @@ export type UserUncheckedCreateWithoutWalletTransactionsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
   ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWalletTransactionsInput = {
@@ -1391,18 +1391,18 @@ export type UserUpdateWithoutWalletTransactionsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
   ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
@@ -1414,18 +1414,18 @@ export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
   ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCancellationLogsInput = {
@@ -1437,18 +1437,18 @@ export type UserCreateWithoutCancellationLogsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutCancellationLogsInput = {
@@ -1460,18 +1460,18 @@ export type UserUncheckedCreateWithoutCancellationLogsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutCancellationLogsInput = {
@@ -1499,18 +1499,18 @@ export type UserUpdateWithoutCancellationLogsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCancellationLogsInput = {
@@ -1522,18 +1522,18 @@ export type UserUncheckedUpdateWithoutCancellationLogsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserCreateWithoutRestrictionsInput = {
@@ -1545,18 +1545,18 @@ export type UserCreateWithoutRestrictionsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
-  merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
-  ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
-  ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
-  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
+  ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
   ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRestrictionsInput = {
@@ -1568,18 +1568,18 @@ export type UserUncheckedCreateWithoutRestrictionsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
-  merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
-  ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
-  ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
+  ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
   ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRestrictionsInput = {
@@ -1607,18 +1607,18 @@ export type UserUpdateWithoutRestrictionsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
-  merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
-  ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
-  ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
-  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
+  ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
   ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRestrictionsInput = {
@@ -1630,18 +1630,18 @@ export type UserUncheckedUpdateWithoutRestrictionsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
-  merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
-  ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
-  ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
+  ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
   ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutChatMessagesInput = {
@@ -1653,18 +1653,18 @@ export type UserCreateWithoutChatMessagesInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutChatMessagesInput = {
@@ -1676,18 +1676,18 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutChatMessagesInput = {
@@ -1715,18 +1715,18 @@ export type UserUpdateWithoutChatMessagesInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatMessagesInput = {
@@ -1738,18 +1738,18 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1761,18 +1761,18 @@ export type UserCreateWithoutNotificationsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1784,18 +1784,18 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1823,18 +1823,18 @@ export type UserUpdateWithoutNotificationsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1846,69 +1846,18 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
-}
-
-export type UserCreateWithoutRatingsGivenInput = {
-  id?: string
-  role: string
-  fullName: string
-  phone: string
-  isVerified?: boolean
-  isBlocked?: boolean
-  createdAt?: Date | string
-  refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
-  merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
-  ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
-  ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
-  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
-}
-
-export type UserUncheckedCreateWithoutRatingsGivenInput = {
-  id?: string
-  role: string
-  fullName: string
-  phone: string
-  isVerified?: boolean
-  isBlocked?: boolean
-  createdAt?: Date | string
-  refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
-  merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
-  ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
-  ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
-  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
-}
-
-export type UserCreateOrConnectWithoutRatingsGivenInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutRatingsGivenInput, Prisma.UserUncheckedCreateWithoutRatingsGivenInput>
 }
 
 export type UserCreateWithoutRatingsReceivedInput = {
@@ -1920,18 +1869,18 @@ export type UserCreateWithoutRatingsReceivedInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingCreateNestedManyWithoutRaterInput
 }
 
 export type UserUncheckedCreateWithoutRatingsReceivedInput = {
@@ -1943,18 +1892,18 @@ export type UserUncheckedCreateWithoutRatingsReceivedInput = {
   isBlocked?: boolean
   createdAt?: Date | string
   refreshTokenHash?: string | null
-  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
-  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
   ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
   wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
   walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
-  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  ratingsGiven?: Prisma.RatingUncheckedCreateNestedManyWithoutRaterInput
 }
 
 export type UserCreateOrConnectWithoutRatingsReceivedInput = {
@@ -1962,61 +1911,55 @@ export type UserCreateOrConnectWithoutRatingsReceivedInput = {
   create: Prisma.XOR<Prisma.UserCreateWithoutRatingsReceivedInput, Prisma.UserUncheckedCreateWithoutRatingsReceivedInput>
 }
 
-export type UserUpsertWithoutRatingsGivenInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutRatingsGivenInput, Prisma.UserUncheckedUpdateWithoutRatingsGivenInput>
+export type UserCreateWithoutRatingsGivenInput = {
+  id?: string
+  role: string
+  fullName: string
+  phone: string
+  isVerified?: boolean
+  isBlocked?: boolean
+  createdAt?: Date | string
+  refreshTokenHash?: string | null
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  ordersPlaced?: Prisma.OrderCreateNestedManyWithoutCustomerInput
+  ordersFulfilled?: Prisma.OrderCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingCreateNestedManyWithoutRateeInput
+  restrictions?: Prisma.RestrictionCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletCreateNestedOneWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRatingsGivenInput = {
+  id?: string
+  role: string
+  fullName: string
+  phone: string
+  isVerified?: boolean
+  isBlocked?: boolean
+  createdAt?: Date | string
+  refreshTokenHash?: string | null
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  ordersPlaced?: Prisma.OrderUncheckedCreateNestedManyWithoutCustomerInput
+  ordersFulfilled?: Prisma.OrderUncheckedCreateNestedManyWithoutRiderInput
+  ratingsReceived?: Prisma.RatingUncheckedCreateNestedManyWithoutRateeInput
+  restrictions?: Prisma.RestrictionUncheckedCreateNestedManyWithoutUserInput
+  riderProfile?: Prisma.RiderProfileUncheckedCreateNestedOneWithoutUserInput
+  verifications?: Prisma.UserVerificationUncheckedCreateNestedManyWithoutUserInput
+  wallet?: Prisma.WalletUncheckedCreateNestedOneWithoutUserInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRatingsGivenInput = {
+  where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutRatingsGivenInput, Prisma.UserUncheckedCreateWithoutRatingsGivenInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutRatingsGivenInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutRatingsGivenInput, Prisma.UserUncheckedUpdateWithoutRatingsGivenInput>
-}
-
-export type UserUpdateWithoutRatingsGivenInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
-  merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
-  ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
-  ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
-  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
-}
-
-export type UserUncheckedUpdateWithoutRatingsGivenInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
-  merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
-  ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
-  ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
-  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
-  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
 }
 
 export type UserUpsertWithoutRatingsReceivedInput = {
@@ -2039,18 +1982,18 @@ export type UserUpdateWithoutRatingsReceivedInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
-  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUpdateManyWithoutRaterNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRatingsReceivedInput = {
@@ -2062,18 +2005,75 @@ export type UserUncheckedUpdateWithoutRatingsReceivedInput = {
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
-  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
   ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
   wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
   walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutRatingsGivenInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRatingsGivenInput, Prisma.UserUncheckedUpdateWithoutRatingsGivenInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRatingsGivenInput, Prisma.UserUncheckedCreateWithoutRatingsGivenInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRatingsGivenInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRatingsGivenInput, Prisma.UserUncheckedUpdateWithoutRatingsGivenInput>
+}
+
+export type UserUpdateWithoutRatingsGivenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  ordersPlaced?: Prisma.OrderUpdateManyWithoutCustomerNestedInput
+  ordersFulfilled?: Prisma.OrderUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUpdateManyWithoutRateeNestedInput
+  restrictions?: Prisma.RestrictionUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUpdateOneWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRatingsGivenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
-  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  ratingsGiven?: Prisma.RatingUncheckedUpdateManyWithoutRaterNestedInput
+  ordersPlaced?: Prisma.OrderUncheckedUpdateManyWithoutCustomerNestedInput
+  ordersFulfilled?: Prisma.OrderUncheckedUpdateManyWithoutRiderNestedInput
+  ratingsReceived?: Prisma.RatingUncheckedUpdateManyWithoutRateeNestedInput
+  restrictions?: Prisma.RestrictionUncheckedUpdateManyWithoutUserNestedInput
+  riderProfile?: Prisma.RiderProfileUncheckedUpdateOneWithoutUserNestedInput
+  verifications?: Prisma.UserVerificationUncheckedUpdateManyWithoutUserNestedInput
+  wallet?: Prisma.WalletUncheckedUpdateOneWithoutUserNestedInput
+  walletTransactions?: Prisma.WalletTransactionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -2082,29 +2082,29 @@ export type UserUncheckedUpdateWithoutRatingsReceivedInput = {
  */
 
 export type UserCountOutputType = {
-  verifications: number
-  ordersPlaced: number
-  ordersFulfilled: number
-  walletTransactions: number
   cancellationLogs: number
-  restrictions: number
   chatMessages: number
   notifications: number
-  ratingsGiven: number
+  ordersPlaced: number
+  ordersFulfilled: number
   ratingsReceived: number
+  ratingsGiven: number
+  restrictions: number
+  verifications: number
+  walletTransactions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  verifications?: boolean | UserCountOutputTypeCountVerificationsArgs
-  ordersPlaced?: boolean | UserCountOutputTypeCountOrdersPlacedArgs
-  ordersFulfilled?: boolean | UserCountOutputTypeCountOrdersFulfilledArgs
-  walletTransactions?: boolean | UserCountOutputTypeCountWalletTransactionsArgs
   cancellationLogs?: boolean | UserCountOutputTypeCountCancellationLogsArgs
-  restrictions?: boolean | UserCountOutputTypeCountRestrictionsArgs
   chatMessages?: boolean | UserCountOutputTypeCountChatMessagesArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
-  ratingsGiven?: boolean | UserCountOutputTypeCountRatingsGivenArgs
+  ordersPlaced?: boolean | UserCountOutputTypeCountOrdersPlacedArgs
+  ordersFulfilled?: boolean | UserCountOutputTypeCountOrdersFulfilledArgs
   ratingsReceived?: boolean | UserCountOutputTypeCountRatingsReceivedArgs
+  ratingsGiven?: boolean | UserCountOutputTypeCountRatingsGivenArgs
+  restrictions?: boolean | UserCountOutputTypeCountRestrictionsArgs
+  verifications?: boolean | UserCountOutputTypeCountVerificationsArgs
+  walletTransactions?: boolean | UserCountOutputTypeCountWalletTransactionsArgs
 }
 
 /**
@@ -2120,43 +2120,8 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.UserVerificationWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountOrdersPlacedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountOrdersFulfilledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountWalletTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.WalletTransactionWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountCancellationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CancellationLogWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountRestrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.RestrictionWhereInput
 }
 
 /**
@@ -2176,8 +2141,15 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountRatingsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.RatingWhereInput
+export type UserCountOutputTypeCountOrdersPlacedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOrdersFulfilledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderWhereInput
 }
 
 /**
@@ -2185,6 +2157,34 @@ export type UserCountOutputTypeCountRatingsGivenArgs<ExtArgs extends runtime.Typ
  */
 export type UserCountOutputTypeCountRatingsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.RatingWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRatingsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RatingWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRestrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RestrictionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVerificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserVerificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWalletTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WalletTransactionWhereInput
 }
 
 
@@ -2197,19 +2197,19 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isBlocked?: boolean
   createdAt?: boolean
   refreshTokenHash?: boolean
-  verifications?: boolean | Prisma.User$verificationsArgs<ExtArgs>
-  riderProfile?: boolean | Prisma.User$riderProfileArgs<ExtArgs>
+  cancellationLogs?: boolean | Prisma.User$cancellationLogsArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
   merchantProfile?: boolean | Prisma.User$merchantProfileArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   ordersPlaced?: boolean | Prisma.User$ordersPlacedArgs<ExtArgs>
   ordersFulfilled?: boolean | Prisma.User$ordersFulfilledArgs<ExtArgs>
+  ratingsReceived?: boolean | Prisma.User$ratingsReceivedArgs<ExtArgs>
+  ratingsGiven?: boolean | Prisma.User$ratingsGivenArgs<ExtArgs>
+  restrictions?: boolean | Prisma.User$restrictionsArgs<ExtArgs>
+  riderProfile?: boolean | Prisma.User$riderProfileArgs<ExtArgs>
+  verifications?: boolean | Prisma.User$verificationsArgs<ExtArgs>
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   walletTransactions?: boolean | Prisma.User$walletTransactionsArgs<ExtArgs>
-  cancellationLogs?: boolean | Prisma.User$cancellationLogsArgs<ExtArgs>
-  restrictions?: boolean | Prisma.User$restrictionsArgs<ExtArgs>
-  chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
-  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
-  ratingsGiven?: boolean | Prisma.User$ratingsGivenArgs<ExtArgs>
-  ratingsReceived?: boolean | Prisma.User$ratingsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2248,19 +2248,19 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role" | "fullName" | "phone" | "isVerified" | "isBlocked" | "createdAt" | "refreshTokenHash", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  verifications?: boolean | Prisma.User$verificationsArgs<ExtArgs>
-  riderProfile?: boolean | Prisma.User$riderProfileArgs<ExtArgs>
+  cancellationLogs?: boolean | Prisma.User$cancellationLogsArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
   merchantProfile?: boolean | Prisma.User$merchantProfileArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   ordersPlaced?: boolean | Prisma.User$ordersPlacedArgs<ExtArgs>
   ordersFulfilled?: boolean | Prisma.User$ordersFulfilledArgs<ExtArgs>
+  ratingsReceived?: boolean | Prisma.User$ratingsReceivedArgs<ExtArgs>
+  ratingsGiven?: boolean | Prisma.User$ratingsGivenArgs<ExtArgs>
+  restrictions?: boolean | Prisma.User$restrictionsArgs<ExtArgs>
+  riderProfile?: boolean | Prisma.User$riderProfileArgs<ExtArgs>
+  verifications?: boolean | Prisma.User$verificationsArgs<ExtArgs>
   wallet?: boolean | Prisma.User$walletArgs<ExtArgs>
   walletTransactions?: boolean | Prisma.User$walletTransactionsArgs<ExtArgs>
-  cancellationLogs?: boolean | Prisma.User$cancellationLogsArgs<ExtArgs>
-  restrictions?: boolean | Prisma.User$restrictionsArgs<ExtArgs>
-  chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
-  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
-  ratingsGiven?: boolean | Prisma.User$ratingsGivenArgs<ExtArgs>
-  ratingsReceived?: boolean | Prisma.User$ratingsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2269,19 +2269,19 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    verifications: Prisma.$UserVerificationPayload<ExtArgs>[]
-    riderProfile: Prisma.$RiderProfilePayload<ExtArgs> | null
+    cancellationLogs: Prisma.$CancellationLogPayload<ExtArgs>[]
+    chatMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
     merchantProfile: Prisma.$MerchantProfilePayload<ExtArgs> | null
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
     ordersPlaced: Prisma.$OrderPayload<ExtArgs>[]
     ordersFulfilled: Prisma.$OrderPayload<ExtArgs>[]
+    ratingsReceived: Prisma.$RatingPayload<ExtArgs>[]
+    ratingsGiven: Prisma.$RatingPayload<ExtArgs>[]
+    restrictions: Prisma.$RestrictionPayload<ExtArgs>[]
+    riderProfile: Prisma.$RiderProfilePayload<ExtArgs> | null
+    verifications: Prisma.$UserVerificationPayload<ExtArgs>[]
     wallet: Prisma.$WalletPayload<ExtArgs> | null
     walletTransactions: Prisma.$WalletTransactionPayload<ExtArgs>[]
-    cancellationLogs: Prisma.$CancellationLogPayload<ExtArgs>[]
-    restrictions: Prisma.$RestrictionPayload<ExtArgs>[]
-    chatMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
-    notifications: Prisma.$NotificationPayload<ExtArgs>[]
-    ratingsGiven: Prisma.$RatingPayload<ExtArgs>[]
-    ratingsReceived: Prisma.$RatingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2686,19 +2686,19 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  verifications<T extends Prisma.User$verificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  riderProfile<T extends Prisma.User$riderProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$riderProfileArgs<ExtArgs>>): Prisma.Prisma__RiderProfileClient<runtime.Types.Result.GetResult<Prisma.$RiderProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  cancellationLogs<T extends Prisma.User$cancellationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cancellationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CancellationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatMessages<T extends Prisma.User$chatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantProfile<T extends Prisma.User$merchantProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$merchantProfileArgs<ExtArgs>>): Prisma.Prisma__MerchantProfileClient<runtime.Types.Result.GetResult<Prisma.$MerchantProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ordersPlaced<T extends Prisma.User$ordersPlacedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ordersPlacedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ordersFulfilled<T extends Prisma.User$ordersFulfilledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ordersFulfilledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ratingsReceived<T extends Prisma.User$ratingsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ratingsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ratingsGiven<T extends Prisma.User$ratingsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ratingsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  restrictions<T extends Prisma.User$restrictionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$restrictionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RestrictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  riderProfile<T extends Prisma.User$riderProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$riderProfileArgs<ExtArgs>>): Prisma.Prisma__RiderProfileClient<runtime.Types.Result.GetResult<Prisma.$RiderProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  verifications<T extends Prisma.User$verificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   wallet<T extends Prisma.User$walletArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$walletArgs<ExtArgs>>): Prisma.Prisma__WalletClient<runtime.Types.Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   walletTransactions<T extends Prisma.User$walletTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$walletTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  cancellationLogs<T extends Prisma.User$cancellationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cancellationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CancellationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  restrictions<T extends Prisma.User$restrictionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$restrictionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RestrictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  chatMessages<T extends Prisma.User$chatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  ratingsGiven<T extends Prisma.User$ratingsGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ratingsGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  ratingsReceived<T extends Prisma.User$ratingsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ratingsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3124,46 +3124,51 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.verifications
+ * User.cancellationLogs
  */
-export type User$verificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$cancellationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the UserVerification
+   * Select specific fields to fetch from the CancellationLog
    */
-  select?: Prisma.UserVerificationSelect<ExtArgs> | null
+  select?: Prisma.CancellationLogSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the UserVerification
+   * Omit specific fields from the CancellationLog
    */
-  omit?: Prisma.UserVerificationOmit<ExtArgs> | null
+  omit?: Prisma.CancellationLogOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserVerificationInclude<ExtArgs> | null
-  where?: Prisma.UserVerificationWhereInput
-  orderBy?: Prisma.UserVerificationOrderByWithRelationInput | Prisma.UserVerificationOrderByWithRelationInput[]
-  cursor?: Prisma.UserVerificationWhereUniqueInput
+  include?: Prisma.CancellationLogInclude<ExtArgs> | null
+  where?: Prisma.CancellationLogWhereInput
+  orderBy?: Prisma.CancellationLogOrderByWithRelationInput | Prisma.CancellationLogOrderByWithRelationInput[]
+  cursor?: Prisma.CancellationLogWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.UserVerificationScalarFieldEnum | Prisma.UserVerificationScalarFieldEnum[]
+  distinct?: Prisma.CancellationLogScalarFieldEnum | Prisma.CancellationLogScalarFieldEnum[]
 }
 
 /**
- * User.riderProfile
+ * User.chatMessages
  */
-export type User$riderProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$chatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the RiderProfile
+   * Select specific fields to fetch from the ChatMessage
    */
-  select?: Prisma.RiderProfileSelect<ExtArgs> | null
+  select?: Prisma.ChatMessageSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the RiderProfile
+   * Omit specific fields from the ChatMessage
    */
-  omit?: Prisma.RiderProfileOmit<ExtArgs> | null
+  omit?: Prisma.ChatMessageOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.RiderProfileInclude<ExtArgs> | null
-  where?: Prisma.RiderProfileWhereInput
+  include?: Prisma.ChatMessageInclude<ExtArgs> | null
+  where?: Prisma.ChatMessageWhereInput
+  orderBy?: Prisma.ChatMessageOrderByWithRelationInput | Prisma.ChatMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ChatMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatMessageScalarFieldEnum | Prisma.ChatMessageScalarFieldEnum[]
 }
 
 /**
@@ -3183,6 +3188,30 @@ export type User$merchantProfileArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.MerchantProfileInclude<ExtArgs> | null
   where?: Prisma.MerchantProfileWhereInput
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**
@@ -3234,6 +3263,121 @@ export type User$ordersFulfilledArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * User.ratingsReceived
+ */
+export type User$ratingsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Rating
+   */
+  select?: Prisma.RatingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Rating
+   */
+  omit?: Prisma.RatingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RatingInclude<ExtArgs> | null
+  where?: Prisma.RatingWhereInput
+  orderBy?: Prisma.RatingOrderByWithRelationInput | Prisma.RatingOrderByWithRelationInput[]
+  cursor?: Prisma.RatingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RatingScalarFieldEnum | Prisma.RatingScalarFieldEnum[]
+}
+
+/**
+ * User.ratingsGiven
+ */
+export type User$ratingsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Rating
+   */
+  select?: Prisma.RatingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Rating
+   */
+  omit?: Prisma.RatingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RatingInclude<ExtArgs> | null
+  where?: Prisma.RatingWhereInput
+  orderBy?: Prisma.RatingOrderByWithRelationInput | Prisma.RatingOrderByWithRelationInput[]
+  cursor?: Prisma.RatingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RatingScalarFieldEnum | Prisma.RatingScalarFieldEnum[]
+}
+
+/**
+ * User.restrictions
+ */
+export type User$restrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Restriction
+   */
+  select?: Prisma.RestrictionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Restriction
+   */
+  omit?: Prisma.RestrictionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RestrictionInclude<ExtArgs> | null
+  where?: Prisma.RestrictionWhereInput
+  orderBy?: Prisma.RestrictionOrderByWithRelationInput | Prisma.RestrictionOrderByWithRelationInput[]
+  cursor?: Prisma.RestrictionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RestrictionScalarFieldEnum | Prisma.RestrictionScalarFieldEnum[]
+}
+
+/**
+ * User.riderProfile
+ */
+export type User$riderProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RiderProfile
+   */
+  select?: Prisma.RiderProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RiderProfile
+   */
+  omit?: Prisma.RiderProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RiderProfileInclude<ExtArgs> | null
+  where?: Prisma.RiderProfileWhereInput
+}
+
+/**
+ * User.verifications
+ */
+export type User$verificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserVerification
+   */
+  select?: Prisma.UserVerificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserVerification
+   */
+  omit?: Prisma.UserVerificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserVerificationInclude<ExtArgs> | null
+  where?: Prisma.UserVerificationWhereInput
+  orderBy?: Prisma.UserVerificationOrderByWithRelationInput | Prisma.UserVerificationOrderByWithRelationInput[]
+  cursor?: Prisma.UserVerificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserVerificationScalarFieldEnum | Prisma.UserVerificationScalarFieldEnum[]
+}
+
+/**
  * User.wallet
  */
 export type User$walletArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3274,150 +3418,6 @@ export type User$walletTransactionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.WalletTransactionScalarFieldEnum | Prisma.WalletTransactionScalarFieldEnum[]
-}
-
-/**
- * User.cancellationLogs
- */
-export type User$cancellationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CancellationLog
-   */
-  select?: Prisma.CancellationLogSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CancellationLog
-   */
-  omit?: Prisma.CancellationLogOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CancellationLogInclude<ExtArgs> | null
-  where?: Prisma.CancellationLogWhereInput
-  orderBy?: Prisma.CancellationLogOrderByWithRelationInput | Prisma.CancellationLogOrderByWithRelationInput[]
-  cursor?: Prisma.CancellationLogWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CancellationLogScalarFieldEnum | Prisma.CancellationLogScalarFieldEnum[]
-}
-
-/**
- * User.restrictions
- */
-export type User$restrictionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Restriction
-   */
-  select?: Prisma.RestrictionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Restriction
-   */
-  omit?: Prisma.RestrictionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RestrictionInclude<ExtArgs> | null
-  where?: Prisma.RestrictionWhereInput
-  orderBy?: Prisma.RestrictionOrderByWithRelationInput | Prisma.RestrictionOrderByWithRelationInput[]
-  cursor?: Prisma.RestrictionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.RestrictionScalarFieldEnum | Prisma.RestrictionScalarFieldEnum[]
-}
-
-/**
- * User.chatMessages
- */
-export type User$chatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ChatMessage
-   */
-  select?: Prisma.ChatMessageSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ChatMessage
-   */
-  omit?: Prisma.ChatMessageOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ChatMessageInclude<ExtArgs> | null
-  where?: Prisma.ChatMessageWhereInput
-  orderBy?: Prisma.ChatMessageOrderByWithRelationInput | Prisma.ChatMessageOrderByWithRelationInput[]
-  cursor?: Prisma.ChatMessageWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ChatMessageScalarFieldEnum | Prisma.ChatMessageScalarFieldEnum[]
-}
-
-/**
- * User.notifications
- */
-export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Notification
-   */
-  select?: Prisma.NotificationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Notification
-   */
-  omit?: Prisma.NotificationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.NotificationInclude<ExtArgs> | null
-  where?: Prisma.NotificationWhereInput
-  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
-  cursor?: Prisma.NotificationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
-}
-
-/**
- * User.ratingsGiven
- */
-export type User$ratingsGivenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Rating
-   */
-  select?: Prisma.RatingSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Rating
-   */
-  omit?: Prisma.RatingOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RatingInclude<ExtArgs> | null
-  where?: Prisma.RatingWhereInput
-  orderBy?: Prisma.RatingOrderByWithRelationInput | Prisma.RatingOrderByWithRelationInput[]
-  cursor?: Prisma.RatingWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.RatingScalarFieldEnum | Prisma.RatingScalarFieldEnum[]
-}
-
-/**
- * User.ratingsReceived
- */
-export type User$ratingsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Rating
-   */
-  select?: Prisma.RatingSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Rating
-   */
-  omit?: Prisma.RatingOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RatingInclude<ExtArgs> | null
-  where?: Prisma.RatingWhereInput
-  orderBy?: Prisma.RatingOrderByWithRelationInput | Prisma.RatingOrderByWithRelationInput[]
-  cursor?: Prisma.RatingWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.RatingScalarFieldEnum | Prisma.RatingScalarFieldEnum[]
 }
 
 /**

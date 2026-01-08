@@ -5,33 +5,31 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql" // or mysql, sqlite, etc.
+  provider = "postgresql"
 }
 
 model User {
-  id               String   @id @default(uuid()) @db.Uuid
-  role             String
-  fullName         String
-  phone            String   @unique
-  isVerified       Boolean  @default(false)
-  isBlocked        Boolean  @default(false)
-  createdAt        DateTime @default(now())
-  refreshTokenHash String? // 👈 IMPORTANT
-
-  // Relations
-  verifications      UserVerification[]
-  riderProfile       RiderProfile?
+  id                 String              @id @default(uuid()) @db.Uuid
+  role               String
+  fullName           String
+  phone              String              @unique
+  isVerified         Boolean             @default(false)
+  isBlocked          Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  refreshTokenHash   String?
+  cancellationLogs   CancellationLog[]
+  chatMessages       ChatMessage[]
   merchantProfile    MerchantProfile?
+  notifications      Notification[]
   ordersPlaced       Order[]             @relation("CustomerOrders")
   ordersFulfilled    Order[]             @relation("RiderOrders")
+  ratingsReceived    Rating[]            @relation("RatingsReceived")
+  ratingsGiven       Rating[]            @relation("RatingsGiven")
+  restrictions       Restriction[]
+  riderProfile       RiderProfile?
+  verifications      UserVerification[]
   wallet             Wallet?
   walletTransactions WalletTransaction[]
-  cancellationLogs   CancellationLog[]
-  restrictions       Restriction[]
-  chatMessages       ChatMessage[]
-  notifications      Notification[]
-  ratingsGiven       Rating[]            @relation("RatingsGiven")
-  ratingsReceived    Rating[]            @relation("RatingsReceived")
 }
 
 model UserVerification {
@@ -41,8 +39,7 @@ model UserVerification {
   documentUrl      String
   status           String
   verifiedAt       DateTime?
-
-  user User @relation(fields: [userId], references: [id])
+  user             User      @relation(fields: [userId], references: [id])
 }
 
 model RiderProfile {
@@ -51,8 +48,7 @@ model RiderProfile {
   vehicleNumber String
   isOnline      Boolean @default(false)
   rating        Float?
-
-  user User @relation(fields: [userId], references: [id])
+  user          User    @relation(fields: [userId], references: [id])
 }
 
 model MerchantProfile {
@@ -60,37 +56,33 @@ model MerchantProfile {
   businessName String
   approved     Boolean  @default(false)
   createdAt    DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id])
+  user         User     @relation(fields: [userId], references: [id])
 }
 
 model Order {
-  id             String    @id @default(uuid()) @db.Uuid
-  customerId     String    @db.Uuid
-  riderId        String?   @db.Uuid
-  orderType      String
-  category       String
-  pickupAddress  String
-  dropoffAddress String
-  pickupLat      Float
-  pickupLng      Float
-  dropLat        Float
-  dropLng        Float
-  scheduledTime  DateTime?
-  status         String
-  amount         Decimal   @db.Decimal(10, 2)
-  createdAt      DateTime  @default(now())
-
-  customer User  @relation("CustomerOrders", fields: [customerId], references: [id])
-  rider    User? @relation("RiderOrders", fields: [riderId], references: [id])
-
-  proofs       OrderProof[]
-  liveTracking LiveTracking?
-  walletTxns   WalletTransaction[]
-  chatMessages ChatMessage[]
-  ratings      Rating[]
-
+  id               String              @id @default(uuid()) @db.Uuid
+  customerId       String              @db.Uuid
+  riderId          String?             @db.Uuid
+  orderType        String
+  category         String
+  pickupAddress    String
+  dropoffAddress   String
+  pickupLat        Float
+  pickupLng        Float
+  dropLat          Float
+  dropLng          Float
+  scheduledTime    DateTime?
+  status           String
+  amount           Decimal             @db.Decimal(10, 2)
+  createdAt        DateTime            @default(now())
   cancellationLogs CancellationLog[]
+  chatMessages     ChatMessage[]
+  liveTracking     LiveTracking?
+  customer         User                @relation("CustomerOrders", fields: [customerId], references: [id])
+  rider            User?               @relation("RiderOrders", fields: [riderId], references: [id])
+  proofs           OrderProof[]
+  ratings          Rating[]
+  walletTxns       WalletTransaction[]
 }
 
 model OrderProof {
@@ -100,8 +92,7 @@ model OrderProof {
   imageUrl  String?
   videoUrl  String?
   createdAt DateTime @default(now())
-
-  order Order @relation(fields: [orderId], references: [id])
+  order     Order    @relation(fields: [orderId], references: [id])
 }
 
 model LiveTracking {
@@ -109,16 +100,14 @@ model LiveTracking {
   lat       Float
   lng       Float
   updatedAt DateTime @updatedAt
-
-  order Order @relation(fields: [orderId], references: [id])
+  order     Order    @relation(fields: [orderId], references: [id])
 }
 
 model Wallet {
   userId    String   @id @db.Uuid
   balance   Decimal  @default(0) @db.Decimal(12, 2)
   updatedAt DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model WalletTransaction {
@@ -130,9 +119,8 @@ model WalletTransaction {
   reference String
   status    String
   createdAt DateTime @default(now())
-
-  user  User   @relation(fields: [userId], references: [id])
-  order Order? @relation(fields: [orderId], references: [id])
+  order     Order?   @relation(fields: [orderId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model CancellationLog {
@@ -141,9 +129,8 @@ model CancellationLog {
   orderId   String   @db.Uuid
   reason    String
   createdAt DateTime @default(now())
-
-  user  User  @relation(fields: [userId], references: [id])
-  order Order @relation(fields: [orderId], references: [id])
+  order     Order    @relation(fields: [orderId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Restriction {
@@ -152,8 +139,7 @@ model Restriction {
   reason          String
   restrictedUntil DateTime?
   createdAt       DateTime  @default(now())
-
-  user User @relation(fields: [userId], references: [id])
+  user            User      @relation(fields: [userId], references: [id])
 }
 
 model ChatMessage {
@@ -162,9 +148,8 @@ model ChatMessage {
   senderId  String   @db.Uuid
   message   String
   createdAt DateTime @default(now())
-
-  order  Order @relation(fields: [orderId], references: [id])
-  sender User  @relation(fields: [senderId], references: [id])
+  order     Order    @relation(fields: [orderId], references: [id])
+  sender    User     @relation(fields: [senderId], references: [id])
 }
 
 model Notification {
@@ -174,8 +159,7 @@ model Notification {
   body      String
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Rating {
@@ -186,8 +170,7 @@ model Rating {
   rating    Int
   comment   String?
   createdAt DateTime @default(now())
-
-  order Order @relation(fields: [orderId], references: [id])
-  rater User  @relation("RatingsGiven", fields: [raterId], references: [id])
-  ratee User  @relation("RatingsReceived", fields: [rateeId], references: [id])
+  order     Order    @relation(fields: [orderId], references: [id])
+  ratee     User     @relation("RatingsReceived", fields: [rateeId], references: [id])
+  rater     User     @relation("RatingsGiven", fields: [raterId], references: [id])
 }

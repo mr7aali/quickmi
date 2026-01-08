@@ -21,8 +21,8 @@ export class AuthService {
 
   // ================= SEND OTP =================
   async sendOtp(phone: string) {
-    await this.twilio.sendOtp(phone);
-    return { message: 'OTP sent successfully' };
+    const result = await this.twilio.sendOtp(phone);
+    return { message: 'OTP sent successfully', result };
   }
 
   // ================= VERIFY OTP =================
