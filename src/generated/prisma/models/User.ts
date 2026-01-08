@@ -32,7 +32,9 @@ export type UserMinAggregateOutputType = {
   isVerified: boolean | null
   isBlocked: boolean | null
   createdAt: Date | null
+  profileImag: string | null
   refreshTokenHash: string | null
+  email: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -43,7 +45,9 @@ export type UserMaxAggregateOutputType = {
   isVerified: boolean | null
   isBlocked: boolean | null
   createdAt: Date | null
+  profileImag: string | null
   refreshTokenHash: string | null
+  email: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -54,7 +58,9 @@ export type UserCountAggregateOutputType = {
   isVerified: number
   isBlocked: number
   createdAt: number
+  profileImag: number
   refreshTokenHash: number
+  email: number
   _all: number
 }
 
@@ -67,7 +73,9 @@ export type UserMinAggregateInputType = {
   isVerified?: true
   isBlocked?: true
   createdAt?: true
+  profileImag?: true
   refreshTokenHash?: true
+  email?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -78,7 +86,9 @@ export type UserMaxAggregateInputType = {
   isVerified?: true
   isBlocked?: true
   createdAt?: true
+  profileImag?: true
   refreshTokenHash?: true
+  email?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -89,7 +99,9 @@ export type UserCountAggregateInputType = {
   isVerified?: true
   isBlocked?: true
   createdAt?: true
+  profileImag?: true
   refreshTokenHash?: true
+  email?: true
   _all?: true
 }
 
@@ -173,7 +185,9 @@ export type UserGroupByOutputType = {
   isVerified: boolean
   isBlocked: boolean
   createdAt: Date
+  profileImag: string
   refreshTokenHash: string | null
+  email: string | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -205,7 +219,9 @@ export type UserWhereInput = {
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   isBlocked?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  profileImag?: Prisma.StringFilter<"User"> | string
   refreshTokenHash?: Prisma.StringNullableFilter<"User"> | string | null
+  email?: Prisma.StringNullableFilter<"User"> | string | null
   cancellationLogs?: Prisma.CancellationLogListRelationFilter
   chatMessages?: Prisma.ChatMessageListRelationFilter
   merchantProfile?: Prisma.XOR<Prisma.MerchantProfileNullableScalarRelationFilter, Prisma.MerchantProfileWhereInput> | null
@@ -229,7 +245,9 @@ export type UserOrderByWithRelationInput = {
   isVerified?: Prisma.SortOrder
   isBlocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  profileImag?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   cancellationLogs?: Prisma.CancellationLogOrderByRelationAggregateInput
   chatMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
   merchantProfile?: Prisma.MerchantProfileOrderByWithRelationInput
@@ -256,7 +274,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isVerified?: Prisma.BoolFilter<"User"> | boolean
   isBlocked?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  profileImag?: Prisma.StringFilter<"User"> | string
   refreshTokenHash?: Prisma.StringNullableFilter<"User"> | string | null
+  email?: Prisma.StringNullableFilter<"User"> | string | null
   cancellationLogs?: Prisma.CancellationLogListRelationFilter
   chatMessages?: Prisma.ChatMessageListRelationFilter
   merchantProfile?: Prisma.XOR<Prisma.MerchantProfileNullableScalarRelationFilter, Prisma.MerchantProfileWhereInput> | null
@@ -280,7 +300,9 @@ export type UserOrderByWithAggregationInput = {
   isVerified?: Prisma.SortOrder
   isBlocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  profileImag?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -297,7 +319,9 @@ export type UserScalarWhereWithAggregatesInput = {
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isBlocked?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  profileImag?: Prisma.StringWithAggregatesFilter<"User"> | string
   refreshTokenHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -308,7 +332,9 @@ export type UserCreateInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -332,7 +358,9 @@ export type UserUncheckedCreateInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -356,7 +384,9 @@ export type UserUpdateInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -380,7 +410,9 @@ export type UserUncheckedUpdateInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -404,7 +436,9 @@ export type UserCreateManyInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -415,7 +449,9 @@ export type UserUpdateManyMutationInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -426,7 +462,9 @@ export type UserUncheckedUpdateManyInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -437,7 +475,9 @@ export type UserCountOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   isBlocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  profileImag?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -448,7 +488,9 @@ export type UserMaxOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   isBlocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  profileImag?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -459,7 +501,9 @@ export type UserMinOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
   isBlocked?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  profileImag?: Prisma.SortOrder
   refreshTokenHash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -680,7 +724,9 @@ export type UserCreateWithoutVerificationsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -703,7 +749,9 @@ export type UserUncheckedCreateWithoutVerificationsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -742,7 +790,9 @@ export type UserUpdateWithoutVerificationsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -765,7 +815,9 @@ export type UserUncheckedUpdateWithoutVerificationsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -788,7 +840,9 @@ export type UserCreateWithoutRiderProfileInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -811,7 +865,9 @@ export type UserUncheckedCreateWithoutRiderProfileInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -850,7 +906,9 @@ export type UserUpdateWithoutRiderProfileInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -873,7 +931,9 @@ export type UserUncheckedUpdateWithoutRiderProfileInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -896,7 +956,9 @@ export type UserCreateWithoutMerchantProfileInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -919,7 +981,9 @@ export type UserUncheckedCreateWithoutMerchantProfileInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -958,7 +1022,9 @@ export type UserUpdateWithoutMerchantProfileInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -981,7 +1047,9 @@ export type UserUncheckedUpdateWithoutMerchantProfileInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -1004,7 +1072,9 @@ export type UserCreateWithoutOrdersPlacedInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1027,7 +1097,9 @@ export type UserUncheckedCreateWithoutOrdersPlacedInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1055,7 +1127,9 @@ export type UserCreateWithoutOrdersFulfilledInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1078,7 +1152,9 @@ export type UserUncheckedCreateWithoutOrdersFulfilledInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1117,7 +1193,9 @@ export type UserUpdateWithoutOrdersPlacedInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -1140,7 +1218,9 @@ export type UserUncheckedUpdateWithoutOrdersPlacedInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1174,7 +1254,9 @@ export type UserUpdateWithoutOrdersFulfilledInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -1197,7 +1279,9 @@ export type UserUncheckedUpdateWithoutOrdersFulfilledInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1220,7 +1304,9 @@ export type UserCreateWithoutWalletInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1243,7 +1329,9 @@ export type UserUncheckedCreateWithoutWalletInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1282,7 +1370,9 @@ export type UserUpdateWithoutWalletInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -1305,7 +1395,9 @@ export type UserUncheckedUpdateWithoutWalletInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1328,7 +1420,9 @@ export type UserCreateWithoutWalletTransactionsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1351,7 +1445,9 @@ export type UserUncheckedCreateWithoutWalletTransactionsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1390,7 +1486,9 @@ export type UserUpdateWithoutWalletTransactionsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -1413,7 +1511,9 @@ export type UserUncheckedUpdateWithoutWalletTransactionsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1436,7 +1536,9 @@ export type UserCreateWithoutCancellationLogsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -1459,7 +1561,9 @@ export type UserUncheckedCreateWithoutCancellationLogsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -1498,7 +1602,9 @@ export type UserUpdateWithoutCancellationLogsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -1521,7 +1627,9 @@ export type UserUncheckedUpdateWithoutCancellationLogsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -1544,7 +1652,9 @@ export type UserCreateWithoutRestrictionsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1567,7 +1677,9 @@ export type UserUncheckedCreateWithoutRestrictionsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1606,7 +1718,9 @@ export type UserUpdateWithoutRestrictionsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -1629,7 +1743,9 @@ export type UserUncheckedUpdateWithoutRestrictionsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1652,7 +1768,9 @@ export type UserCreateWithoutChatMessagesInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -1675,7 +1793,9 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -1714,7 +1834,9 @@ export type UserUpdateWithoutChatMessagesInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -1737,7 +1859,9 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -1760,7 +1884,9 @@ export type UserCreateWithoutNotificationsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1783,7 +1909,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1822,7 +1950,9 @@ export type UserUpdateWithoutNotificationsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -1845,7 +1975,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1868,7 +2000,9 @@ export type UserCreateWithoutRatingsReceivedInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1891,7 +2025,9 @@ export type UserUncheckedCreateWithoutRatingsReceivedInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1919,7 +2055,9 @@ export type UserCreateWithoutRatingsGivenInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
@@ -1942,7 +2080,9 @@ export type UserUncheckedCreateWithoutRatingsGivenInput = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: Date | string
+  profileImag?: string
   refreshTokenHash?: string | null
+  email?: string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutUserInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1981,7 +2121,9 @@ export type UserUpdateWithoutRatingsReceivedInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -2004,7 +2146,9 @@ export type UserUncheckedUpdateWithoutRatingsReceivedInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -2038,7 +2182,9 @@ export type UserUpdateWithoutRatingsGivenInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
@@ -2061,7 +2207,9 @@ export type UserUncheckedUpdateWithoutRatingsGivenInput = {
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isBlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profileImag?: Prisma.StringFieldUpdateOperationsInput | string
   refreshTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutUserNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -2196,7 +2344,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: boolean
+  profileImag?: boolean
   refreshTokenHash?: boolean
+  email?: boolean
   cancellationLogs?: boolean | Prisma.User$cancellationLogsArgs<ExtArgs>
   chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
   merchantProfile?: boolean | Prisma.User$merchantProfileArgs<ExtArgs>
@@ -2221,7 +2371,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: boolean
+  profileImag?: boolean
   refreshTokenHash?: boolean
+  email?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2232,7 +2384,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: boolean
+  profileImag?: boolean
   refreshTokenHash?: boolean
+  email?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -2243,10 +2397,12 @@ export type UserSelectScalar = {
   isVerified?: boolean
   isBlocked?: boolean
   createdAt?: boolean
+  profileImag?: boolean
   refreshTokenHash?: boolean
+  email?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role" | "fullName" | "phone" | "isVerified" | "isBlocked" | "createdAt" | "refreshTokenHash", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role" | "fullName" | "phone" | "isVerified" | "isBlocked" | "createdAt" | "profileImag" | "refreshTokenHash" | "email", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cancellationLogs?: boolean | Prisma.User$cancellationLogsArgs<ExtArgs>
   chatMessages?: boolean | Prisma.User$chatMessagesArgs<ExtArgs>
@@ -2291,7 +2447,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     isVerified: boolean
     isBlocked: boolean
     createdAt: Date
+    profileImag: string
     refreshTokenHash: string | null
+    email: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -2735,7 +2893,9 @@ export interface UserFieldRefs {
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly isBlocked: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly profileImag: Prisma.FieldRef<"User", 'String'>
   readonly refreshTokenHash: Prisma.FieldRef<"User", 'String'>
+  readonly email: Prisma.FieldRef<"User", 'String'>
 }
     
 

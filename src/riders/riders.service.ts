@@ -9,14 +9,14 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import type { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
+// import type { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
 import type { UpdateRiderProfileDto } from './dto/update-rider-profile.dto';
 
 @Injectable()
 export class RidersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createProfile(userId: string, createDto: CreateRiderProfileDto) {
+  async createProfile(userId: string) {
     // Check if user is verified
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
@@ -41,10 +41,11 @@ export class RidersService {
     return this.prisma.riderProfile.create({
       data: {
         userId,
-        ...createDto,
       },
       include: {
         user: true,
+        // drivingLicenses: true,
+        // vehicleInformations: true,
       },
     });
   }

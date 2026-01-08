@@ -387,6 +387,8 @@ export const ModelName = {
   User: 'User',
   UserVerification: 'UserVerification',
   RiderProfile: 'RiderProfile',
+  DrivingLicense: 'DrivingLicense',
+  VehicleInformation: 'VehicleInformation',
   MerchantProfile: 'MerchantProfile',
   Order: 'Order',
   OrderProof: 'OrderProof',
@@ -413,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userVerification" | "riderProfile" | "merchantProfile" | "order" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "notification" | "rating"
+    modelProps: "user" | "userVerification" | "riderProfile" | "drivingLicense" | "vehicleInformation" | "merchantProfile" | "order" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "notification" | "rating"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -636,6 +638,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RiderProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RiderProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    DrivingLicense: {
+      payload: Prisma.$DrivingLicensePayload<ExtArgs>
+      fields: Prisma.DrivingLicenseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DrivingLicenseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DrivingLicenseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>
+        }
+        findFirst: {
+          args: Prisma.DrivingLicenseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DrivingLicenseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>
+        }
+        findMany: {
+          args: Prisma.DrivingLicenseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>[]
+        }
+        create: {
+          args: Prisma.DrivingLicenseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>
+        }
+        createMany: {
+          args: Prisma.DrivingLicenseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DrivingLicenseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>[]
+        }
+        delete: {
+          args: Prisma.DrivingLicenseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>
+        }
+        update: {
+          args: Prisma.DrivingLicenseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>
+        }
+        deleteMany: {
+          args: Prisma.DrivingLicenseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DrivingLicenseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DrivingLicenseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>[]
+        }
+        upsert: {
+          args: Prisma.DrivingLicenseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DrivingLicensePayload>
+        }
+        aggregate: {
+          args: Prisma.DrivingLicenseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDrivingLicense>
+        }
+        groupBy: {
+          args: Prisma.DrivingLicenseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DrivingLicenseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DrivingLicenseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DrivingLicenseCountAggregateOutputType> | number
+        }
+      }
+    }
+    VehicleInformation: {
+      payload: Prisma.$VehicleInformationPayload<ExtArgs>
+      fields: Prisma.VehicleInformationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VehicleInformationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VehicleInformationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>
+        }
+        findFirst: {
+          args: Prisma.VehicleInformationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VehicleInformationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>
+        }
+        findMany: {
+          args: Prisma.VehicleInformationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>[]
+        }
+        create: {
+          args: Prisma.VehicleInformationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>
+        }
+        createMany: {
+          args: Prisma.VehicleInformationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VehicleInformationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>[]
+        }
+        delete: {
+          args: Prisma.VehicleInformationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>
+        }
+        update: {
+          args: Prisma.VehicleInformationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>
+        }
+        deleteMany: {
+          args: Prisma.VehicleInformationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VehicleInformationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VehicleInformationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>[]
+        }
+        upsert: {
+          args: Prisma.VehicleInformationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleInformationPayload>
+        }
+        aggregate: {
+          args: Prisma.VehicleInformationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVehicleInformation>
+        }
+        groupBy: {
+          args: Prisma.VehicleInformationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VehicleInformationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VehicleInformationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VehicleInformationCountAggregateOutputType> | number
         }
       }
     }
@@ -1500,7 +1650,9 @@ export const UserScalarFieldEnum = {
   isVerified: 'isVerified',
   isBlocked: 'isBlocked',
   createdAt: 'createdAt',
-  refreshTokenHash: 'refreshTokenHash'
+  profileImag: 'profileImag',
+  refreshTokenHash: 'refreshTokenHash',
+  email: 'email'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -1520,13 +1672,33 @@ export type UserVerificationScalarFieldEnum = (typeof UserVerificationScalarFiel
 
 export const RiderProfileScalarFieldEnum = {
   userId: 'userId',
-  riderType: 'riderType',
-  vehicleNumber: 'vehicleNumber',
   isOnline: 'isOnline',
   rating: 'rating'
 } as const
 
 export type RiderProfileScalarFieldEnum = (typeof RiderProfileScalarFieldEnum)[keyof typeof RiderProfileScalarFieldEnum]
+
+
+export const DrivingLicenseScalarFieldEnum = {
+  userId: 'userId',
+  licenseNo: 'licenseNo',
+  pictureFont: 'pictureFont',
+  pictureBack: 'pictureBack'
+} as const
+
+export type DrivingLicenseScalarFieldEnum = (typeof DrivingLicenseScalarFieldEnum)[keyof typeof DrivingLicenseScalarFieldEnum]
+
+
+export const VehicleInformationScalarFieldEnum = {
+  VehicleModel: 'VehicleModel',
+  userId: 'userId',
+  VehicleType: 'VehicleType',
+  numberPlateNo: 'numberPlateNo',
+  regNumImage: 'regNumImage',
+  VehicleNumPlateImage: 'VehicleNumPlateImage'
+} as const
+
+export type VehicleInformationScalarFieldEnum = (typeof VehicleInformationScalarFieldEnum)[keyof typeof VehicleInformationScalarFieldEnum]
 
 
 export const MerchantProfileScalarFieldEnum = {
@@ -1867,6 +2039,8 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   userVerification?: Prisma.UserVerificationOmit
   riderProfile?: Prisma.RiderProfileOmit
+  drivingLicense?: Prisma.DrivingLicenseOmit
+  vehicleInformation?: Prisma.VehicleInformationOmit
   merchantProfile?: Prisma.MerchantProfileOmit
   order?: Prisma.OrderOmit
   orderProof?: Prisma.OrderProofOmit

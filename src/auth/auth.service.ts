@@ -49,6 +49,15 @@ export class AuthService {
           isVerified: true,
         },
       });
+    } else {
+      await this.prisma.user.update({
+        where: {
+          phone,
+        },
+        data: {
+          isVerified: true,
+        },
+      });
     }
 
     return this.issueTokens(user.id, user.role);

@@ -53,6 +53,16 @@ export type UserVerification = Prisma.UserVerificationModel
  */
 export type RiderProfile = Prisma.RiderProfileModel
 /**
+ * Model DrivingLicense
+ * 
+ */
+export type DrivingLicense = Prisma.DrivingLicenseModel
+/**
+ * Model VehicleInformation
+ * 
+ */
+export type VehicleInformation = Prisma.VehicleInformationModel
+/**
  * Model MerchantProfile
  * 
  */
