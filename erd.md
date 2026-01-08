@@ -1,5 +1,3 @@
-````mermaid
-erDiagram
 ```mermaid
 erDiagram
     USERS {
@@ -7,7 +5,6 @@ erDiagram
         string role
         string full_name
         string phone
-        string email
         boolean is_verified
         boolean is_blocked
         timestamp created_at
@@ -149,10 +146,4 @@ erDiagram
     ORDERS ||--o{ RATINGS : generates
     USERS ||--o{ RATINGS : gives
     USERS ||--o{ RATINGS : receives
-````
-
-...
-
-```
-
 ```

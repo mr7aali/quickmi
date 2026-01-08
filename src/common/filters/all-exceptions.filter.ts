@@ -1,0 +1,83 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import {
+  ExceptionFilter,
+  Catch,
+  ArgumentsHost,
+  HttpException,
+  HttpStatus,
+  Logger,
+} from '@nestjs/common';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client';
+import { Request, Response } from 'express';
+
+@Catch()
+export class AllExceptionsFilter implements ExceptionFilter {
+  private readonly logger = new Logger(AllExceptionsFilter.name);
+
+  catch(exception: unknown, host: ArgumentsHost) {
+    const ctx = host.switchToHttp();
+    const response = ctx.getResponse<Response>();
+    const request = ctx.getRequest<Request>();
+
+    let status = HttpStatus.INTERNAL_SERVER_ERROR;
+    let message = 'Internal server error';
+    let messages: string[] | null = null;
+
+    // ================= PRISMA ERRORS =================
+    if (exception instanceof PrismaClientKnownRequestError) {
+      if (exception.code === 'P2002') {
+        status = HttpStatus.CONFLICT;
+
+        const fields =
+          (exception.meta as any)?.driverAdapterError?.cause?.constraint
+            ?.fields ?? [];
+
+        message = 'Duplicate value';
+        messages = fields.map((field: string) => `${field} already exists`);
+      }
+    }
+
+    // ================= HTTP EXCEPTIONS =================
+    else if (exception instanceof HttpException) {
+      status = exception.getStatus();
+      const responseBody = exception.getResponse();
+
+      // String message
+      if (typeof responseBody === 'string') {
+        message = responseBody;
+      }
+
+      // Object message (ValidationPipe, custom exceptions)
+      else if (typeof responseBody === 'object' && responseBody !== null) {
+        const res = responseBody as any;
+
+        message = res.message || message;
+
+        if (Array.isArray(res.message)) {
+          message = 'Validation failed';
+          messages = res.message;
+        }
+      }
+    }
+
+    const errorResponse = {
+      success: false,
+      statusCode: status,
+      message,
+      messages,
+      timestamp: new Date().toISOString(),
+      path: request.url,
+      method: request.method,
+      hints: exception,
+    };
+
+    this.logger.error(
+      `${request.method} ${request.url}`,
+      exception instanceof Error ? exception.stack : '',
+    );
+
+    response.status(status).json(errorResponse);
+  }
+}

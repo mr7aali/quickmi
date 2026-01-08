@@ -1,0 +1,176 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                 String              @id @default(uuid()) @db.Uuid
+  role               String
+  fullName           String
+  phone              String              @unique
+  isVerified         Boolean             @default(false)
+  isBlocked          Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  refreshTokenHash   String?
+  cancellationLogs   CancellationLog[]
+  chatMessages       ChatMessage[]
+  merchantProfile    MerchantProfile?
+  notifications      Notification[]
+  ordersPlaced       Order[]             @relation("CustomerOrders")
+  ordersFulfilled    Order[]             @relation("RiderOrders")
+  ratingsReceived    Rating[]            @relation("RatingsReceived")
+  ratingsGiven       Rating[]            @relation("RatingsGiven")
+  restrictions       Restriction[]
+  riderProfile       RiderProfile?
+  verifications      UserVerification[]
+  wallet             Wallet?
+  walletTransactions WalletTransaction[]
+}
+
+model UserVerification {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  verificationType String
+  documentUrl      String
+  status           String
+  verifiedAt       DateTime?
+  user             User      @relation(fields: [userId], references: [id])
+}
+
+model RiderProfile {
+  userId        String  @id @db.Uuid
+  riderType     String
+  vehicleNumber String
+  isOnline      Boolean @default(false)
+  rating        Float?
+  user          User    @relation(fields: [userId], references: [id])
+}
+
+model MerchantProfile {
+  userId       String   @id @db.Uuid
+  businessName String
+  approved     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model Order {
+  id               String              @id @default(uuid()) @db.Uuid
+  customerId       String              @db.Uuid
+  riderId          String?             @db.Uuid
+  orderType        String
+  category         String
+  pickupAddress    String
+  dropoffAddress   String
+  pickupLat        Float
+  pickupLng        Float
+  dropLat          Float
+  dropLng          Float
+  scheduledTime    DateTime?
+  status           String
+  amount           Decimal             @db.Decimal(10, 2)
+  createdAt        DateTime            @default(now())
+  cancellationLogs CancellationLog[]
+  chatMessages     ChatMessage[]
+  liveTracking     LiveTracking?
+  customer         User                @relation("CustomerOrders", fields: [customerId], references: [id])
+  rider            User?               @relation("RiderOrders", fields: [riderId], references: [id])
+  proofs           OrderProof[]
+  ratings          Rating[]
+  walletTxns       WalletTransaction[]
+}
+
+model OrderProof {
+  id        String   @id @default(uuid()) @db.Uuid
+  orderId   String   @db.Uuid
+  proofType String
+  imageUrl  String?
+  videoUrl  String?
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id])
+}
+
+model LiveTracking {
+  orderId   String   @id @db.Uuid
+  lat       Float
+  lng       Float
+  updatedAt DateTime @updatedAt
+  order     Order    @relation(fields: [orderId], references: [id])
+}
+
+model Wallet {
+  userId    String   @id @db.Uuid
+  balance   Decimal  @default(0) @db.Decimal(12, 2)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model WalletTransaction {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  orderId   String?  @db.Uuid
+  type      String
+  amount    Decimal  @db.Decimal(10, 2)
+  reference String
+  status    String
+  createdAt DateTime @default(now())
+  order     Order?   @relation(fields: [orderId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model CancellationLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  orderId   String   @db.Uuid
+  reason    String
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Restriction {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @db.Uuid
+  reason          String
+  restrictedUntil DateTime?
+  createdAt       DateTime  @default(now())
+  user            User      @relation(fields: [userId], references: [id])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  orderId   String   @db.Uuid
+  senderId  String   @db.Uuid
+  message   String
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id])
+  sender    User     @relation(fields: [senderId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  title     String
+  body      String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Rating {
+  id        String   @id @default(uuid()) @db.Uuid
+  orderId   String   @db.Uuid
+  raterId   String   @db.Uuid
+  rateeId   String   @db.Uuid
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  order     Order    @relation(fields: [orderId], references: [id])
+  ratee     User     @relation("RatingsReceived", fields: [rateeId], references: [id])
+  rater     User     @relation("RatingsGiven", fields: [raterId], references: [id])
+}
