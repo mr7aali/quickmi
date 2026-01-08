@@ -15,6 +15,8 @@ import { RestrictionsModule } from './restrictions/restrictions.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { RatingsModule } from './ratings/ratings.module';
 import { AuthModule } from './auth/auth.module';
+import { UploadsModule } from './uploads/uploads.module';
+import { DrivingLicenseModule } from './driving-license/driving-license.module';
 
 @Module({
   imports: [
@@ -35,6 +37,8 @@ import { AuthModule } from './auth/auth.module';
     NotificationsModule,
     RatingsModule,
     AuthModule,
+    UploadsModule,
+    DrivingLicenseModule,
   ],
   controllers: [AppController],
   providers: [AppService],

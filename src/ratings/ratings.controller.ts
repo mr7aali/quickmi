@@ -7,7 +7,7 @@ import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 
 // import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 
-// @UseGuards(JwtAuthGuard)
+// +
 @Controller('ratings')
 export class RatingsController {
   constructor(private readonly ratingsService: RatingsService) {}
