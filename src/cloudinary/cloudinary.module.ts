@@ -1,4 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/require-await */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { v2 as cloudinary } from 'cloudinary';
@@ -19,7 +21,7 @@ export const CLOUDINARY_STORAGE = 'CLOUDINARY_STORAGE';
 
         console.log('🔥 Cloudinary config:', {
           cloudName,
-          apiKey,
+          apiKey: apiKey ? '***' + apiKey.slice(-4) : 'missing',
         });
 
         cloudinary.config({
@@ -40,10 +42,13 @@ export const CLOUDINARY_STORAGE = 'CLOUDINARY_STORAGE';
 
         return new CloudinaryStorage({
           cloudinary: cloudinaryInstance,
-          params: {
-            folder: 'driving-licenses',
-            allowed_formats: ['jpg', 'png', 'jpeg'],
-          } as any,
+          params: async (req, file) => {
+            return {
+              folder: 'driving-licenses',
+              allowed_formats: ['jpg', 'png', 'jpeg'],
+              public_id: `${Date.now()}-${file.originalname.split('.')[0]}`,
+            };
+          },
         });
       },
     },

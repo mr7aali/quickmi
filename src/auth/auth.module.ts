@@ -5,7 +5,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { PrismaModule } from 'src/prisma/prisma.module';
-import { FirebaseModule } from 'src/firebase/firebase.module';
+// import { FirebaseModule } from 'src/firebase/firebase.module';
 import { TwilioService } from './twilio.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 // import { FirebaseService } from 'src/firebase/firebase.service';
@@ -13,7 +13,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 @Module({
   imports: [
     PrismaModule, // ✅ REQUIRED
-    FirebaseModule, // 🔥 THIS FIXES YOUR ERROR
+    // FirebaseModule, // 🔥 THIS FIXES YOUR ERROR
     ConfigModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({

@@ -71,7 +71,8 @@ export class AuthService {
     };
 
     const accessToken = this.jwt.sign(payload, {
-      expiresIn: '15m',
+      // expiresIn: '15m',
+      expiresIn: '365d',
     });
 
     const refreshToken = this.jwt.sign(payload, {

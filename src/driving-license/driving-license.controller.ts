@@ -15,8 +15,7 @@ import {
   Inject,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
-import { Multer } from 'multer';
-
+import type { File } from 'multer';
 import { DrivingLicenseService } from './driving-license.service';
 import { CreateDrivingLicenseDto } from './dto/create-driving-license.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
@@ -27,29 +26,24 @@ import { CLOUDINARY_STORAGE } from '../cloudinary/cloudinary.module';
 @Controller('driving-license')
 export class DrivingLicenseController {
   constructor(
-    private readonly service: DrivingLicenseService,
-    @Inject(CLOUDINARY_STORAGE) private readonly storage,
+    private service: DrivingLicenseService,
+    @Inject(CLOUDINARY_STORAGE) private readonly storage: any,
   ) {}
 
   @Post()
   @UseInterceptors(
-    FileFieldsInterceptor(
-      [
-        { name: 'pictureFront', maxCount: 1 },
-        { name: 'pictureBack', maxCount: 1 },
-      ],
-      {
-        storage: undefined, // placeholder, overridden below
-      },
-    ),
+    FileFieldsInterceptor([
+      { name: 'pictureFront', maxCount: 1 },
+      { name: 'pictureBack', maxCount: 1 },
+    ]),
   )
   async create(
     @Body() dto: CreateDrivingLicenseDto,
     @CurrentUser() user: any,
     @UploadedFiles()
     files: {
-      pictureFront?: Multer.File[];
-      pictureBack?: Multer.File[];
+      pictureFront?: File[];
+      pictureBack?: File[];
     },
   ) {
     if (!files?.pictureFront?.[0] || !files?.pictureBack?.[0]) {
@@ -58,6 +52,12 @@ export class DrivingLicenseController {
       );
     }
 
+    console.log('📁 Files uploaded:', {
+      front: files.pictureFront[0].filename,
+      back: files.pictureBack[0].filename,
+    });
+
+    // The path property contains the Cloudinary URL
     return this.service.create({
       userId: user.sub,
       licenseNo: dto.licenseNo,
