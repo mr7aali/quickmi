@@ -32,6 +32,11 @@ export class UsersService {
     });
   }
 
+  async profile(id: string) {
+    return await this.prisma.user.findUnique({
+      where: { id },
+    });
+  }
   // UPDATE
   async update(id: string, data: UpdateUserDto) {
     return await this.prisma.user.update({

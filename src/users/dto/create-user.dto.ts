@@ -1,5 +1,12 @@
+import { False } from './../../generated/prisma/internal/prismaNamespace';
 /* eslint-disable @typescript-eslint/no-unsafe-call */
-import { IsString, IsPhoneNumber, IsEnum } from 'class-validator';
+import {
+  IsString,
+  IsPhoneNumber,
+  IsEnum,
+  IsBoolean,
+  IsOptional,
+} from 'class-validator';
 
 export enum Role {
   ADMIN = 'ADMIN',
@@ -14,4 +21,8 @@ export class CreateUserDto {
   role: Role;
   @IsPhoneNumber()
   phone: string;
+
+  @IsOptional()
+  @IsBoolean()
+  isVerified: boolean = false;
 }
