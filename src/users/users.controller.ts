@@ -29,7 +29,6 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   @Get('me')
   profile(@CurrentUser() user: any) {
-    console.log(user, 'This is currect usr');
     return this.usersService.profile(user?.sub);
   }
   // READ ONE

@@ -34,7 +34,7 @@ async function bootstrap() {
   );
 
   const port = process.env.PORT ?? 5000;
-  console.log(port);
+
   await app.listen(port);
   console.log(`🚀 Nest application is running on: http://localhost:${port}`);
 }

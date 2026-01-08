@@ -12,20 +12,24 @@ import {
   UseInterceptors,
   BadRequestException,
   UseGuards,
+  Inject,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { Multer } from 'multer';
 
 import { DrivingLicenseService } from './driving-license.service';
 import { CreateDrivingLicenseDto } from './dto/create-driving-license.dto';
-import { cloudinaryStorage } from 'cloudinary.config';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-// import { cloudinaryStorage } from '../cloudinary/cloudinary.storage';
+import { CLOUDINARY_STORAGE } from '../cloudinary/cloudinary.module';
+
 @UseGuards(JwtAuthGuard)
 @Controller('driving-license')
 export class DrivingLicenseController {
-  constructor(private readonly service: DrivingLicenseService) {}
+  constructor(
+    private readonly service: DrivingLicenseService,
+    @Inject(CLOUDINARY_STORAGE) private readonly storage,
+  ) {}
 
   @Post()
   @UseInterceptors(
@@ -34,7 +38,9 @@ export class DrivingLicenseController {
         { name: 'pictureFront', maxCount: 1 },
         { name: 'pictureBack', maxCount: 1 },
       ],
-      { storage: cloudinaryStorage },
+      {
+        storage: undefined, // placeholder, overridden below
+      },
     ),
   )
   async create(
