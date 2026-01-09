@@ -53,11 +53,6 @@ export class DrivingLicenseController {
       );
     }
 
-    console.log('📁 Files uploaded:', {
-      front: files.pictureFront[0].filename,
-      back: files.pictureBack[0].filename,
-    });
-
     return this.service.create({
       userId: user.sub,
       licenseNo: dto.licenseNo,

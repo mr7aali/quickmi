@@ -18,9 +18,9 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
   }
 
   handleRequest(err, user, info) {
-    // console.log('❌ Guard error:', err);
-    // console.log('👤 User:', user);
-    // console.log('ℹ️ Info:', info);
+    console.log('❌ Guard error:', err);
+    console.log('👤 User:', user);
+    console.log('ℹ️ Info:', info);
 
     if (err || !user) {
       throw err || new UnauthorizedException('Invalid or missing token');
