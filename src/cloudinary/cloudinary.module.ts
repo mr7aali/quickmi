@@ -19,11 +19,6 @@ export const CLOUDINARY_STORAGE = 'CLOUDINARY_STORAGE';
         const apiKey = config.get<string>('CLOUDINARY_API_KEY');
         const apiSecret = config.get<string>('CLOUDINARY_API_SECRET');
 
-        console.log('🔥 Cloudinary config:', {
-          cloudName,
-          apiKey: apiKey ? '***' + apiKey.slice(-4) : 'missing',
-        });
-
         cloudinary.config({
           cloud_name: cloudName,
           api_key: apiKey,

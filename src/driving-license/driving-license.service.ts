@@ -11,7 +11,6 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CLOUDINARY } from 'src/cloudinary/cloudinary.module';
-// import { CloudinaryService } from '../cloudinary/cloudinary.service';
 
 @Injectable()
 export class DrivingLicenseService {
@@ -52,36 +51,6 @@ export class DrivingLicenseService {
       where: { userId },
     });
   }
-  // async deleteByUserId(userId: string) {
-  //   return this.prisma.drivingLicense.findUnique({
-  //     where: { userId },
-  //   });
-  // }
-
-  // async deleteByUserId(userId: string) {
-  //   const license = await this.prisma.drivingLicense.findUnique({
-  //     where: { userId },
-  //   });
-
-  //   if (!license) {
-  //     throw new NotFoundException('Driving license not found');
-  //   }
-
-  //   // 🔥 Delete images from Cloudinary
-  //   await Promise.all([
-  //     this.cloudinary.delete(license.pictureFrontPid),
-  //     this.cloudinary.delete(license.pictureBackPid),
-  //   ]);
-
-  //   // 🗑️ Delete DB record
-  //   await this.prisma.drivingLicense.delete({
-  //     where: { userId },
-  //   });
-
-  //   return {
-  //     message: 'Driving license and images deleted successfully',
-  //   };
-  // }
 
   async deleteByUserId(userId: string) {
     const license = await this.prisma.drivingLicense.findUnique({
