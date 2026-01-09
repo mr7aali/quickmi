@@ -13,6 +13,7 @@ import {
   BadRequestException,
   UseGuards,
   Inject,
+  Delete,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import type { File } from 'multer';
@@ -57,14 +58,6 @@ export class DrivingLicenseController {
       back: files.pictureBack[0].filename,
     });
 
-    // The path property contains the Cloudinary URL
-    // return this.service.create({
-    //   userId: user.sub,
-    //   licenseNo: dto.licenseNo,
-    //   pictureFont: files.pictureFront[0].path,
-    //   pictureBack: files.pictureBack[0].path,
-    // });
-
     return this.service.create({
       userId: user.sub,
       licenseNo: dto.licenseNo,
@@ -77,10 +70,14 @@ export class DrivingLicenseController {
 
   @Get()
   getByAllUser() {
-    return this.service.findAllUser();
+    return this.service.findAll();
   }
   @Get(':userId')
   getByUser(@Param('userId') userId: string) {
-    return this.service.findByUser(userId);
+    return this.service.findBy(userId);
+  }
+  @Delete(':userId')
+  delete(@Param('userId') userId: string) {
+    return this.service.deleteByUserId(userId);
   }
 }

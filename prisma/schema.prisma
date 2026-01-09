@@ -64,13 +64,13 @@ model RiderProfile {
 //   riderProfile RiderProfile @relation(fields: [userId], references: [userId])
 // }  
 model DrivingLicense {
-  id              String       @id @default(uuid())
-  userId          String       @unique @db.Uuid
+  // id              String       @id @default(uuid())
+  userId          String       @id @unique @db.Uuid
   licenseNo       String
   pictureFrontUrl String
-  pictureFrontPid String
+  pictureFrontPid String?
   pictureBackUrl  String
-  pictureBackPid  String
+  pictureBackPid  String?
   createdAt       DateTime     @default(now())
   riderProfile    RiderProfile @relation(fields: [userId], references: [userId])
 }
@@ -82,9 +82,9 @@ model VehicleInformation {
   VehicleType             String
   numberPlateNo           String
   regNumImage             String
-  regNumImagePid          String
+  regNumImagePid          String?
   VehicleNumPlateImage    String
-  VehicleNumPlateImagePid String
+  VehicleNumPlateImagePid String?
   riderProfile            RiderProfile @relation(fields: [userId], references: [userId])
 }
 

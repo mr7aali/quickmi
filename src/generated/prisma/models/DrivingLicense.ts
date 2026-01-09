@@ -25,7 +25,6 @@ export type AggregateDrivingLicense = {
 }
 
 export type DrivingLicenseMinAggregateOutputType = {
-  id: string | null
   userId: string | null
   licenseNo: string | null
   pictureFrontUrl: string | null
@@ -36,7 +35,6 @@ export type DrivingLicenseMinAggregateOutputType = {
 }
 
 export type DrivingLicenseMaxAggregateOutputType = {
-  id: string | null
   userId: string | null
   licenseNo: string | null
   pictureFrontUrl: string | null
@@ -47,7 +45,6 @@ export type DrivingLicenseMaxAggregateOutputType = {
 }
 
 export type DrivingLicenseCountAggregateOutputType = {
-  id: number
   userId: number
   licenseNo: number
   pictureFrontUrl: number
@@ -60,7 +57,6 @@ export type DrivingLicenseCountAggregateOutputType = {
 
 
 export type DrivingLicenseMinAggregateInputType = {
-  id?: true
   userId?: true
   licenseNo?: true
   pictureFrontUrl?: true
@@ -71,7 +67,6 @@ export type DrivingLicenseMinAggregateInputType = {
 }
 
 export type DrivingLicenseMaxAggregateInputType = {
-  id?: true
   userId?: true
   licenseNo?: true
   pictureFrontUrl?: true
@@ -82,7 +77,6 @@ export type DrivingLicenseMaxAggregateInputType = {
 }
 
 export type DrivingLicenseCountAggregateInputType = {
-  id?: true
   userId?: true
   licenseNo?: true
   pictureFrontUrl?: true
@@ -166,13 +160,12 @@ export type DrivingLicenseGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 export type DrivingLicenseGroupByOutputType = {
-  id: string
   userId: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid: string | null
   createdAt: Date
   _count: DrivingLicenseCountAggregateOutputType | null
   _min: DrivingLicenseMinAggregateOutputType | null
@@ -198,52 +191,48 @@ export type DrivingLicenseWhereInput = {
   AND?: Prisma.DrivingLicenseWhereInput | Prisma.DrivingLicenseWhereInput[]
   OR?: Prisma.DrivingLicenseWhereInput[]
   NOT?: Prisma.DrivingLicenseWhereInput | Prisma.DrivingLicenseWhereInput[]
-  id?: Prisma.StringFilter<"DrivingLicense"> | string
-  userId?: Prisma.StringFilter<"DrivingLicense"> | string
+  userId?: Prisma.UuidFilter<"DrivingLicense"> | string
   licenseNo?: Prisma.StringFilter<"DrivingLicense"> | string
   pictureFrontUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureFrontPid?: Prisma.StringFilter<"DrivingLicense"> | string
+  pictureFrontPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
   pictureBackUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureBackPid?: Prisma.StringFilter<"DrivingLicense"> | string
+  pictureBackPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DrivingLicense"> | Date | string
   riderProfile?: Prisma.XOR<Prisma.RiderProfileScalarRelationFilter, Prisma.RiderProfileWhereInput>
 }
 
 export type DrivingLicenseOrderByWithRelationInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   licenseNo?: Prisma.SortOrder
   pictureFrontUrl?: Prisma.SortOrder
-  pictureFrontPid?: Prisma.SortOrder
+  pictureFrontPid?: Prisma.SortOrderInput | Prisma.SortOrder
   pictureBackUrl?: Prisma.SortOrder
-  pictureBackPid?: Prisma.SortOrder
+  pictureBackPid?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   riderProfile?: Prisma.RiderProfileOrderByWithRelationInput
 }
 
 export type DrivingLicenseWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
   userId?: string
   AND?: Prisma.DrivingLicenseWhereInput | Prisma.DrivingLicenseWhereInput[]
   OR?: Prisma.DrivingLicenseWhereInput[]
   NOT?: Prisma.DrivingLicenseWhereInput | Prisma.DrivingLicenseWhereInput[]
   licenseNo?: Prisma.StringFilter<"DrivingLicense"> | string
   pictureFrontUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureFrontPid?: Prisma.StringFilter<"DrivingLicense"> | string
+  pictureFrontPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
   pictureBackUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureBackPid?: Prisma.StringFilter<"DrivingLicense"> | string
+  pictureBackPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DrivingLicense"> | Date | string
   riderProfile?: Prisma.XOR<Prisma.RiderProfileScalarRelationFilter, Prisma.RiderProfileWhereInput>
-}, "id" | "userId">
+}, "userId" | "userId">
 
 export type DrivingLicenseOrderByWithAggregationInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   licenseNo?: Prisma.SortOrder
   pictureFrontUrl?: Prisma.SortOrder
-  pictureFrontPid?: Prisma.SortOrder
+  pictureFrontPid?: Prisma.SortOrderInput | Prisma.SortOrder
   pictureBackUrl?: Prisma.SortOrder
-  pictureBackPid?: Prisma.SortOrder
+  pictureBackPid?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.DrivingLicenseCountOrderByAggregateInput
   _max?: Prisma.DrivingLicenseMaxOrderByAggregateInput
@@ -254,89 +243,81 @@ export type DrivingLicenseScalarWhereWithAggregatesInput = {
   AND?: Prisma.DrivingLicenseScalarWhereWithAggregatesInput | Prisma.DrivingLicenseScalarWhereWithAggregatesInput[]
   OR?: Prisma.DrivingLicenseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DrivingLicenseScalarWhereWithAggregatesInput | Prisma.DrivingLicenseScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
+  userId?: Prisma.UuidWithAggregatesFilter<"DrivingLicense"> | string
   licenseNo?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
   pictureFrontUrl?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
-  pictureFrontPid?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
+  pictureFrontPid?: Prisma.StringNullableWithAggregatesFilter<"DrivingLicense"> | string | null
   pictureBackUrl?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
-  pictureBackPid?: Prisma.StringWithAggregatesFilter<"DrivingLicense"> | string
+  pictureBackPid?: Prisma.StringNullableWithAggregatesFilter<"DrivingLicense"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DrivingLicense"> | Date | string
 }
 
 export type DrivingLicenseCreateInput = {
-  id?: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid?: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid?: string | null
   createdAt?: Date | string
   riderProfile: Prisma.RiderProfileCreateNestedOneWithoutDrivingLicensesInput
 }
 
 export type DrivingLicenseUncheckedCreateInput = {
-  id?: string
   userId: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid?: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid?: string | null
   createdAt?: Date | string
 }
 
 export type DrivingLicenseUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   riderProfile?: Prisma.RiderProfileUpdateOneRequiredWithoutDrivingLicensesNestedInput
 }
 
 export type DrivingLicenseUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DrivingLicenseCreateManyInput = {
-  id?: string
   userId: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid?: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid?: string | null
   createdAt?: Date | string
 }
 
 export type DrivingLicenseUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DrivingLicenseUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -351,7 +332,6 @@ export type DrivingLicenseOrderByRelationAggregateInput = {
 }
 
 export type DrivingLicenseCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   licenseNo?: Prisma.SortOrder
   pictureFrontUrl?: Prisma.SortOrder
@@ -362,7 +342,6 @@ export type DrivingLicenseCountOrderByAggregateInput = {
 }
 
 export type DrivingLicenseMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   licenseNo?: Prisma.SortOrder
   pictureFrontUrl?: Prisma.SortOrder
@@ -373,7 +352,6 @@ export type DrivingLicenseMaxOrderByAggregateInput = {
 }
 
 export type DrivingLicenseMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   licenseNo?: Prisma.SortOrder
   pictureFrontUrl?: Prisma.SortOrder
@@ -426,22 +404,20 @@ export type DrivingLicenseUncheckedUpdateManyWithoutRiderProfileNestedInput = {
 }
 
 export type DrivingLicenseCreateWithoutRiderProfileInput = {
-  id?: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid?: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid?: string | null
   createdAt?: Date | string
 }
 
 export type DrivingLicenseUncheckedCreateWithoutRiderProfileInput = {
-  id?: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid?: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid?: string | null
   createdAt?: Date | string
 }
 
@@ -475,60 +451,54 @@ export type DrivingLicenseScalarWhereInput = {
   AND?: Prisma.DrivingLicenseScalarWhereInput | Prisma.DrivingLicenseScalarWhereInput[]
   OR?: Prisma.DrivingLicenseScalarWhereInput[]
   NOT?: Prisma.DrivingLicenseScalarWhereInput | Prisma.DrivingLicenseScalarWhereInput[]
-  id?: Prisma.StringFilter<"DrivingLicense"> | string
-  userId?: Prisma.StringFilter<"DrivingLicense"> | string
+  userId?: Prisma.UuidFilter<"DrivingLicense"> | string
   licenseNo?: Prisma.StringFilter<"DrivingLicense"> | string
   pictureFrontUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureFrontPid?: Prisma.StringFilter<"DrivingLicense"> | string
+  pictureFrontPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
   pictureBackUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureBackPid?: Prisma.StringFilter<"DrivingLicense"> | string
+  pictureBackPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DrivingLicense"> | Date | string
 }
 
 export type DrivingLicenseCreateManyRiderProfileInput = {
-  id?: string
   licenseNo: string
   pictureFrontUrl: string
-  pictureFrontPid: string
+  pictureFrontPid?: string | null
   pictureBackUrl: string
-  pictureBackPid: string
+  pictureBackPid?: string | null
   createdAt?: Date | string
 }
 
 export type DrivingLicenseUpdateWithoutRiderProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DrivingLicenseUncheckedUpdateWithoutRiderProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DrivingLicenseUncheckedUpdateManyWithoutRiderProfileInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.StringFieldUpdateOperationsInput | string
+  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type DrivingLicenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   userId?: boolean
   licenseNo?: boolean
   pictureFrontUrl?: boolean
@@ -540,7 +510,6 @@ export type DrivingLicenseSelect<ExtArgs extends runtime.Types.Extensions.Intern
 }, ExtArgs["result"]["drivingLicense"]>
 
 export type DrivingLicenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   userId?: boolean
   licenseNo?: boolean
   pictureFrontUrl?: boolean
@@ -552,7 +521,6 @@ export type DrivingLicenseSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 }, ExtArgs["result"]["drivingLicense"]>
 
 export type DrivingLicenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   userId?: boolean
   licenseNo?: boolean
   pictureFrontUrl?: boolean
@@ -564,7 +532,6 @@ export type DrivingLicenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 }, ExtArgs["result"]["drivingLicense"]>
 
 export type DrivingLicenseSelectScalar = {
-  id?: boolean
   userId?: boolean
   licenseNo?: boolean
   pictureFrontUrl?: boolean
@@ -574,7 +541,7 @@ export type DrivingLicenseSelectScalar = {
   createdAt?: boolean
 }
 
-export type DrivingLicenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "licenseNo" | "pictureFrontUrl" | "pictureFrontPid" | "pictureBackUrl" | "pictureBackPid" | "createdAt", ExtArgs["result"]["drivingLicense"]>
+export type DrivingLicenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "licenseNo" | "pictureFrontUrl" | "pictureFrontPid" | "pictureBackUrl" | "pictureBackPid" | "createdAt", ExtArgs["result"]["drivingLicense"]>
 export type DrivingLicenseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   riderProfile?: boolean | Prisma.RiderProfileDefaultArgs<ExtArgs>
 }
@@ -591,13 +558,12 @@ export type $DrivingLicensePayload<ExtArgs extends runtime.Types.Extensions.Inte
     riderProfile: Prisma.$RiderProfilePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
     userId: string
     licenseNo: string
     pictureFrontUrl: string
-    pictureFrontPid: string
+    pictureFrontPid: string | null
     pictureBackUrl: string
-    pictureBackPid: string
+    pictureBackPid: string | null
     createdAt: Date
   }, ExtArgs["result"]["drivingLicense"]>
   composites: {}
@@ -682,8 +648,8 @@ export interface DrivingLicenseDelegate<ExtArgs extends runtime.Types.Extensions
    * // Get first 10 DrivingLicenses
    * const drivingLicenses = await prisma.drivingLicense.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const drivingLicenseWithIdOnly = await prisma.drivingLicense.findMany({ select: { id: true } })
+   * // Only select the `userId`
+   * const drivingLicenseWithUserIdOnly = await prisma.drivingLicense.findMany({ select: { userId: true } })
    * 
    */
   findMany<T extends DrivingLicenseFindManyArgs>(args?: Prisma.SelectSubset<T, DrivingLicenseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DrivingLicensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -727,9 +693,9 @@ export interface DrivingLicenseDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Create many DrivingLicenses and only return the `id`
-   * const drivingLicenseWithIdOnly = await prisma.drivingLicense.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many DrivingLicenses and only return the `userId`
+   * const drivingLicenseWithUserIdOnly = await prisma.drivingLicense.createManyAndReturn({
+   *   select: { userId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -818,9 +784,9 @@ export interface DrivingLicenseDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Update zero or more DrivingLicenses and only return the `id`
-   * const drivingLicenseWithIdOnly = await prisma.drivingLicense.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more DrivingLicenses and only return the `userId`
+   * const drivingLicenseWithUserIdOnly = await prisma.drivingLicense.updateManyAndReturn({
+   *   select: { userId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1023,7 +989,6 @@ export interface Prisma__DrivingLicenseClient<T, Null = never, ExtArgs extends r
  * Fields of the DrivingLicense model
  */
 export interface DrivingLicenseFieldRefs {
-  readonly id: Prisma.FieldRef<"DrivingLicense", 'String'>
   readonly userId: Prisma.FieldRef<"DrivingLicense", 'String'>
   readonly licenseNo: Prisma.FieldRef<"DrivingLicense", 'String'>
   readonly pictureFrontUrl: Prisma.FieldRef<"DrivingLicense", 'String'>
