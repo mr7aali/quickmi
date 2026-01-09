@@ -32,4 +32,7 @@ export class DrivingLicenseService {
       where: { userId },
     });
   }
+  async findAllUser() {
+    return this.prisma.drivingLicense.findMany({});
+  }
 }

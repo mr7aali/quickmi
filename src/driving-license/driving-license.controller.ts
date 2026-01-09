@@ -66,6 +66,10 @@ export class DrivingLicenseController {
     });
   }
 
+  @Get()
+  getByAllUser() {
+    return this.service.findAllUser();
+  }
   @Get(':userId')
   getByUser(@Param('userId') userId: string) {
     return this.service.findByUser(userId);
