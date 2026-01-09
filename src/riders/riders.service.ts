@@ -1,4 +1,3 @@
-import { DrivingLicense } from './../generated/prisma/client';
 /* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -57,6 +56,39 @@ export class RidersService {
         user: true,
       },
     });
+  }
+  async checkAllDocSumtion(usreId: string) {
+    const drivingLicense = await this.prisma.drivingLicense.findUnique({
+      where: { userId: usreId },
+    });
+    if (!drivingLicense) {
+      throw new NotFoundException('Driving license not found.');
+    }
+    const nationalId = await this.prisma.nationalId.findUnique({
+      where: { userId: usreId },
+    });
+    if (!nationalId) {
+      throw new NotFoundException('National Id not found.');
+    }
+    const vachialInfo = await this.prisma.vehicleInformation.findUnique({
+      where: { userId: usreId },
+    });
+    if (!vachialInfo) {
+      throw new NotFoundException('VehicleInfo not found.');
+    }
+    const user = await this.prisma.user.findUnique({
+      where: { id: usreId },
+      select: {
+        profileImag: true,
+      },
+    });
+
+    if (user && user?.profileImag.length < 3) {
+      throw new NotFoundException('Profile picture not found.');
+    }
+    return {
+      isAllDocSumbitDone: true,
+    };
   }
 
   async findOne(userId: string) {

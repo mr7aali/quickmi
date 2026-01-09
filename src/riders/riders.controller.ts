@@ -39,6 +39,10 @@ export class RidersController {
   getOnlineRiders() {
     return this.ridersService.getOnlineRiders();
   }
+  @Get('check-all-docsumtion')
+  checkAllDocSumtion(@CurrentUser() user: any) {
+    return this.ridersService.checkAllDocSumtion(user.sub);
+  }
 
   @Get(':userId')
   findOne(@Param('userId') userId: string) {
