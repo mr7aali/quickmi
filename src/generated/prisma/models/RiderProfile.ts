@@ -203,6 +203,7 @@ export type RiderProfileWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   drivingLicenses?: Prisma.DrivingLicenseListRelationFilter
   vehicleInformations?: Prisma.VehicleInformationListRelationFilter
+  nationalId?: Prisma.XOR<Prisma.NationalIdNullableScalarRelationFilter, Prisma.NationalIdWhereInput> | null
 }
 
 export type RiderProfileOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type RiderProfileOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   drivingLicenses?: Prisma.DrivingLicenseOrderByRelationAggregateInput
   vehicleInformations?: Prisma.VehicleInformationOrderByRelationAggregateInput
+  nationalId?: Prisma.NationalIdOrderByWithRelationInput
 }
 
 export type RiderProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -224,6 +226,7 @@ export type RiderProfileWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   drivingLicenses?: Prisma.DrivingLicenseListRelationFilter
   vehicleInformations?: Prisma.VehicleInformationListRelationFilter
+  nationalId?: Prisma.XOR<Prisma.NationalIdNullableScalarRelationFilter, Prisma.NationalIdWhereInput> | null
 }, "userId">
 
 export type RiderProfileOrderByWithAggregationInput = {
@@ -252,6 +255,7 @@ export type RiderProfileCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutRiderProfileInput
   drivingLicenses?: Prisma.DrivingLicenseCreateNestedManyWithoutRiderProfileInput
   vehicleInformations?: Prisma.VehicleInformationCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileUncheckedCreateInput = {
@@ -260,6 +264,7 @@ export type RiderProfileUncheckedCreateInput = {
   rating?: number | null
   drivingLicenses?: Prisma.DrivingLicenseUncheckedCreateNestedManyWithoutRiderProfileInput
   vehicleInformations?: Prisma.VehicleInformationUncheckedCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdUncheckedCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileUpdateInput = {
@@ -268,6 +273,7 @@ export type RiderProfileUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutRiderProfileNestedInput
   drivingLicenses?: Prisma.DrivingLicenseUpdateManyWithoutRiderProfileNestedInput
   vehicleInformations?: Prisma.VehicleInformationUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUpdateOneWithoutRiderProfileNestedInput
 }
 
 export type RiderProfileUncheckedUpdateInput = {
@@ -276,6 +282,7 @@ export type RiderProfileUncheckedUpdateInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   drivingLicenses?: Prisma.DrivingLicenseUncheckedUpdateManyWithoutRiderProfileNestedInput
   vehicleInformations?: Prisma.VehicleInformationUncheckedUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUncheckedUpdateOneWithoutRiderProfileNestedInput
 }
 
 export type RiderProfileCreateManyInput = {
@@ -385,6 +392,20 @@ export type RiderProfileUpdateOneRequiredWithoutDrivingLicensesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RiderProfileUpdateToOneWithWhereWithoutDrivingLicensesInput, Prisma.RiderProfileUpdateWithoutDrivingLicensesInput>, Prisma.RiderProfileUncheckedUpdateWithoutDrivingLicensesInput>
 }
 
+export type RiderProfileCreateNestedOneWithoutNationalIdInput = {
+  create?: Prisma.XOR<Prisma.RiderProfileCreateWithoutNationalIdInput, Prisma.RiderProfileUncheckedCreateWithoutNationalIdInput>
+  connectOrCreate?: Prisma.RiderProfileCreateOrConnectWithoutNationalIdInput
+  connect?: Prisma.RiderProfileWhereUniqueInput
+}
+
+export type RiderProfileUpdateOneRequiredWithoutNationalIdNestedInput = {
+  create?: Prisma.XOR<Prisma.RiderProfileCreateWithoutNationalIdInput, Prisma.RiderProfileUncheckedCreateWithoutNationalIdInput>
+  connectOrCreate?: Prisma.RiderProfileCreateOrConnectWithoutNationalIdInput
+  upsert?: Prisma.RiderProfileUpsertWithoutNationalIdInput
+  connect?: Prisma.RiderProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RiderProfileUpdateToOneWithWhereWithoutNationalIdInput, Prisma.RiderProfileUpdateWithoutNationalIdInput>, Prisma.RiderProfileUncheckedUpdateWithoutNationalIdInput>
+}
+
 export type RiderProfileCreateNestedOneWithoutVehicleInformationsInput = {
   create?: Prisma.XOR<Prisma.RiderProfileCreateWithoutVehicleInformationsInput, Prisma.RiderProfileUncheckedCreateWithoutVehicleInformationsInput>
   connectOrCreate?: Prisma.RiderProfileCreateOrConnectWithoutVehicleInformationsInput
@@ -404,6 +425,7 @@ export type RiderProfileCreateWithoutUserInput = {
   rating?: number | null
   drivingLicenses?: Prisma.DrivingLicenseCreateNestedManyWithoutRiderProfileInput
   vehicleInformations?: Prisma.VehicleInformationCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileUncheckedCreateWithoutUserInput = {
@@ -411,6 +433,7 @@ export type RiderProfileUncheckedCreateWithoutUserInput = {
   rating?: number | null
   drivingLicenses?: Prisma.DrivingLicenseUncheckedCreateNestedManyWithoutRiderProfileInput
   vehicleInformations?: Prisma.VehicleInformationUncheckedCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdUncheckedCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileCreateOrConnectWithoutUserInput = {
@@ -434,6 +457,7 @@ export type RiderProfileUpdateWithoutUserInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   drivingLicenses?: Prisma.DrivingLicenseUpdateManyWithoutRiderProfileNestedInput
   vehicleInformations?: Prisma.VehicleInformationUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUpdateOneWithoutRiderProfileNestedInput
 }
 
 export type RiderProfileUncheckedUpdateWithoutUserInput = {
@@ -441,6 +465,7 @@ export type RiderProfileUncheckedUpdateWithoutUserInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   drivingLicenses?: Prisma.DrivingLicenseUncheckedUpdateManyWithoutRiderProfileNestedInput
   vehicleInformations?: Prisma.VehicleInformationUncheckedUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUncheckedUpdateOneWithoutRiderProfileNestedInput
 }
 
 export type RiderProfileCreateWithoutDrivingLicensesInput = {
@@ -448,6 +473,7 @@ export type RiderProfileCreateWithoutDrivingLicensesInput = {
   rating?: number | null
   user: Prisma.UserCreateNestedOneWithoutRiderProfileInput
   vehicleInformations?: Prisma.VehicleInformationCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileUncheckedCreateWithoutDrivingLicensesInput = {
@@ -455,6 +481,7 @@ export type RiderProfileUncheckedCreateWithoutDrivingLicensesInput = {
   isOnline?: boolean
   rating?: number | null
   vehicleInformations?: Prisma.VehicleInformationUncheckedCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdUncheckedCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileCreateOrConnectWithoutDrivingLicensesInput = {
@@ -478,12 +505,62 @@ export type RiderProfileUpdateWithoutDrivingLicensesInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutRiderProfileNestedInput
   vehicleInformations?: Prisma.VehicleInformationUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUpdateOneWithoutRiderProfileNestedInput
 }
 
 export type RiderProfileUncheckedUpdateWithoutDrivingLicensesInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  vehicleInformations?: Prisma.VehicleInformationUncheckedUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUncheckedUpdateOneWithoutRiderProfileNestedInput
+}
+
+export type RiderProfileCreateWithoutNationalIdInput = {
+  isOnline?: boolean
+  rating?: number | null
+  user: Prisma.UserCreateNestedOneWithoutRiderProfileInput
+  drivingLicenses?: Prisma.DrivingLicenseCreateNestedManyWithoutRiderProfileInput
+  vehicleInformations?: Prisma.VehicleInformationCreateNestedManyWithoutRiderProfileInput
+}
+
+export type RiderProfileUncheckedCreateWithoutNationalIdInput = {
+  userId: string
+  isOnline?: boolean
+  rating?: number | null
+  drivingLicenses?: Prisma.DrivingLicenseUncheckedCreateNestedManyWithoutRiderProfileInput
+  vehicleInformations?: Prisma.VehicleInformationUncheckedCreateNestedManyWithoutRiderProfileInput
+}
+
+export type RiderProfileCreateOrConnectWithoutNationalIdInput = {
+  where: Prisma.RiderProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.RiderProfileCreateWithoutNationalIdInput, Prisma.RiderProfileUncheckedCreateWithoutNationalIdInput>
+}
+
+export type RiderProfileUpsertWithoutNationalIdInput = {
+  update: Prisma.XOR<Prisma.RiderProfileUpdateWithoutNationalIdInput, Prisma.RiderProfileUncheckedUpdateWithoutNationalIdInput>
+  create: Prisma.XOR<Prisma.RiderProfileCreateWithoutNationalIdInput, Prisma.RiderProfileUncheckedCreateWithoutNationalIdInput>
+  where?: Prisma.RiderProfileWhereInput
+}
+
+export type RiderProfileUpdateToOneWithWhereWithoutNationalIdInput = {
+  where?: Prisma.RiderProfileWhereInput
+  data: Prisma.XOR<Prisma.RiderProfileUpdateWithoutNationalIdInput, Prisma.RiderProfileUncheckedUpdateWithoutNationalIdInput>
+}
+
+export type RiderProfileUpdateWithoutNationalIdInput = {
+  isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  user?: Prisma.UserUpdateOneRequiredWithoutRiderProfileNestedInput
+  drivingLicenses?: Prisma.DrivingLicenseUpdateManyWithoutRiderProfileNestedInput
+  vehicleInformations?: Prisma.VehicleInformationUpdateManyWithoutRiderProfileNestedInput
+}
+
+export type RiderProfileUncheckedUpdateWithoutNationalIdInput = {
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  drivingLicenses?: Prisma.DrivingLicenseUncheckedUpdateManyWithoutRiderProfileNestedInput
   vehicleInformations?: Prisma.VehicleInformationUncheckedUpdateManyWithoutRiderProfileNestedInput
 }
 
@@ -492,6 +569,7 @@ export type RiderProfileCreateWithoutVehicleInformationsInput = {
   rating?: number | null
   user: Prisma.UserCreateNestedOneWithoutRiderProfileInput
   drivingLicenses?: Prisma.DrivingLicenseCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileUncheckedCreateWithoutVehicleInformationsInput = {
@@ -499,6 +577,7 @@ export type RiderProfileUncheckedCreateWithoutVehicleInformationsInput = {
   isOnline?: boolean
   rating?: number | null
   drivingLicenses?: Prisma.DrivingLicenseUncheckedCreateNestedManyWithoutRiderProfileInput
+  nationalId?: Prisma.NationalIdUncheckedCreateNestedOneWithoutRiderProfileInput
 }
 
 export type RiderProfileCreateOrConnectWithoutVehicleInformationsInput = {
@@ -522,6 +601,7 @@ export type RiderProfileUpdateWithoutVehicleInformationsInput = {
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneRequiredWithoutRiderProfileNestedInput
   drivingLicenses?: Prisma.DrivingLicenseUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUpdateOneWithoutRiderProfileNestedInput
 }
 
 export type RiderProfileUncheckedUpdateWithoutVehicleInformationsInput = {
@@ -529,6 +609,7 @@ export type RiderProfileUncheckedUpdateWithoutVehicleInformationsInput = {
   isOnline?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rating?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   drivingLicenses?: Prisma.DrivingLicenseUncheckedUpdateManyWithoutRiderProfileNestedInput
+  nationalId?: Prisma.NationalIdUncheckedUpdateOneWithoutRiderProfileNestedInput
 }
 
 
@@ -578,6 +659,7 @@ export type RiderProfileSelect<ExtArgs extends runtime.Types.Extensions.Internal
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   drivingLicenses?: boolean | Prisma.RiderProfile$drivingLicensesArgs<ExtArgs>
   vehicleInformations?: boolean | Prisma.RiderProfile$vehicleInformationsArgs<ExtArgs>
+  nationalId?: boolean | Prisma.RiderProfile$nationalIdArgs<ExtArgs>
   _count?: boolean | Prisma.RiderProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["riderProfile"]>
 
@@ -606,6 +688,7 @@ export type RiderProfileInclude<ExtArgs extends runtime.Types.Extensions.Interna
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   drivingLicenses?: boolean | Prisma.RiderProfile$drivingLicensesArgs<ExtArgs>
   vehicleInformations?: boolean | Prisma.RiderProfile$vehicleInformationsArgs<ExtArgs>
+  nationalId?: boolean | Prisma.RiderProfile$nationalIdArgs<ExtArgs>
   _count?: boolean | Prisma.RiderProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RiderProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -621,6 +704,7 @@ export type $RiderProfilePayload<ExtArgs extends runtime.Types.Extensions.Intern
     user: Prisma.$UserPayload<ExtArgs>
     drivingLicenses: Prisma.$DrivingLicensePayload<ExtArgs>[]
     vehicleInformations: Prisma.$VehicleInformationPayload<ExtArgs>[]
+    nationalId: Prisma.$NationalIdPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     userId: string
@@ -1023,6 +1107,7 @@ export interface Prisma__RiderProfileClient<T, Null = never, ExtArgs extends run
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   drivingLicenses<T extends Prisma.RiderProfile$drivingLicensesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RiderProfile$drivingLicensesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DrivingLicensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vehicleInformations<T extends Prisma.RiderProfile$vehicleInformationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RiderProfile$vehicleInformationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VehicleInformationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  nationalId<T extends Prisma.RiderProfile$nationalIdArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RiderProfile$nationalIdArgs<ExtArgs>>): Prisma.Prisma__NationalIdClient<runtime.Types.Result.GetResult<Prisma.$NationalIdPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1496,6 +1581,25 @@ export type RiderProfile$vehicleInformationsArgs<ExtArgs extends runtime.Types.E
   take?: number
   skip?: number
   distinct?: Prisma.VehicleInformationScalarFieldEnum | Prisma.VehicleInformationScalarFieldEnum[]
+}
+
+/**
+ * RiderProfile.nationalId
+ */
+export type RiderProfile$nationalIdArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NationalId
+   */
+  select?: Prisma.NationalIdSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NationalId
+   */
+  omit?: Prisma.NationalIdOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NationalIdInclude<ExtArgs> | null
+  where?: Prisma.NationalIdWhereInput
 }
 
 /**

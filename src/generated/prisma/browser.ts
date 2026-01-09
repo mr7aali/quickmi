@@ -38,6 +38,11 @@ export type RiderProfile = Prisma.RiderProfileModel
  */
 export type DrivingLicense = Prisma.DrivingLicenseModel
 /**
+ * Model NationalId
+ * 
+ */
+export type NationalId = Prisma.NationalIdModel
+/**
  * Model VehicleInformation
  * 
  */

@@ -388,6 +388,7 @@ export const ModelName = {
   UserVerification: 'UserVerification',
   RiderProfile: 'RiderProfile',
   DrivingLicense: 'DrivingLicense',
+  NationalId: 'NationalId',
   VehicleInformation: 'VehicleInformation',
   MerchantProfile: 'MerchantProfile',
   Order: 'Order',
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userVerification" | "riderProfile" | "drivingLicense" | "vehicleInformation" | "merchantProfile" | "order" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "notification" | "rating"
+    modelProps: "user" | "userVerification" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "merchantProfile" | "order" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "notification" | "rating"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -712,6 +713,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.DrivingLicenseCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.DrivingLicenseCountAggregateOutputType> | number
+        }
+      }
+    }
+    NationalId: {
+      payload: Prisma.$NationalIdPayload<ExtArgs>
+      fields: Prisma.NationalIdFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NationalIdFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NationalIdFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>
+        }
+        findFirst: {
+          args: Prisma.NationalIdFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NationalIdFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>
+        }
+        findMany: {
+          args: Prisma.NationalIdFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>[]
+        }
+        create: {
+          args: Prisma.NationalIdCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>
+        }
+        createMany: {
+          args: Prisma.NationalIdCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NationalIdCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>[]
+        }
+        delete: {
+          args: Prisma.NationalIdDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>
+        }
+        update: {
+          args: Prisma.NationalIdUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>
+        }
+        deleteMany: {
+          args: Prisma.NationalIdDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NationalIdUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NationalIdUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>[]
+        }
+        upsert: {
+          args: Prisma.NationalIdUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NationalIdPayload>
+        }
+        aggregate: {
+          args: Prisma.NationalIdAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNationalId>
+        }
+        groupBy: {
+          args: Prisma.NationalIdGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NationalIdGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NationalIdCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NationalIdCountAggregateOutputType> | number
         }
       }
     }
@@ -1693,6 +1768,19 @@ export const DrivingLicenseScalarFieldEnum = {
 export type DrivingLicenseScalarFieldEnum = (typeof DrivingLicenseScalarFieldEnum)[keyof typeof DrivingLicenseScalarFieldEnum]
 
 
+export const NationalIdScalarFieldEnum = {
+  userId: 'userId',
+  IdNum: 'IdNum',
+  pictureFrontUrl: 'pictureFrontUrl',
+  pictureFrontPid: 'pictureFrontPid',
+  pictureBackUrl: 'pictureBackUrl',
+  pictureBackPid: 'pictureBackPid',
+  createdAt: 'createdAt'
+} as const
+
+export type NationalIdScalarFieldEnum = (typeof NationalIdScalarFieldEnum)[keyof typeof NationalIdScalarFieldEnum]
+
+
 export const VehicleInformationScalarFieldEnum = {
   VehicleModel: 'VehicleModel',
   userId: 'userId',
@@ -1701,7 +1789,8 @@ export const VehicleInformationScalarFieldEnum = {
   regNumImage: 'regNumImage',
   regNumImagePid: 'regNumImagePid',
   VehicleNumPlateImage: 'VehicleNumPlateImage',
-  VehicleNumPlateImagePid: 'VehicleNumPlateImagePid'
+  VehicleNumPlateImagePid: 'VehicleNumPlateImagePid',
+  createdAt: 'createdAt'
 } as const
 
 export type VehicleInformationScalarFieldEnum = (typeof VehicleInformationScalarFieldEnum)[keyof typeof VehicleInformationScalarFieldEnum]
@@ -2046,6 +2135,7 @@ export type GlobalOmitConfig = {
   userVerification?: Prisma.UserVerificationOmit
   riderProfile?: Prisma.RiderProfileOmit
   drivingLicense?: Prisma.DrivingLicenseOmit
+  nationalId?: Prisma.NationalIdOmit
   vehicleInformation?: Prisma.VehicleInformationOmit
   merchantProfile?: Prisma.MerchantProfileOmit
   order?: Prisma.OrderOmit

@@ -33,6 +33,7 @@ export type VehicleInformationMinAggregateOutputType = {
   regNumImagePid: string | null
   VehicleNumPlateImage: string | null
   VehicleNumPlateImagePid: string | null
+  createdAt: Date | null
 }
 
 export type VehicleInformationMaxAggregateOutputType = {
@@ -44,6 +45,7 @@ export type VehicleInformationMaxAggregateOutputType = {
   regNumImagePid: string | null
   VehicleNumPlateImage: string | null
   VehicleNumPlateImagePid: string | null
+  createdAt: Date | null
 }
 
 export type VehicleInformationCountAggregateOutputType = {
@@ -55,6 +57,7 @@ export type VehicleInformationCountAggregateOutputType = {
   regNumImagePid: number
   VehicleNumPlateImage: number
   VehicleNumPlateImagePid: number
+  createdAt: number
   _all: number
 }
 
@@ -68,6 +71,7 @@ export type VehicleInformationMinAggregateInputType = {
   regNumImagePid?: true
   VehicleNumPlateImage?: true
   VehicleNumPlateImagePid?: true
+  createdAt?: true
 }
 
 export type VehicleInformationMaxAggregateInputType = {
@@ -79,6 +83,7 @@ export type VehicleInformationMaxAggregateInputType = {
   regNumImagePid?: true
   VehicleNumPlateImage?: true
   VehicleNumPlateImagePid?: true
+  createdAt?: true
 }
 
 export type VehicleInformationCountAggregateInputType = {
@@ -90,6 +95,7 @@ export type VehicleInformationCountAggregateInputType = {
   regNumImagePid?: true
   VehicleNumPlateImage?: true
   VehicleNumPlateImagePid?: true
+  createdAt?: true
   _all?: true
 }
 
@@ -174,6 +180,7 @@ export type VehicleInformationGroupByOutputType = {
   regNumImagePid: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid: string | null
+  createdAt: Date
   _count: VehicleInformationCountAggregateOutputType | null
   _min: VehicleInformationMinAggregateOutputType | null
   _max: VehicleInformationMaxAggregateOutputType | null
@@ -206,6 +213,7 @@ export type VehicleInformationWhereInput = {
   regNumImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
   VehicleNumPlateImage?: Prisma.StringFilter<"VehicleInformation"> | string
   VehicleNumPlateImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"VehicleInformation"> | Date | string
   riderProfile?: Prisma.XOR<Prisma.RiderProfileScalarRelationFilter, Prisma.RiderProfileWhereInput>
 }
 
@@ -218,6 +226,7 @@ export type VehicleInformationOrderByWithRelationInput = {
   regNumImagePid?: Prisma.SortOrderInput | Prisma.SortOrder
   VehicleNumPlateImage?: Prisma.SortOrder
   VehicleNumPlateImagePid?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   riderProfile?: Prisma.RiderProfileOrderByWithRelationInput
 }
 
@@ -233,6 +242,7 @@ export type VehicleInformationWhereUniqueInput = Prisma.AtLeast<{
   regNumImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
   VehicleNumPlateImage?: Prisma.StringFilter<"VehicleInformation"> | string
   VehicleNumPlateImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"VehicleInformation"> | Date | string
   riderProfile?: Prisma.XOR<Prisma.RiderProfileScalarRelationFilter, Prisma.RiderProfileWhereInput>
 }, "userId">
 
@@ -245,6 +255,7 @@ export type VehicleInformationOrderByWithAggregationInput = {
   regNumImagePid?: Prisma.SortOrderInput | Prisma.SortOrder
   VehicleNumPlateImage?: Prisma.SortOrder
   VehicleNumPlateImagePid?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   _count?: Prisma.VehicleInformationCountOrderByAggregateInput
   _max?: Prisma.VehicleInformationMaxOrderByAggregateInput
   _min?: Prisma.VehicleInformationMinOrderByAggregateInput
@@ -262,6 +273,7 @@ export type VehicleInformationScalarWhereWithAggregatesInput = {
   regNumImagePid?: Prisma.StringNullableWithAggregatesFilter<"VehicleInformation"> | string | null
   VehicleNumPlateImage?: Prisma.StringWithAggregatesFilter<"VehicleInformation"> | string
   VehicleNumPlateImagePid?: Prisma.StringNullableWithAggregatesFilter<"VehicleInformation"> | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"VehicleInformation"> | Date | string
 }
 
 export type VehicleInformationCreateInput = {
@@ -272,6 +284,7 @@ export type VehicleInformationCreateInput = {
   regNumImagePid?: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid?: string | null
+  createdAt?: Date | string
   riderProfile: Prisma.RiderProfileCreateNestedOneWithoutVehicleInformationsInput
 }
 
@@ -284,6 +297,7 @@ export type VehicleInformationUncheckedCreateInput = {
   regNumImagePid?: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid?: string | null
+  createdAt?: Date | string
 }
 
 export type VehicleInformationUpdateInput = {
@@ -294,6 +308,7 @@ export type VehicleInformationUpdateInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   riderProfile?: Prisma.RiderProfileUpdateOneRequiredWithoutVehicleInformationsNestedInput
 }
 
@@ -306,6 +321,7 @@ export type VehicleInformationUncheckedUpdateInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type VehicleInformationCreateManyInput = {
@@ -317,6 +333,7 @@ export type VehicleInformationCreateManyInput = {
   regNumImagePid?: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid?: string | null
+  createdAt?: Date | string
 }
 
 export type VehicleInformationUpdateManyMutationInput = {
@@ -327,6 +344,7 @@ export type VehicleInformationUpdateManyMutationInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type VehicleInformationUncheckedUpdateManyInput = {
@@ -338,6 +356,7 @@ export type VehicleInformationUncheckedUpdateManyInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type VehicleInformationListRelationFilter = {
@@ -359,6 +378,7 @@ export type VehicleInformationCountOrderByAggregateInput = {
   regNumImagePid?: Prisma.SortOrder
   VehicleNumPlateImage?: Prisma.SortOrder
   VehicleNumPlateImagePid?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
 }
 
 export type VehicleInformationMaxOrderByAggregateInput = {
@@ -370,6 +390,7 @@ export type VehicleInformationMaxOrderByAggregateInput = {
   regNumImagePid?: Prisma.SortOrder
   VehicleNumPlateImage?: Prisma.SortOrder
   VehicleNumPlateImagePid?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
 }
 
 export type VehicleInformationMinOrderByAggregateInput = {
@@ -381,6 +402,7 @@ export type VehicleInformationMinOrderByAggregateInput = {
   regNumImagePid?: Prisma.SortOrder
   VehicleNumPlateImage?: Prisma.SortOrder
   VehicleNumPlateImagePid?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
 }
 
 export type VehicleInformationCreateNestedManyWithoutRiderProfileInput = {
@@ -433,6 +455,7 @@ export type VehicleInformationCreateWithoutRiderProfileInput = {
   regNumImagePid?: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid?: string | null
+  createdAt?: Date | string
 }
 
 export type VehicleInformationUncheckedCreateWithoutRiderProfileInput = {
@@ -443,6 +466,7 @@ export type VehicleInformationUncheckedCreateWithoutRiderProfileInput = {
   regNumImagePid?: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid?: string | null
+  createdAt?: Date | string
 }
 
 export type VehicleInformationCreateOrConnectWithoutRiderProfileInput = {
@@ -483,6 +507,7 @@ export type VehicleInformationScalarWhereInput = {
   regNumImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
   VehicleNumPlateImage?: Prisma.StringFilter<"VehicleInformation"> | string
   VehicleNumPlateImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"VehicleInformation"> | Date | string
 }
 
 export type VehicleInformationCreateManyRiderProfileInput = {
@@ -493,6 +518,7 @@ export type VehicleInformationCreateManyRiderProfileInput = {
   regNumImagePid?: string | null
   VehicleNumPlateImage: string
   VehicleNumPlateImagePid?: string | null
+  createdAt?: Date | string
 }
 
 export type VehicleInformationUpdateWithoutRiderProfileInput = {
@@ -503,6 +529,7 @@ export type VehicleInformationUpdateWithoutRiderProfileInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type VehicleInformationUncheckedUpdateWithoutRiderProfileInput = {
@@ -513,6 +540,7 @@ export type VehicleInformationUncheckedUpdateWithoutRiderProfileInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type VehicleInformationUncheckedUpdateManyWithoutRiderProfileInput = {
@@ -523,6 +551,7 @@ export type VehicleInformationUncheckedUpdateManyWithoutRiderProfileInput = {
   regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -536,6 +565,7 @@ export type VehicleInformationSelect<ExtArgs extends runtime.Types.Extensions.In
   regNumImagePid?: boolean
   VehicleNumPlateImage?: boolean
   VehicleNumPlateImagePid?: boolean
+  createdAt?: boolean
   riderProfile?: boolean | Prisma.RiderProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vehicleInformation"]>
 
@@ -548,6 +578,7 @@ export type VehicleInformationSelectCreateManyAndReturn<ExtArgs extends runtime.
   regNumImagePid?: boolean
   VehicleNumPlateImage?: boolean
   VehicleNumPlateImagePid?: boolean
+  createdAt?: boolean
   riderProfile?: boolean | Prisma.RiderProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vehicleInformation"]>
 
@@ -560,6 +591,7 @@ export type VehicleInformationSelectUpdateManyAndReturn<ExtArgs extends runtime.
   regNumImagePid?: boolean
   VehicleNumPlateImage?: boolean
   VehicleNumPlateImagePid?: boolean
+  createdAt?: boolean
   riderProfile?: boolean | Prisma.RiderProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vehicleInformation"]>
 
@@ -572,9 +604,10 @@ export type VehicleInformationSelectScalar = {
   regNumImagePid?: boolean
   VehicleNumPlateImage?: boolean
   VehicleNumPlateImagePid?: boolean
+  createdAt?: boolean
 }
 
-export type VehicleInformationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"VehicleModel" | "userId" | "VehicleType" | "numberPlateNo" | "regNumImage" | "regNumImagePid" | "VehicleNumPlateImage" | "VehicleNumPlateImagePid", ExtArgs["result"]["vehicleInformation"]>
+export type VehicleInformationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"VehicleModel" | "userId" | "VehicleType" | "numberPlateNo" | "regNumImage" | "regNumImagePid" | "VehicleNumPlateImage" | "VehicleNumPlateImagePid" | "createdAt", ExtArgs["result"]["vehicleInformation"]>
 export type VehicleInformationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   riderProfile?: boolean | Prisma.RiderProfileDefaultArgs<ExtArgs>
 }
@@ -599,6 +632,7 @@ export type $VehicleInformationPayload<ExtArgs extends runtime.Types.Extensions.
     regNumImagePid: string | null
     VehicleNumPlateImage: string
     VehicleNumPlateImagePid: string | null
+    createdAt: Date
   }, ExtArgs["result"]["vehicleInformation"]>
   composites: {}
 }
@@ -1031,6 +1065,7 @@ export interface VehicleInformationFieldRefs {
   readonly regNumImagePid: Prisma.FieldRef<"VehicleInformation", 'String'>
   readonly VehicleNumPlateImage: Prisma.FieldRef<"VehicleInformation", 'String'>
   readonly VehicleNumPlateImagePid: Prisma.FieldRef<"VehicleInformation", 'String'>
+  readonly createdAt: Prisma.FieldRef<"VehicleInformation", 'DateTime'>
 }
     
 

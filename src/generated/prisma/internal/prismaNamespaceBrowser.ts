@@ -55,6 +55,7 @@ export const ModelName = {
   UserVerification: 'UserVerification',
   RiderProfile: 'RiderProfile',
   DrivingLicense: 'DrivingLicense',
+  NationalId: 'NationalId',
   VehicleInformation: 'VehicleInformation',
   MerchantProfile: 'MerchantProfile',
   Order: 'Order',
@@ -136,6 +137,19 @@ export const DrivingLicenseScalarFieldEnum = {
 export type DrivingLicenseScalarFieldEnum = (typeof DrivingLicenseScalarFieldEnum)[keyof typeof DrivingLicenseScalarFieldEnum]
 
 
+export const NationalIdScalarFieldEnum = {
+  userId: 'userId',
+  IdNum: 'IdNum',
+  pictureFrontUrl: 'pictureFrontUrl',
+  pictureFrontPid: 'pictureFrontPid',
+  pictureBackUrl: 'pictureBackUrl',
+  pictureBackPid: 'pictureBackPid',
+  createdAt: 'createdAt'
+} as const
+
+export type NationalIdScalarFieldEnum = (typeof NationalIdScalarFieldEnum)[keyof typeof NationalIdScalarFieldEnum]
+
+
 export const VehicleInformationScalarFieldEnum = {
   VehicleModel: 'VehicleModel',
   userId: 'userId',
@@ -144,7 +158,8 @@ export const VehicleInformationScalarFieldEnum = {
   regNumImage: 'regNumImage',
   regNumImagePid: 'regNumImagePid',
   VehicleNumPlateImage: 'VehicleNumPlateImage',
-  VehicleNumPlateImagePid: 'VehicleNumPlateImagePid'
+  VehicleNumPlateImagePid: 'VehicleNumPlateImagePid',
+  createdAt: 'createdAt'
 } as const
 
 export type VehicleInformationScalarFieldEnum = (typeof VehicleInformationScalarFieldEnum)[keyof typeof VehicleInformationScalarFieldEnum]
