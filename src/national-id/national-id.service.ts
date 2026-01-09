@@ -27,8 +27,6 @@ export class NationalIdService {
     pictureBackUrl: string;
     pictureBackPid: string;
   }) {
-    console.log(data, 'national-id data');
-
     const isRiderExists = await this.prisma.riderProfile.findUnique({
       where: { userId: data.userId },
     });

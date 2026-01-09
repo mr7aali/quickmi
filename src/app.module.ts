@@ -18,6 +18,7 @@ import { AuthModule } from './auth/auth.module';
 // import { UploadsModule } from './uploads/uploads.module';
 import { DrivingLicenseModule } from './driving-license/driving-license.module';
 import { VehicleInformationModule } from './vehicle-info/vehicle-information.module';
+import { NationalIdModule } from './national-id/national-id.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { VehicleInformationModule } from './vehicle-info/vehicle-information.mod
     // UploadsModule,
     DrivingLicenseModule,
     VehicleInformationModule,
+    NationalIdModule,
   ],
   controllers: [AppController],
   providers: [AppService],

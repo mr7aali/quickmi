@@ -1,3 +1,4 @@
+import { DrivingLicense } from './../generated/prisma/client';
 /* eslint-disable @typescript-eslint/require-await */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -67,6 +68,9 @@ export class RidersService {
             ratingsReceived: true,
           },
         },
+        drivingLicenses: true,
+        nationalId: true,
+        vehicleInformations: true,
       },
     });
 

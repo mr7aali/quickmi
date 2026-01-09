@@ -47,14 +47,13 @@ model UserVerification {
 }
 
 model RiderProfile {
-  userId              String               @id @db.Uuid
-  isOnline            Boolean              @default(false)
+  userId              String              @id @db.Uuid
+  isOnline            Boolean             @default(false)
   rating              Float?
-  user                User                 @relation(fields: [userId], references: [id])
-  drivingLicenses     DrivingLicense[]
-  vehicleInformations VehicleInformation[]
-
-  nationalId NationalId?
+  user                User                @relation(fields: [userId], references: [id])
+  drivingLicenses     DrivingLicense?
+  vehicleInformations VehicleInformation?
+  nationalId          NationalId?
 }
 
 model DrivingLicense {
