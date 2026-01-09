@@ -53,10 +53,11 @@ model RiderProfile {
   user                User                 @relation(fields: [userId], references: [id])
   drivingLicenses     DrivingLicense[]
   vehicleInformations VehicleInformation[]
+
+  nationalId NationalId?
 }
 
 model DrivingLicense {
-  // id              String       @id @default(uuid())
   userId          String       @id @unique @db.Uuid
   licenseNo       String
   pictureFrontUrl String
@@ -67,8 +68,18 @@ model DrivingLicense {
   riderProfile    RiderProfile @relation(fields: [userId], references: [userId])
 }
 
+model NationalId {
+  userId          String       @id @unique @db.Uuid
+  IdNum           String
+  pictureFrontUrl String
+  pictureFrontPid String?
+  pictureBackUrl  String
+  pictureBackPid  String?
+  createdAt       DateTime     @default(now())
+  riderProfile    RiderProfile @relation(fields: [userId], references: [userId])
+}
+
 model VehicleInformation {
-  // id                   String       @id @default(uuid()) @db.Uuid
   VehicleModel            String
   userId                  String       @id @db.Uuid
   VehicleType             String
@@ -77,6 +88,7 @@ model VehicleInformation {
   regNumImagePid          String?
   VehicleNumPlateImage    String
   VehicleNumPlateImagePid String?
+  createdAt               DateTime     @default(now())
   riderProfile            RiderProfile @relation(fields: [userId], references: [userId])
 }
 
