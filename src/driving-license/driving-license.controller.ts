@@ -58,11 +58,20 @@ export class DrivingLicenseController {
     });
 
     // The path property contains the Cloudinary URL
+    // return this.service.create({
+    //   userId: user.sub,
+    //   licenseNo: dto.licenseNo,
+    //   pictureFont: files.pictureFront[0].path,
+    //   pictureBack: files.pictureBack[0].path,
+    // });
+
     return this.service.create({
       userId: user.sub,
       licenseNo: dto.licenseNo,
-      pictureFont: files.pictureFront[0].path,
-      pictureBack: files.pictureBack[0].path,
+      pictureFrontUrl: files.pictureFront[0].path,
+      pictureFrontPid: files.pictureFront[0].filename,
+      pictureBackUrl: files.pictureBack[0].path,
+      pictureBackPid: files.pictureBack[0].filename,
     });
   }
 

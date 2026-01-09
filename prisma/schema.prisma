@@ -18,6 +18,7 @@ model User {
   isBlocked          Boolean             @default(false)
   createdAt          DateTime            @default(now())
   profileImag        String              @default("")
+  profileImagPid     String              @default("")
   refreshTokenHash   String?
   email              String?
   cancellationLogs   CancellationLog[]
@@ -54,24 +55,37 @@ model RiderProfile {
   vehicleInformations VehicleInformation[]
 }
 
+// model DrivingLicense {
+//   // id           String       @id @default(uuid()) @db.Uuid
+//   userId       String       @id @db.Uuid
+//   licenseNo    String
+//   pictureFont  String
+//   pictureBack  String
+//   riderProfile RiderProfile @relation(fields: [userId], references: [userId])
+// }  
 model DrivingLicense {
-  // id           String       @id @default(uuid()) @db.Uuid
-  userId       String       @id @db.Uuid
-  licenseNo    String
-  pictureFont  String
-  pictureBack  String
-  riderProfile RiderProfile @relation(fields: [userId], references: [userId])
+  id              String       @id @default(uuid())
+  userId          String       @unique @db.Uuid
+  licenseNo       String
+  pictureFrontUrl String
+  pictureFrontPid String
+  pictureBackUrl  String
+  pictureBackPid  String
+  createdAt       DateTime     @default(now())
+  riderProfile    RiderProfile @relation(fields: [userId], references: [userId])
 }
 
 model VehicleInformation {
   // id                   String       @id @default(uuid()) @db.Uuid
-  VehicleModel         String
-  userId               String       @id @db.Uuid
-  VehicleType          String
-  numberPlateNo        String
-  regNumImage          String
-  VehicleNumPlateImage String
-  riderProfile         RiderProfile @relation(fields: [userId], references: [userId])
+  VehicleModel            String
+  userId                  String       @id @db.Uuid
+  VehicleType             String
+  numberPlateNo           String
+  regNumImage             String
+  regNumImagePid          String
+  VehicleNumPlateImage    String
+  VehicleNumPlateImagePid String
+  riderProfile            RiderProfile @relation(fields: [userId], references: [userId])
 }
 
 model MerchantProfile {

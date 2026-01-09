@@ -123,10 +123,14 @@ export type RiderProfileScalarFieldEnum = (typeof RiderProfileScalarFieldEnum)[k
 
 
 export const DrivingLicenseScalarFieldEnum = {
+  id: 'id',
   userId: 'userId',
   licenseNo: 'licenseNo',
-  pictureFont: 'pictureFont',
-  pictureBack: 'pictureBack'
+  pictureFrontUrl: 'pictureFrontUrl',
+  pictureFrontPid: 'pictureFrontPid',
+  pictureBackUrl: 'pictureBackUrl',
+  pictureBackPid: 'pictureBackPid',
+  createdAt: 'createdAt'
 } as const
 
 export type DrivingLicenseScalarFieldEnum = (typeof DrivingLicenseScalarFieldEnum)[keyof typeof DrivingLicenseScalarFieldEnum]

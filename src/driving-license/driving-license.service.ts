@@ -13,8 +13,10 @@ export class DrivingLicenseService {
   async create(data: {
     userId: string;
     licenseNo: string;
-    pictureFont: string;
-    pictureBack: string;
+    pictureFrontUrl: string;
+    pictureFrontPid: string;
+    pictureBackUrl: string;
+    pictureBackPid: string;
   }) {
     const exists = await this.prisma.drivingLicense.findUnique({
       where: { userId: data.userId },
