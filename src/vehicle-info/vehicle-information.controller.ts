@@ -17,7 +17,6 @@ import {
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import type { File } from 'multer';
 import { VehicleInformationService } from './vehicle-information.service';
-// import { CreateVehicleInformationDto } from './dto/create-vehicle-information.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { CLOUDINARY_STORAGE } from '../cloudinary/cloudinary.module';

@@ -55,14 +55,6 @@ model RiderProfile {
   vehicleInformations VehicleInformation[]
 }
 
-// model DrivingLicense {
-//   // id           String       @id @default(uuid()) @db.Uuid
-//   userId       String       @id @db.Uuid
-//   licenseNo    String
-//   pictureFont  String
-//   pictureBack  String
-//   riderProfile RiderProfile @relation(fields: [userId], references: [userId])
-// }  
 model DrivingLicense {
   // id              String       @id @default(uuid())
   userId          String       @id @unique @db.Uuid
