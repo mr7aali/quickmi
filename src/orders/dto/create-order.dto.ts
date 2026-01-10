@@ -1,39 +1,49 @@
-import { IsString, IsNotEmpty, IsNumber, IsOptional, IsDateString } from "class-validator"
+import {
+  IsString,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsDateString,
+  IsEnum,
+} from 'class-validator';
+import { VehicleCategoryEnum } from 'src/vehicle-info/dto/vehicle-information.dto';
 
 export class CreateOrderDto {
   @IsString()
   @IsNotEmpty()
-  orderType: string // 'DELIVERY' | 'RIDE' | 'ERRAND'
+  orderType: string; // 'DELIVERY' | 'RIDE' | 'ERRAND'
 
   @IsString()
   @IsNotEmpty()
-  category: string // 'PACKAGE' | 'BIKE' | 'HUMAN_ERRAND'
+  category: string; // 'PACKAGE' | 'BIKE' | 'HUMAN_ERRAND'
 
   @IsString()
   @IsNotEmpty()
-  pickupAddress: string
+  pickupAddress: string;
 
   @IsString()
   @IsNotEmpty()
-  dropoffAddress: string
+  dropoffAddress: string;
 
   @IsNumber()
   @IsNotEmpty()
-  pickupLat: number
+  pickupLat: number;
 
   @IsNumber()
   @IsNotEmpty()
-  pickupLng: number
+  pickupLng: number;
 
   @IsNumber()
   @IsNotEmpty()
-  dropLat: number
+  dropLat: number;
 
   @IsNumber()
   @IsNotEmpty()
-  dropLng: number
+  dropLng: number;
 
   @IsOptional()
   @IsDateString()
-  scheduledTime?: string
+  scheduledTime?: string;
+  @IsEnum(VehicleCategoryEnum)
+  vehicleType: VehicleCategoryEnum;
 }

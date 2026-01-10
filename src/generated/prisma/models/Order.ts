@@ -46,12 +46,13 @@ export type OrderMinAggregateOutputType = {
   id: string | null
   customerId: string | null
   riderId: string | null
+  vehicleType: string | null
   orderType: string | null
   category: string | null
   pickupAddress: string | null
-  dropoffAddress: string | null
   pickupLat: number | null
   pickupLng: number | null
+  dropoffAddress: string | null
   dropLat: number | null
   dropLng: number | null
   scheduledTime: Date | null
@@ -64,12 +65,13 @@ export type OrderMaxAggregateOutputType = {
   id: string | null
   customerId: string | null
   riderId: string | null
+  vehicleType: string | null
   orderType: string | null
   category: string | null
   pickupAddress: string | null
-  dropoffAddress: string | null
   pickupLat: number | null
   pickupLng: number | null
+  dropoffAddress: string | null
   dropLat: number | null
   dropLng: number | null
   scheduledTime: Date | null
@@ -82,12 +84,13 @@ export type OrderCountAggregateOutputType = {
   id: number
   customerId: number
   riderId: number
+  vehicleType: number
   orderType: number
   category: number
   pickupAddress: number
-  dropoffAddress: number
   pickupLat: number
   pickupLng: number
+  dropoffAddress: number
   dropLat: number
   dropLng: number
   scheduledTime: number
@@ -118,12 +121,13 @@ export type OrderMinAggregateInputType = {
   id?: true
   customerId?: true
   riderId?: true
+  vehicleType?: true
   orderType?: true
   category?: true
   pickupAddress?: true
-  dropoffAddress?: true
   pickupLat?: true
   pickupLng?: true
+  dropoffAddress?: true
   dropLat?: true
   dropLng?: true
   scheduledTime?: true
@@ -136,12 +140,13 @@ export type OrderMaxAggregateInputType = {
   id?: true
   customerId?: true
   riderId?: true
+  vehicleType?: true
   orderType?: true
   category?: true
   pickupAddress?: true
-  dropoffAddress?: true
   pickupLat?: true
   pickupLng?: true
+  dropoffAddress?: true
   dropLat?: true
   dropLng?: true
   scheduledTime?: true
@@ -154,12 +159,13 @@ export type OrderCountAggregateInputType = {
   id?: true
   customerId?: true
   riderId?: true
+  vehicleType?: true
   orderType?: true
   category?: true
   pickupAddress?: true
-  dropoffAddress?: true
   pickupLat?: true
   pickupLng?: true
+  dropoffAddress?: true
   dropLat?: true
   dropLng?: true
   scheduledTime?: true
@@ -259,12 +265,13 @@ export type OrderGroupByOutputType = {
   id: string
   customerId: string
   riderId: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime: Date | null
@@ -300,12 +307,13 @@ export type OrderWhereInput = {
   id?: Prisma.UuidFilter<"Order"> | string
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringFilter<"Order"> | string
   orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
   pickupLng?: Prisma.FloatFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   dropLat?: Prisma.FloatFilter<"Order"> | number
   dropLng?: Prisma.FloatFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -326,12 +334,13 @@ export type OrderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -355,12 +364,13 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringFilter<"Order"> | string
   orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
   pickupLng?: Prisma.FloatFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   dropLat?: Prisma.FloatFilter<"Order"> | number
   dropLng?: Prisma.FloatFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -381,12 +391,13 @@ export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -407,12 +418,13 @@ export type OrderScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   customerId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   riderId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringWithAggregatesFilter<"Order"> | string
   orderType?: Prisma.StringWithAggregatesFilter<"Order"> | string
   category?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pickupAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pickupLat?: Prisma.FloatWithAggregatesFilter<"Order"> | number
   pickupLng?: Prisma.FloatWithAggregatesFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
   dropLat?: Prisma.FloatWithAggregatesFilter<"Order"> | number
   dropLng?: Prisma.FloatWithAggregatesFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -423,12 +435,13 @@ export type OrderScalarWhereWithAggregatesInput = {
 
 export type OrderCreateInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -449,12 +462,13 @@ export type OrderUncheckedCreateInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -471,12 +485,13 @@ export type OrderUncheckedCreateInput = {
 
 export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -497,12 +512,13 @@ export type OrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -521,12 +537,13 @@ export type OrderCreateManyInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -537,12 +554,13 @@ export type OrderCreateManyInput = {
 
 export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -555,12 +573,13 @@ export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -583,12 +602,13 @@ export type OrderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrder
@@ -609,12 +629,13 @@ export type OrderMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrder
@@ -627,12 +648,13 @@ export type OrderMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrder
@@ -751,6 +773,10 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type DecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -847,12 +873,13 @@ export type OrderUpdateOneRequiredWithoutRatingsNestedInput = {
 
 export type OrderCreateWithoutCustomerInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -871,12 +898,13 @@ export type OrderCreateWithoutCustomerInput = {
 export type OrderUncheckedCreateWithoutCustomerInput = {
   id?: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -903,12 +931,13 @@ export type OrderCreateManyCustomerInputEnvelope = {
 
 export type OrderCreateWithoutRiderInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -927,12 +956,13 @@ export type OrderCreateWithoutRiderInput = {
 export type OrderUncheckedCreateWithoutRiderInput = {
   id?: string
   customerId: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -980,12 +1010,13 @@ export type OrderScalarWhereInput = {
   id?: Prisma.UuidFilter<"Order"> | string
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringFilter<"Order"> | string
   orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
   pickupLng?: Prisma.FloatFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   dropLat?: Prisma.FloatFilter<"Order"> | number
   dropLng?: Prisma.FloatFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -1012,12 +1043,13 @@ export type OrderUpdateManyWithWhereWithoutRiderInput = {
 
 export type OrderCreateWithoutProofsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1037,12 +1069,13 @@ export type OrderUncheckedCreateWithoutProofsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1074,12 +1107,13 @@ export type OrderUpdateToOneWithWhereWithoutProofsInput = {
 
 export type OrderUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1099,12 +1133,13 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1120,12 +1155,13 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
 
 export type OrderCreateWithoutLiveTrackingInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1145,12 +1181,13 @@ export type OrderUncheckedCreateWithoutLiveTrackingInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1182,12 +1219,13 @@ export type OrderUpdateToOneWithWhereWithoutLiveTrackingInput = {
 
 export type OrderUpdateWithoutLiveTrackingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1207,12 +1245,13 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1228,12 +1267,13 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
 
 export type OrderCreateWithoutWalletTxnsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1253,12 +1293,13 @@ export type OrderUncheckedCreateWithoutWalletTxnsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1290,12 +1331,13 @@ export type OrderUpdateToOneWithWhereWithoutWalletTxnsInput = {
 
 export type OrderUpdateWithoutWalletTxnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1315,12 +1357,13 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1336,12 +1379,13 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
 
 export type OrderCreateWithoutCancellationLogsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1361,12 +1405,13 @@ export type OrderUncheckedCreateWithoutCancellationLogsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1398,12 +1443,13 @@ export type OrderUpdateToOneWithWhereWithoutCancellationLogsInput = {
 
 export type OrderUpdateWithoutCancellationLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1423,12 +1469,13 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1444,12 +1491,13 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
 
 export type OrderCreateWithoutChatMessagesInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1469,12 +1517,13 @@ export type OrderUncheckedCreateWithoutChatMessagesInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1506,12 +1555,13 @@ export type OrderUpdateToOneWithWhereWithoutChatMessagesInput = {
 
 export type OrderUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1531,12 +1581,13 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1552,12 +1603,13 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
 
 export type OrderCreateWithoutRatingsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1577,12 +1629,13 @@ export type OrderUncheckedCreateWithoutRatingsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1614,12 +1667,13 @@ export type OrderUpdateToOneWithWhereWithoutRatingsInput = {
 
 export type OrderUpdateWithoutRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1639,12 +1693,13 @@ export type OrderUncheckedUpdateWithoutRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1661,12 +1716,13 @@ export type OrderUncheckedUpdateWithoutRatingsInput = {
 export type OrderCreateManyCustomerInput = {
   id?: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1678,12 +1734,13 @@ export type OrderCreateManyCustomerInput = {
 export type OrderCreateManyRiderInput = {
   id?: string
   customerId: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1694,12 +1751,13 @@ export type OrderCreateManyRiderInput = {
 
 export type OrderUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1718,12 +1776,13 @@ export type OrderUpdateWithoutCustomerInput = {
 export type OrderUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1741,12 +1800,13 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
 export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1757,12 +1817,13 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
 
 export type OrderUpdateWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1781,12 +1842,13 @@ export type OrderUpdateWithoutRiderInput = {
 export type OrderUncheckedUpdateWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1804,12 +1866,13 @@ export type OrderUncheckedUpdateWithoutRiderInput = {
 export type OrderUncheckedUpdateManyWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1889,12 +1952,13 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1916,12 +1980,13 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1936,12 +2001,13 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1956,12 +2022,13 @@ export type OrderSelectScalar = {
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1970,7 +2037,7 @@ export type OrderSelectScalar = {
   createdAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "riderId" | "orderType" | "category" | "pickupAddress" | "dropoffAddress" | "pickupLat" | "pickupLng" | "dropLat" | "dropLng" | "scheduledTime" | "status" | "amount" | "createdAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "riderId" | "vehicleType" | "orderType" | "category" | "pickupAddress" | "pickupLat" | "pickupLng" | "dropoffAddress" | "dropLat" | "dropLng" | "scheduledTime" | "status" | "amount" | "createdAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cancellationLogs?: boolean | Prisma.Order$cancellationLogsArgs<ExtArgs>
   chatMessages?: boolean | Prisma.Order$chatMessagesArgs<ExtArgs>
@@ -2007,12 +2074,13 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     customerId: string
     riderId: string | null
+    vehicleType: string
     orderType: string
     category: string
     pickupAddress: string
-    dropoffAddress: string
     pickupLat: number
     pickupLng: number
+    dropoffAddress: string
     dropLat: number
     dropLng: number
     scheduledTime: Date | null
@@ -2453,12 +2521,13 @@ export interface OrderFieldRefs {
   readonly id: Prisma.FieldRef<"Order", 'String'>
   readonly customerId: Prisma.FieldRef<"Order", 'String'>
   readonly riderId: Prisma.FieldRef<"Order", 'String'>
+  readonly vehicleType: Prisma.FieldRef<"Order", 'String'>
   readonly orderType: Prisma.FieldRef<"Order", 'String'>
   readonly category: Prisma.FieldRef<"Order", 'String'>
   readonly pickupAddress: Prisma.FieldRef<"Order", 'String'>
-  readonly dropoffAddress: Prisma.FieldRef<"Order", 'String'>
   readonly pickupLat: Prisma.FieldRef<"Order", 'Float'>
   readonly pickupLng: Prisma.FieldRef<"Order", 'Float'>
+  readonly dropoffAddress: Prisma.FieldRef<"Order", 'String'>
   readonly dropLat: Prisma.FieldRef<"Order", 'Float'>
   readonly dropLng: Prisma.FieldRef<"Order", 'Float'>
   readonly scheduledTime: Prisma.FieldRef<"Order", 'DateTime'>

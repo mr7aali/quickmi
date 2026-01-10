@@ -1,11 +1,10 @@
-import { IsOptional, IsBoolean, IsNumber } from "class-validator"
+import { IsOptional, IsBoolean, IsNumber } from 'class-validator';
 
 export class UpdateRiderProfileDto {
   @IsOptional()
   @IsBoolean()
-  isOnline?: boolean
-
+  isOnline?: boolean;
   @IsOptional()
   @IsNumber()
-  rating?: number
+  rating?: number;
 }

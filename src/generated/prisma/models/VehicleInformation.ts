@@ -359,14 +359,9 @@ export type VehicleInformationUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type VehicleInformationListRelationFilter = {
-  every?: Prisma.VehicleInformationWhereInput
-  some?: Prisma.VehicleInformationWhereInput
-  none?: Prisma.VehicleInformationWhereInput
-}
-
-export type VehicleInformationOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type VehicleInformationNullableScalarRelationFilter = {
+  is?: Prisma.VehicleInformationWhereInput | null
+  isNot?: Prisma.VehicleInformationWhereInput | null
 }
 
 export type VehicleInformationCountOrderByAggregateInput = {
@@ -405,46 +400,36 @@ export type VehicleInformationMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
-export type VehicleInformationCreateNestedManyWithoutRiderProfileInput = {
-  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput> | Prisma.VehicleInformationCreateWithoutRiderProfileInput[] | Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput | Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput[]
-  createMany?: Prisma.VehicleInformationCreateManyRiderProfileInputEnvelope
-  connect?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
+export type VehicleInformationCreateNestedOneWithoutRiderProfileInput = {
+  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput
+  connect?: Prisma.VehicleInformationWhereUniqueInput
 }
 
-export type VehicleInformationUncheckedCreateNestedManyWithoutRiderProfileInput = {
-  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput> | Prisma.VehicleInformationCreateWithoutRiderProfileInput[] | Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput | Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput[]
-  createMany?: Prisma.VehicleInformationCreateManyRiderProfileInputEnvelope
-  connect?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
+export type VehicleInformationUncheckedCreateNestedOneWithoutRiderProfileInput = {
+  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput
+  connect?: Prisma.VehicleInformationWhereUniqueInput
 }
 
-export type VehicleInformationUpdateManyWithoutRiderProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput> | Prisma.VehicleInformationCreateWithoutRiderProfileInput[] | Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput | Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput[]
-  upsert?: Prisma.VehicleInformationUpsertWithWhereUniqueWithoutRiderProfileInput | Prisma.VehicleInformationUpsertWithWhereUniqueWithoutRiderProfileInput[]
-  createMany?: Prisma.VehicleInformationCreateManyRiderProfileInputEnvelope
-  set?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  disconnect?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  delete?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  connect?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  update?: Prisma.VehicleInformationUpdateWithWhereUniqueWithoutRiderProfileInput | Prisma.VehicleInformationUpdateWithWhereUniqueWithoutRiderProfileInput[]
-  updateMany?: Prisma.VehicleInformationUpdateManyWithWhereWithoutRiderProfileInput | Prisma.VehicleInformationUpdateManyWithWhereWithoutRiderProfileInput[]
-  deleteMany?: Prisma.VehicleInformationScalarWhereInput | Prisma.VehicleInformationScalarWhereInput[]
+export type VehicleInformationUpdateOneWithoutRiderProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput
+  upsert?: Prisma.VehicleInformationUpsertWithoutRiderProfileInput
+  disconnect?: Prisma.VehicleInformationWhereInput | boolean
+  delete?: Prisma.VehicleInformationWhereInput | boolean
+  connect?: Prisma.VehicleInformationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleInformationUpdateToOneWithWhereWithoutRiderProfileInput, Prisma.VehicleInformationUpdateWithoutRiderProfileInput>, Prisma.VehicleInformationUncheckedUpdateWithoutRiderProfileInput>
 }
 
-export type VehicleInformationUncheckedUpdateManyWithoutRiderProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput> | Prisma.VehicleInformationCreateWithoutRiderProfileInput[] | Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput | Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput[]
-  upsert?: Prisma.VehicleInformationUpsertWithWhereUniqueWithoutRiderProfileInput | Prisma.VehicleInformationUpsertWithWhereUniqueWithoutRiderProfileInput[]
-  createMany?: Prisma.VehicleInformationCreateManyRiderProfileInputEnvelope
-  set?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  disconnect?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  delete?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  connect?: Prisma.VehicleInformationWhereUniqueInput | Prisma.VehicleInformationWhereUniqueInput[]
-  update?: Prisma.VehicleInformationUpdateWithWhereUniqueWithoutRiderProfileInput | Prisma.VehicleInformationUpdateWithWhereUniqueWithoutRiderProfileInput[]
-  updateMany?: Prisma.VehicleInformationUpdateManyWithWhereWithoutRiderProfileInput | Prisma.VehicleInformationUpdateManyWithWhereWithoutRiderProfileInput[]
-  deleteMany?: Prisma.VehicleInformationScalarWhereInput | Prisma.VehicleInformationScalarWhereInput[]
+export type VehicleInformationUncheckedUpdateOneWithoutRiderProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.VehicleInformationCreateOrConnectWithoutRiderProfileInput
+  upsert?: Prisma.VehicleInformationUpsertWithoutRiderProfileInput
+  disconnect?: Prisma.VehicleInformationWhereInput | boolean
+  delete?: Prisma.VehicleInformationWhereInput | boolean
+  connect?: Prisma.VehicleInformationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleInformationUpdateToOneWithWhereWithoutRiderProfileInput, Prisma.VehicleInformationUpdateWithoutRiderProfileInput>, Prisma.VehicleInformationUncheckedUpdateWithoutRiderProfileInput>
 }
 
 export type VehicleInformationCreateWithoutRiderProfileInput = {
@@ -474,51 +459,15 @@ export type VehicleInformationCreateOrConnectWithoutRiderProfileInput = {
   create: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput>
 }
 
-export type VehicleInformationCreateManyRiderProfileInputEnvelope = {
-  data: Prisma.VehicleInformationCreateManyRiderProfileInput | Prisma.VehicleInformationCreateManyRiderProfileInput[]
-  skipDuplicates?: boolean
-}
-
-export type VehicleInformationUpsertWithWhereUniqueWithoutRiderProfileInput = {
-  where: Prisma.VehicleInformationWhereUniqueInput
+export type VehicleInformationUpsertWithoutRiderProfileInput = {
   update: Prisma.XOR<Prisma.VehicleInformationUpdateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedUpdateWithoutRiderProfileInput>
   create: Prisma.XOR<Prisma.VehicleInformationCreateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedCreateWithoutRiderProfileInput>
+  where?: Prisma.VehicleInformationWhereInput
 }
 
-export type VehicleInformationUpdateWithWhereUniqueWithoutRiderProfileInput = {
-  where: Prisma.VehicleInformationWhereUniqueInput
+export type VehicleInformationUpdateToOneWithWhereWithoutRiderProfileInput = {
+  where?: Prisma.VehicleInformationWhereInput
   data: Prisma.XOR<Prisma.VehicleInformationUpdateWithoutRiderProfileInput, Prisma.VehicleInformationUncheckedUpdateWithoutRiderProfileInput>
-}
-
-export type VehicleInformationUpdateManyWithWhereWithoutRiderProfileInput = {
-  where: Prisma.VehicleInformationScalarWhereInput
-  data: Prisma.XOR<Prisma.VehicleInformationUpdateManyMutationInput, Prisma.VehicleInformationUncheckedUpdateManyWithoutRiderProfileInput>
-}
-
-export type VehicleInformationScalarWhereInput = {
-  AND?: Prisma.VehicleInformationScalarWhereInput | Prisma.VehicleInformationScalarWhereInput[]
-  OR?: Prisma.VehicleInformationScalarWhereInput[]
-  NOT?: Prisma.VehicleInformationScalarWhereInput | Prisma.VehicleInformationScalarWhereInput[]
-  VehicleModel?: Prisma.StringFilter<"VehicleInformation"> | string
-  userId?: Prisma.UuidFilter<"VehicleInformation"> | string
-  VehicleType?: Prisma.StringFilter<"VehicleInformation"> | string
-  numberPlateNo?: Prisma.StringFilter<"VehicleInformation"> | string
-  regNumImage?: Prisma.StringFilter<"VehicleInformation"> | string
-  regNumImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
-  VehicleNumPlateImage?: Prisma.StringFilter<"VehicleInformation"> | string
-  VehicleNumPlateImagePid?: Prisma.StringNullableFilter<"VehicleInformation"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"VehicleInformation"> | Date | string
-}
-
-export type VehicleInformationCreateManyRiderProfileInput = {
-  VehicleModel: string
-  VehicleType: string
-  numberPlateNo: string
-  regNumImage: string
-  regNumImagePid?: string | null
-  VehicleNumPlateImage: string
-  VehicleNumPlateImagePid?: string | null
-  createdAt?: Date | string
 }
 
 export type VehicleInformationUpdateWithoutRiderProfileInput = {
@@ -533,17 +482,6 @@ export type VehicleInformationUpdateWithoutRiderProfileInput = {
 }
 
 export type VehicleInformationUncheckedUpdateWithoutRiderProfileInput = {
-  VehicleModel?: Prisma.StringFieldUpdateOperationsInput | string
-  VehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  numberPlateNo?: Prisma.StringFieldUpdateOperationsInput | string
-  regNumImage?: Prisma.StringFieldUpdateOperationsInput | string
-  regNumImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  VehicleNumPlateImage?: Prisma.StringFieldUpdateOperationsInput | string
-  VehicleNumPlateImagePid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type VehicleInformationUncheckedUpdateManyWithoutRiderProfileInput = {
   VehicleModel?: Prisma.StringFieldUpdateOperationsInput | string
   VehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   numberPlateNo?: Prisma.StringFieldUpdateOperationsInput | string

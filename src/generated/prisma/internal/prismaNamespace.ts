@@ -385,13 +385,14 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  UserVerification: 'UserVerification',
   RiderProfile: 'RiderProfile',
   DrivingLicense: 'DrivingLicense',
   NationalId: 'NationalId',
   VehicleInformation: 'VehicleInformation',
-  MerchantProfile: 'MerchantProfile',
+  VehicleCategory: 'VehicleCategory',
   Order: 'Order',
+  UserVerification: 'UserVerification',
+  MerchantProfile: 'MerchantProfile',
   OrderProof: 'OrderProof',
   LiveTracking: 'LiveTracking',
   Wallet: 'Wallet',
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userVerification" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "merchantProfile" | "order" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "notification" | "rating"
+    modelProps: "user" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "vehicleCategory" | "order" | "userVerification" | "merchantProfile" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "notification" | "rating"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -491,80 +492,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
-        }
-      }
-    }
-    UserVerification: {
-      payload: Prisma.$UserVerificationPayload<ExtArgs>
-      fields: Prisma.UserVerificationFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.UserVerificationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.UserVerificationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
-        }
-        findFirst: {
-          args: Prisma.UserVerificationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.UserVerificationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
-        }
-        findMany: {
-          args: Prisma.UserVerificationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>[]
-        }
-        create: {
-          args: Prisma.UserVerificationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
-        }
-        createMany: {
-          args: Prisma.UserVerificationCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.UserVerificationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>[]
-        }
-        delete: {
-          args: Prisma.UserVerificationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
-        }
-        update: {
-          args: Prisma.UserVerificationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
-        }
-        deleteMany: {
-          args: Prisma.UserVerificationDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.UserVerificationUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UserVerificationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>[]
-        }
-        upsert: {
-          args: Prisma.UserVerificationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
-        }
-        aggregate: {
-          args: Prisma.UserVerificationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUserVerification>
-        }
-        groupBy: {
-          args: Prisma.UserVerificationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserVerificationGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.UserVerificationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UserVerificationCountAggregateOutputType> | number
         }
       }
     }
@@ -864,77 +791,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    MerchantProfile: {
-      payload: Prisma.$MerchantProfilePayload<ExtArgs>
-      fields: Prisma.MerchantProfileFieldRefs
+    VehicleCategory: {
+      payload: Prisma.$VehicleCategoryPayload<ExtArgs>
+      fields: Prisma.VehicleCategoryFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.MerchantProfileFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload> | null
+          args: Prisma.VehicleCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.MerchantProfileFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+          args: Prisma.VehicleCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>
         }
         findFirst: {
-          args: Prisma.MerchantProfileFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload> | null
+          args: Prisma.VehicleCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.MerchantProfileFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+          args: Prisma.VehicleCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>
         }
         findMany: {
-          args: Prisma.MerchantProfileFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>[]
+          args: Prisma.VehicleCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>[]
         }
         create: {
-          args: Prisma.MerchantProfileCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+          args: Prisma.VehicleCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>
         }
         createMany: {
-          args: Prisma.MerchantProfileCreateManyArgs<ExtArgs>
+          args: Prisma.VehicleCategoryCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.MerchantProfileCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>[]
+          args: Prisma.VehicleCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>[]
         }
         delete: {
-          args: Prisma.MerchantProfileDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+          args: Prisma.VehicleCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>
         }
         update: {
-          args: Prisma.MerchantProfileUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+          args: Prisma.VehicleCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>
         }
         deleteMany: {
-          args: Prisma.MerchantProfileDeleteManyArgs<ExtArgs>
+          args: Prisma.VehicleCategoryDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.MerchantProfileUpdateManyArgs<ExtArgs>
+          args: Prisma.VehicleCategoryUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.MerchantProfileUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>[]
+          args: Prisma.VehicleCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>[]
         }
         upsert: {
-          args: Prisma.MerchantProfileUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+          args: Prisma.VehicleCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VehicleCategoryPayload>
         }
         aggregate: {
-          args: Prisma.MerchantProfileAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateMerchantProfile>
+          args: Prisma.VehicleCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVehicleCategory>
         }
         groupBy: {
-          args: Prisma.MerchantProfileGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MerchantProfileGroupByOutputType>[]
+          args: Prisma.VehicleCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VehicleCategoryGroupByOutputType>[]
         }
         count: {
-          args: Prisma.MerchantProfileCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.MerchantProfileCountAggregateOutputType> | number
+          args: Prisma.VehicleCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VehicleCategoryCountAggregateOutputType> | number
         }
       }
     }
@@ -1009,6 +936,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OrderCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OrderCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserVerification: {
+      payload: Prisma.$UserVerificationPayload<ExtArgs>
+      fields: Prisma.UserVerificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserVerificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserVerificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
+        }
+        findFirst: {
+          args: Prisma.UserVerificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserVerificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
+        }
+        findMany: {
+          args: Prisma.UserVerificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>[]
+        }
+        create: {
+          args: Prisma.UserVerificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
+        }
+        createMany: {
+          args: Prisma.UserVerificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserVerificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>[]
+        }
+        delete: {
+          args: Prisma.UserVerificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
+        }
+        update: {
+          args: Prisma.UserVerificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserVerificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserVerificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserVerificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserVerificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserVerificationPayload>
+        }
+        aggregate: {
+          args: Prisma.UserVerificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserVerification>
+        }
+        groupBy: {
+          args: Prisma.UserVerificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserVerificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserVerificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserVerificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    MerchantProfile: {
+      payload: Prisma.$MerchantProfilePayload<ExtArgs>
+      fields: Prisma.MerchantProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MerchantProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MerchantProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.MerchantProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MerchantProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+        }
+        findMany: {
+          args: Prisma.MerchantProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>[]
+        }
+        create: {
+          args: Prisma.MerchantProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+        }
+        createMany: {
+          args: Prisma.MerchantProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MerchantProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.MerchantProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+        }
+        update: {
+          args: Prisma.MerchantProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.MerchantProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MerchantProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MerchantProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.MerchantProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MerchantProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.MerchantProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMerchantProfile>
+        }
+        groupBy: {
+          args: Prisma.MerchantProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MerchantProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MerchantProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MerchantProfileCountAggregateOutputType> | number
         }
       }
     }
@@ -1734,22 +1809,11 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const UserVerificationScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  verificationType: 'verificationType',
-  documentUrl: 'documentUrl',
-  status: 'status',
-  verifiedAt: 'verifiedAt'
-} as const
-
-export type UserVerificationScalarFieldEnum = (typeof UserVerificationScalarFieldEnum)[keyof typeof UserVerificationScalarFieldEnum]
-
-
 export const RiderProfileScalarFieldEnum = {
   userId: 'userId',
   isOnline: 'isOnline',
-  rating: 'rating'
+  rating: 'rating',
+  type: 'type'
 } as const
 
 export type RiderProfileScalarFieldEnum = (typeof RiderProfileScalarFieldEnum)[keyof typeof RiderProfileScalarFieldEnum]
@@ -1796,26 +1860,25 @@ export const VehicleInformationScalarFieldEnum = {
 export type VehicleInformationScalarFieldEnum = (typeof VehicleInformationScalarFieldEnum)[keyof typeof VehicleInformationScalarFieldEnum]
 
 
-export const MerchantProfileScalarFieldEnum = {
-  userId: 'userId',
-  businessName: 'businessName',
-  approved: 'approved',
-  createdAt: 'createdAt'
+export const VehicleCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
 } as const
 
-export type MerchantProfileScalarFieldEnum = (typeof MerchantProfileScalarFieldEnum)[keyof typeof MerchantProfileScalarFieldEnum]
+export type VehicleCategoryScalarFieldEnum = (typeof VehicleCategoryScalarFieldEnum)[keyof typeof VehicleCategoryScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {
   id: 'id',
   customerId: 'customerId',
   riderId: 'riderId',
+  vehicleType: 'vehicleType',
   orderType: 'orderType',
   category: 'category',
   pickupAddress: 'pickupAddress',
-  dropoffAddress: 'dropoffAddress',
   pickupLat: 'pickupLat',
   pickupLng: 'pickupLng',
+  dropoffAddress: 'dropoffAddress',
   dropLat: 'dropLat',
   dropLng: 'dropLng',
   scheduledTime: 'scheduledTime',
@@ -1825,6 +1888,28 @@ export const OrderScalarFieldEnum = {
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const UserVerificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  verificationType: 'verificationType',
+  documentUrl: 'documentUrl',
+  status: 'status',
+  verifiedAt: 'verifiedAt'
+} as const
+
+export type UserVerificationScalarFieldEnum = (typeof UserVerificationScalarFieldEnum)[keyof typeof UserVerificationScalarFieldEnum]
+
+
+export const MerchantProfileScalarFieldEnum = {
+  userId: 'userId',
+  businessName: 'businessName',
+  approved: 'approved',
+  createdAt: 'createdAt'
+} as const
+
+export type MerchantProfileScalarFieldEnum = (typeof MerchantProfileScalarFieldEnum)[keyof typeof MerchantProfileScalarFieldEnum]
 
 
 export const OrderProofScalarFieldEnum = {
@@ -2132,13 +2217,14 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
-  userVerification?: Prisma.UserVerificationOmit
   riderProfile?: Prisma.RiderProfileOmit
   drivingLicense?: Prisma.DrivingLicenseOmit
   nationalId?: Prisma.NationalIdOmit
   vehicleInformation?: Prisma.VehicleInformationOmit
-  merchantProfile?: Prisma.MerchantProfileOmit
+  vehicleCategory?: Prisma.VehicleCategoryOmit
   order?: Prisma.OrderOmit
+  userVerification?: Prisma.UserVerificationOmit
+  merchantProfile?: Prisma.MerchantProfileOmit
   orderProof?: Prisma.OrderProofOmit
   liveTracking?: Prisma.LiveTrackingOmit
   wallet?: Prisma.WalletOmit

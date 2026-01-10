@@ -43,11 +43,6 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model UserVerification
- * 
- */
-export type UserVerification = Prisma.UserVerificationModel
-/**
  * Model RiderProfile
  * 
  */
@@ -68,15 +63,25 @@ export type NationalId = Prisma.NationalIdModel
  */
 export type VehicleInformation = Prisma.VehicleInformationModel
 /**
- * Model MerchantProfile
+ * Model VehicleCategory
  * 
  */
-export type MerchantProfile = Prisma.MerchantProfileModel
+export type VehicleCategory = Prisma.VehicleCategoryModel
 /**
  * Model Order
  * 
  */
 export type Order = Prisma.OrderModel
+/**
+ * Model UserVerification
+ * 
+ */
+export type UserVerification = Prisma.UserVerificationModel
+/**
+ * Model MerchantProfile
+ * 
+ */
+export type MerchantProfile = Prisma.MerchantProfileModel
 /**
  * Model OrderProof
  * 

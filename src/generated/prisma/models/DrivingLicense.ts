@@ -321,14 +321,9 @@ export type DrivingLicenseUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type DrivingLicenseListRelationFilter = {
-  every?: Prisma.DrivingLicenseWhereInput
-  some?: Prisma.DrivingLicenseWhereInput
-  none?: Prisma.DrivingLicenseWhereInput
-}
-
-export type DrivingLicenseOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type DrivingLicenseNullableScalarRelationFilter = {
+  is?: Prisma.DrivingLicenseWhereInput | null
+  isNot?: Prisma.DrivingLicenseWhereInput | null
 }
 
 export type DrivingLicenseCountOrderByAggregateInput = {
@@ -361,46 +356,36 @@ export type DrivingLicenseMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
-export type DrivingLicenseCreateNestedManyWithoutRiderProfileInput = {
-  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput> | Prisma.DrivingLicenseCreateWithoutRiderProfileInput[] | Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput | Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput[]
-  createMany?: Prisma.DrivingLicenseCreateManyRiderProfileInputEnvelope
-  connect?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
+export type DrivingLicenseCreateNestedOneWithoutRiderProfileInput = {
+  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput
+  connect?: Prisma.DrivingLicenseWhereUniqueInput
 }
 
-export type DrivingLicenseUncheckedCreateNestedManyWithoutRiderProfileInput = {
-  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput> | Prisma.DrivingLicenseCreateWithoutRiderProfileInput[] | Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput | Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput[]
-  createMany?: Prisma.DrivingLicenseCreateManyRiderProfileInputEnvelope
-  connect?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
+export type DrivingLicenseUncheckedCreateNestedOneWithoutRiderProfileInput = {
+  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput
+  connect?: Prisma.DrivingLicenseWhereUniqueInput
 }
 
-export type DrivingLicenseUpdateManyWithoutRiderProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput> | Prisma.DrivingLicenseCreateWithoutRiderProfileInput[] | Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput | Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput[]
-  upsert?: Prisma.DrivingLicenseUpsertWithWhereUniqueWithoutRiderProfileInput | Prisma.DrivingLicenseUpsertWithWhereUniqueWithoutRiderProfileInput[]
-  createMany?: Prisma.DrivingLicenseCreateManyRiderProfileInputEnvelope
-  set?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  disconnect?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  delete?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  connect?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  update?: Prisma.DrivingLicenseUpdateWithWhereUniqueWithoutRiderProfileInput | Prisma.DrivingLicenseUpdateWithWhereUniqueWithoutRiderProfileInput[]
-  updateMany?: Prisma.DrivingLicenseUpdateManyWithWhereWithoutRiderProfileInput | Prisma.DrivingLicenseUpdateManyWithWhereWithoutRiderProfileInput[]
-  deleteMany?: Prisma.DrivingLicenseScalarWhereInput | Prisma.DrivingLicenseScalarWhereInput[]
+export type DrivingLicenseUpdateOneWithoutRiderProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput
+  upsert?: Prisma.DrivingLicenseUpsertWithoutRiderProfileInput
+  disconnect?: Prisma.DrivingLicenseWhereInput | boolean
+  delete?: Prisma.DrivingLicenseWhereInput | boolean
+  connect?: Prisma.DrivingLicenseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DrivingLicenseUpdateToOneWithWhereWithoutRiderProfileInput, Prisma.DrivingLicenseUpdateWithoutRiderProfileInput>, Prisma.DrivingLicenseUncheckedUpdateWithoutRiderProfileInput>
 }
 
-export type DrivingLicenseUncheckedUpdateManyWithoutRiderProfileNestedInput = {
-  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput> | Prisma.DrivingLicenseCreateWithoutRiderProfileInput[] | Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput[]
-  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput | Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput[]
-  upsert?: Prisma.DrivingLicenseUpsertWithWhereUniqueWithoutRiderProfileInput | Prisma.DrivingLicenseUpsertWithWhereUniqueWithoutRiderProfileInput[]
-  createMany?: Prisma.DrivingLicenseCreateManyRiderProfileInputEnvelope
-  set?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  disconnect?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  delete?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  connect?: Prisma.DrivingLicenseWhereUniqueInput | Prisma.DrivingLicenseWhereUniqueInput[]
-  update?: Prisma.DrivingLicenseUpdateWithWhereUniqueWithoutRiderProfileInput | Prisma.DrivingLicenseUpdateWithWhereUniqueWithoutRiderProfileInput[]
-  updateMany?: Prisma.DrivingLicenseUpdateManyWithWhereWithoutRiderProfileInput | Prisma.DrivingLicenseUpdateManyWithWhereWithoutRiderProfileInput[]
-  deleteMany?: Prisma.DrivingLicenseScalarWhereInput | Prisma.DrivingLicenseScalarWhereInput[]
+export type DrivingLicenseUncheckedUpdateOneWithoutRiderProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput>
+  connectOrCreate?: Prisma.DrivingLicenseCreateOrConnectWithoutRiderProfileInput
+  upsert?: Prisma.DrivingLicenseUpsertWithoutRiderProfileInput
+  disconnect?: Prisma.DrivingLicenseWhereInput | boolean
+  delete?: Prisma.DrivingLicenseWhereInput | boolean
+  connect?: Prisma.DrivingLicenseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DrivingLicenseUpdateToOneWithWhereWithoutRiderProfileInput, Prisma.DrivingLicenseUpdateWithoutRiderProfileInput>, Prisma.DrivingLicenseUncheckedUpdateWithoutRiderProfileInput>
 }
 
 export type DrivingLicenseCreateWithoutRiderProfileInput = {
@@ -426,47 +411,15 @@ export type DrivingLicenseCreateOrConnectWithoutRiderProfileInput = {
   create: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput>
 }
 
-export type DrivingLicenseCreateManyRiderProfileInputEnvelope = {
-  data: Prisma.DrivingLicenseCreateManyRiderProfileInput | Prisma.DrivingLicenseCreateManyRiderProfileInput[]
-  skipDuplicates?: boolean
-}
-
-export type DrivingLicenseUpsertWithWhereUniqueWithoutRiderProfileInput = {
-  where: Prisma.DrivingLicenseWhereUniqueInput
+export type DrivingLicenseUpsertWithoutRiderProfileInput = {
   update: Prisma.XOR<Prisma.DrivingLicenseUpdateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedUpdateWithoutRiderProfileInput>
   create: Prisma.XOR<Prisma.DrivingLicenseCreateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedCreateWithoutRiderProfileInput>
+  where?: Prisma.DrivingLicenseWhereInput
 }
 
-export type DrivingLicenseUpdateWithWhereUniqueWithoutRiderProfileInput = {
-  where: Prisma.DrivingLicenseWhereUniqueInput
+export type DrivingLicenseUpdateToOneWithWhereWithoutRiderProfileInput = {
+  where?: Prisma.DrivingLicenseWhereInput
   data: Prisma.XOR<Prisma.DrivingLicenseUpdateWithoutRiderProfileInput, Prisma.DrivingLicenseUncheckedUpdateWithoutRiderProfileInput>
-}
-
-export type DrivingLicenseUpdateManyWithWhereWithoutRiderProfileInput = {
-  where: Prisma.DrivingLicenseScalarWhereInput
-  data: Prisma.XOR<Prisma.DrivingLicenseUpdateManyMutationInput, Prisma.DrivingLicenseUncheckedUpdateManyWithoutRiderProfileInput>
-}
-
-export type DrivingLicenseScalarWhereInput = {
-  AND?: Prisma.DrivingLicenseScalarWhereInput | Prisma.DrivingLicenseScalarWhereInput[]
-  OR?: Prisma.DrivingLicenseScalarWhereInput[]
-  NOT?: Prisma.DrivingLicenseScalarWhereInput | Prisma.DrivingLicenseScalarWhereInput[]
-  userId?: Prisma.UuidFilter<"DrivingLicense"> | string
-  licenseNo?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureFrontUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureFrontPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
-  pictureBackUrl?: Prisma.StringFilter<"DrivingLicense"> | string
-  pictureBackPid?: Prisma.StringNullableFilter<"DrivingLicense"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"DrivingLicense"> | Date | string
-}
-
-export type DrivingLicenseCreateManyRiderProfileInput = {
-  licenseNo: string
-  pictureFrontUrl: string
-  pictureFrontPid?: string | null
-  pictureBackUrl: string
-  pictureBackPid?: string | null
-  createdAt?: Date | string
 }
 
 export type DrivingLicenseUpdateWithoutRiderProfileInput = {
@@ -479,15 +432,6 @@ export type DrivingLicenseUpdateWithoutRiderProfileInput = {
 }
 
 export type DrivingLicenseUncheckedUpdateWithoutRiderProfileInput = {
-  licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pictureBackUrl?: Prisma.StringFieldUpdateOperationsInput | string
-  pictureBackPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type DrivingLicenseUncheckedUpdateManyWithoutRiderProfileInput = {
   licenseNo?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontUrl?: Prisma.StringFieldUpdateOperationsInput | string
   pictureFrontPid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null

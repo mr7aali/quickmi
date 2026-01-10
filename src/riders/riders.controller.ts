@@ -15,6 +15,7 @@ import { RidersService } from './riders.service';
 import { UpdateRiderProfileDto } from './dto/update-rider-profile.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+// import { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
 
 @UseGuards(JwtAuthGuard)
 @Controller('riders')
@@ -56,9 +57,14 @@ export class RidersController {
   ) {
     return this.ridersService.update(userId, updateDto);
   }
-
-  @Post(':userId/toggle-online')
-  toggleOnlineStatus(@Param('userId') userId: string) {
-    return this.ridersService.toggleOnlineStatus(userId);
+  // @CurrentUser() user: any;  @Param('userId') userId: string :userId/
+  @Post('toggle-online')
+  toggleOnlineStatus(@CurrentUser() user: any) {
+    return this.ridersService.toggleOnlineStatus(user.sub);
   }
+
+  // @Post('switch-online')
+  // switchOnlineStatatus(@CurrentUser() user: any) {
+  //   return this.ridersService.toggleOnlineStatus();
+  // }
 }

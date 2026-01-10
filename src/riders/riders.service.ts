@@ -54,6 +54,7 @@ export class RidersService {
     return this.prisma.riderProfile.findMany({
       include: {
         user: true,
+        // vehicleInformations: true,
       },
     });
   }
@@ -149,4 +150,21 @@ export class RidersService {
 
     return this.update(userId, { rating: avgRating });
   }
+
+  // async switchOnlineStatatus({
+  //   userId,
+  //   isOnline,
+  // }: {
+  //   userId: string;
+  //   isOnline: boolean;
+  // }) {
+  //   return await this.prisma.riderProfile.update({
+  //     where: {
+  //       userId,
+  //     },
+  //     data: {
+  //       isOnline: isOnline,
+  //     },
+  //   });
+  // }
 }

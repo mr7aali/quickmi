@@ -9,13 +9,14 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
-export type * from './models/UserVerification.js'
 export type * from './models/RiderProfile.js'
 export type * from './models/DrivingLicense.js'
 export type * from './models/NationalId.js'
 export type * from './models/VehicleInformation.js'
-export type * from './models/MerchantProfile.js'
+export type * from './models/VehicleCategory.js'
 export type * from './models/Order.js'
+export type * from './models/UserVerification.js'
+export type * from './models/MerchantProfile.js'
 export type * from './models/OrderProof.js'
 export type * from './models/LiveTracking.js'
 export type * from './models/Wallet.js'

@@ -9,6 +9,7 @@ datasource db {
   // url      = env("DATABASE_URL")
 }
 
+// ------------------------------------------------already implementaion Start--------------------------------------------------------------
 model User {
   id                 String              @id @default(uuid()) @db.Uuid
   role               String
@@ -36,20 +37,11 @@ model User {
   walletTransactions WalletTransaction[]
 }
 
-model UserVerification {
-  id               String    @id @default(uuid()) @db.Uuid
-  userId           String    @db.Uuid
-  verificationType String
-  documentUrl      String
-  status           String
-  verifiedAt       DateTime?
-  user             User      @relation(fields: [userId], references: [id])
-}
-
 model RiderProfile {
   userId              String              @id @db.Uuid
   isOnline            Boolean             @default(false)
   rating              Float?
+  type                String              @default("UNDEFIEND") // BIKE,CAR,VAN
   user                User                @relation(fields: [userId], references: [id])
   drivingLicenses     DrivingLicense?
   vehicleInformations VehicleInformation?
@@ -91,24 +83,25 @@ model VehicleInformation {
   riderProfile            RiderProfile @relation(fields: [userId], references: [userId])
 }
 
-model MerchantProfile {
-  userId       String   @id @db.Uuid
-  businessName String
-  approved     Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  user         User     @relation(fields: [userId], references: [id])
+// ------------------------------------------------already implementaion End--------------------------------------------------------------
+model VehicleCategory {
+  id   String @id @default(uuid()) @db.Uuid
+  name String @unique // BIKE, CAR, VAN
 }
 
 model Order {
   id               String              @id @default(uuid()) @db.Uuid
   customerId       String              @db.Uuid
   riderId          String?             @db.Uuid
+  vehicleType      String
   orderType        String
   category         String
+  // pick up
   pickupAddress    String
-  dropoffAddress   String
   pickupLat        Float
   pickupLng        Float
+  // drop  
+  dropoffAddress   String
   dropLat          Float
   dropLng          Float
   scheduledTime    DateTime?
@@ -123,6 +116,24 @@ model Order {
   proofs           OrderProof[]
   ratings          Rating[]
   walletTxns       WalletTransaction[]
+}
+
+model UserVerification {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  verificationType String
+  documentUrl      String
+  status           String
+  verifiedAt       DateTime?
+  user             User      @relation(fields: [userId], references: [id])
+}
+
+model MerchantProfile {
+  userId       String   @id @db.Uuid
+  businessName String
+  approved     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
 }
 
 model OrderProof {
