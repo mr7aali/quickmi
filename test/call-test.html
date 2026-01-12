@@ -2,51 +2,43 @@
 <html>
 
 <head>
-    <title>Parcel App – WebRTC Call Test</title>
+    <title>WebRTC Call Test</title>
     <style>
-        body {
-            font-family: Arial;
-        }
-
         video {
             width: 300px;
             border: 1px solid #ccc;
-            margin: 5px;
-        }
-
-        button {
             margin: 5px;
         }
     </style>
 </head>
 
 <body>
-
     <h2>WebRTC Call Test</h2>
 
-    <label>Order ID:</label>
-    <input id="orderId" value="test-order-123" /><br />
-
-    <label>User ID:</label>
-    <input id="userId" value="user-1" /><br />
-
-    <label>Call Type:</label>
+    Order ID: <input id="orderId" value="973afa4a-7309-4985-a8c2-4bb6f942916f"><br>
+    User ID: 
+    <!-- <input id="userId" value="user-1"><br> -->
+        <select name="userId"id="userId">
+            <option value="60fc9dac-3d7c-4582-a0b0-e961a7b0982a">60fc9dac-3d7c-4582-a0b0-e961a7b0982a</option>
+            <option value="02e0cab9-2427-43aa-97ea-c2d8d5bba8d4">02e0cab9-2427-43aa-97ea-c2d8d5bba8d4</option>
+        </select>
+    Call Type:
     <select id="callType">
         <option value="VIDEO">VIDEO</option>
         <option value="AUDIO">AUDIO</option>
     </select>
 
-    <br /><br />
+    <br><br>
 
     <button onclick="joinOrder()">Join Order</button>
     <button onclick="startCall()">Start Call</button>
     <button onclick="acceptCall()">Accept Call</button>
     <button onclick="endCall()">End Call</button>
 
-    <h3>Local Video</h3>
+    <h3>Local</h3>
     <video id="localVideo" autoplay muted playsinline></video>
 
-    <h3>Remote Video</h3>
+    <h3>Remote</h3>
     <video id="remoteVideo" autoplay playsinline></video>
 
     <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
@@ -56,86 +48,114 @@
         let pc;
         let localStream;
         let currentCallId;
+        let currentCallType;
 
         const iceConfig = {
             iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
         };
 
-        async function joinOrder() {
-            const orderId = document.getElementById('orderId').value;
-            socket.emit('join-order', orderId);
-            alert('Joined order room');
-        }
-
-        async function setupMedia(type) {
-            localStream = await navigator.mediaDevices.getUserMedia({
-                video: type === 'VIDEO',
-                audio: true
-            });
-
-            document.getElementById('localVideo').srcObject = localStream;
-
-            pc = new RTCPeerConnection(iceConfig);
-
-            localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
-
-            pc.ontrack = event => {
-                document.getElementById('remoteVideo').srcObject = event.streams[0];
-            };
-
-            pc.onicecandidate = event => {
-                if (event.candidate) {
-                    socket.emit('webrtc:ice', {
-                        orderId: getOrderId(),
-                        candidate: event.candidate,
-                    });
-                }
-            };
-        }
-
         function getOrderId() {
             return document.getElementById('orderId').value;
         }
-
         function getUserId() {
             return document.getElementById('userId').value;
         }
 
-        async function startCall() {
-            const type = document.getElementById('callType').value;
+        /* ======================
+           MEDIA + DEBUGGER
+        ====================== */
+        async function setupMedia(type) {
+            if (localStream) {
+                console.log('♻️ Media already initialized');
+                return;
+            }
 
-            await setupMedia(type);
+            console.log('🎥 Requesting media. Type:', type);
+
+            const constraints = {
+                audio: true,
+                video: type === 'VIDEO'
+            };
+
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                console.table(devices);
+
+                localStream = await navigator.mediaDevices.getUserMedia(constraints);
+                document.getElementById('localVideo').srcObject = localStream;
+
+                pc = new RTCPeerConnection(iceConfig);
+
+                localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+
+                pc.ontrack = e => {
+                    console.log('📥 Remote track received');
+                    document.getElementById('remoteVideo').srcObject = e.streams[0];
+                };
+
+                pc.onicecandidate = e => {
+                    if (e.candidate) {
+                        socket.emit('webrtc:ice', {
+                            orderId: getOrderId(),
+                            candidate: e.candidate,
+                        });
+                    }
+                };
+
+                pc.onconnectionstatechange = () => {
+                    console.log('🔗 Connection state:', pc.connectionState);
+                };
+
+            } catch (err) {
+                console.error('❌ MEDIA ERROR:', err.name, err.message);
+                alert(`Media error: ${err.name}`);
+                throw err;
+            }
+        }
+
+        /* ======================
+           ACTIONS
+        ====================== */
+        function joinOrder() {
+            socket.emit('join-order', getOrderId());
+            alert('Joined order');
+        }
+
+        async function startCall() {
+            currentCallType = document.getElementById('callType').value;
+            await setupMedia(currentCallType);
 
             socket.emit('call:start', {
                 orderId: getOrderId(),
                 callerId: getUserId(),
-                type,
+                type: currentCallType,
             });
         }
 
         async function acceptCall() {
-            await setupMedia('VIDEO');
-
+            await setupMedia(currentCallType || 'AUDIO');
             socket.emit('call:accept', currentCallId);
         }
 
         function endCall() {
             socket.emit('call:end', currentCallId);
             pc?.close();
+            pc = null;
+            localStream = null;
         }
 
-        // ========================
-        // SOCKET EVENTS
-        // ========================
-
+        /* ======================
+           SOCKET EVENTS
+        ====================== */
         socket.on('call:incoming', call => {
-            console.log('Incoming call', call);
+            console.log('📞 Incoming call', call);
             currentCallId = call.id;
-            alert('Incoming call! Click Accept Call');
+            currentCallType = call.type;
+            alert('Incoming call – click Accept');
         });
 
         socket.on('call:accepted', async call => {
-            currentCallId = call.id;
+            console.log('✅ Call accepted');
 
             const offer = await pc.createOffer();
             await pc.setLocalDescription(offer);
@@ -147,6 +167,7 @@
         });
 
         socket.on('webrtc:offer', async offer => {
+            console.log('📨 Offer received');
             await pc.setRemoteDescription(offer);
 
             const answer = await pc.createAnswer();
@@ -159,15 +180,12 @@
         });
 
         socket.on('webrtc:answer', async answer => {
+            console.log('📨 Answer received');
             await pc.setRemoteDescription(answer);
         });
 
         socket.on('webrtc:ice', async candidate => {
-            try {
-                await pc.addIceCandidate(candidate);
-            } catch (e) {
-                console.error(e);
-            }
+            await pc.addIceCandidate(candidate);
         });
 
         socket.on('call:ended', () => {
@@ -175,7 +193,6 @@
             pc?.close();
         });
     </script>
-
 </body>
 
 </html>
