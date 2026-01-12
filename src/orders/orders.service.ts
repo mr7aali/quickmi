@@ -159,6 +159,12 @@ export class OrdersService {
         'You are currently restricted from accepting orders',
       );
     }
+    const checkOwner = await this.prisma.order.findUnique({
+      where: { id: orderId, customerId: riderId },
+    });
+    if (checkOwner) {
+      throw new BadRequestException('You are own this order');
+    }
 
     return this.prisma.order.update({
       where: { id: orderId },

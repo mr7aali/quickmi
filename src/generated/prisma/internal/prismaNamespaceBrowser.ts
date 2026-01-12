@@ -52,10 +52,14 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  UserVerification: 'UserVerification',
   RiderProfile: 'RiderProfile',
-  MerchantProfile: 'MerchantProfile',
+  DrivingLicense: 'DrivingLicense',
+  NationalId: 'NationalId',
+  VehicleInformation: 'VehicleInformation',
+  VehicleCategory: 'VehicleCategory',
   Order: 'Order',
+  UserVerification: 'UserVerification',
+  MerchantProfile: 'MerchantProfile',
   OrderProof: 'OrderProof',
   LiveTracking: 'LiveTracking',
   Wallet: 'Wallet',
@@ -63,6 +67,7 @@ export const ModelName = {
   CancellationLog: 'CancellationLog',
   Restriction: 'Restriction',
   ChatMessage: 'ChatMessage',
+  CallSession: 'CallSession',
   Notification: 'Notification',
   Rating: 'Rating'
 } as const
@@ -91,10 +96,94 @@ export const UserScalarFieldEnum = {
   isVerified: 'isVerified',
   isBlocked: 'isBlocked',
   createdAt: 'createdAt',
-  refreshTokenHash: 'refreshTokenHash'
+  profileImag: 'profileImag',
+  profileImagPid: 'profileImagPid',
+  refreshTokenHash: 'refreshTokenHash',
+  email: 'email'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const RiderProfileScalarFieldEnum = {
+  userId: 'userId',
+  isOnline: 'isOnline',
+  rating: 'rating',
+  type: 'type'
+} as const
+
+export type RiderProfileScalarFieldEnum = (typeof RiderProfileScalarFieldEnum)[keyof typeof RiderProfileScalarFieldEnum]
+
+
+export const DrivingLicenseScalarFieldEnum = {
+  userId: 'userId',
+  licenseNo: 'licenseNo',
+  pictureFrontUrl: 'pictureFrontUrl',
+  pictureFrontPid: 'pictureFrontPid',
+  pictureBackUrl: 'pictureBackUrl',
+  pictureBackPid: 'pictureBackPid',
+  createdAt: 'createdAt'
+} as const
+
+export type DrivingLicenseScalarFieldEnum = (typeof DrivingLicenseScalarFieldEnum)[keyof typeof DrivingLicenseScalarFieldEnum]
+
+
+export const NationalIdScalarFieldEnum = {
+  userId: 'userId',
+  IdNum: 'IdNum',
+  pictureFrontUrl: 'pictureFrontUrl',
+  pictureFrontPid: 'pictureFrontPid',
+  pictureBackUrl: 'pictureBackUrl',
+  pictureBackPid: 'pictureBackPid',
+  createdAt: 'createdAt'
+} as const
+
+export type NationalIdScalarFieldEnum = (typeof NationalIdScalarFieldEnum)[keyof typeof NationalIdScalarFieldEnum]
+
+
+export const VehicleInformationScalarFieldEnum = {
+  VehicleModel: 'VehicleModel',
+  userId: 'userId',
+  VehicleType: 'VehicleType',
+  numberPlateNo: 'numberPlateNo',
+  regNumImage: 'regNumImage',
+  regNumImagePid: 'regNumImagePid',
+  VehicleNumPlateImage: 'VehicleNumPlateImage',
+  VehicleNumPlateImagePid: 'VehicleNumPlateImagePid',
+  createdAt: 'createdAt'
+} as const
+
+export type VehicleInformationScalarFieldEnum = (typeof VehicleInformationScalarFieldEnum)[keyof typeof VehicleInformationScalarFieldEnum]
+
+
+export const VehicleCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type VehicleCategoryScalarFieldEnum = (typeof VehicleCategoryScalarFieldEnum)[keyof typeof VehicleCategoryScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  riderId: 'riderId',
+  vehicleType: 'vehicleType',
+  orderType: 'orderType',
+  category: 'category',
+  pickupAddress: 'pickupAddress',
+  pickupLat: 'pickupLat',
+  pickupLng: 'pickupLng',
+  dropoffAddress: 'dropoffAddress',
+  dropLat: 'dropLat',
+  dropLng: 'dropLng',
+  scheduledTime: 'scheduledTime',
+  status: 'status',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
 
 
 export const UserVerificationScalarFieldEnum = {
@@ -109,17 +198,6 @@ export const UserVerificationScalarFieldEnum = {
 export type UserVerificationScalarFieldEnum = (typeof UserVerificationScalarFieldEnum)[keyof typeof UserVerificationScalarFieldEnum]
 
 
-export const RiderProfileScalarFieldEnum = {
-  userId: 'userId',
-  riderType: 'riderType',
-  vehicleNumber: 'vehicleNumber',
-  isOnline: 'isOnline',
-  rating: 'rating'
-} as const
-
-export type RiderProfileScalarFieldEnum = (typeof RiderProfileScalarFieldEnum)[keyof typeof RiderProfileScalarFieldEnum]
-
-
 export const MerchantProfileScalarFieldEnum = {
   userId: 'userId',
   businessName: 'businessName',
@@ -128,27 +206,6 @@ export const MerchantProfileScalarFieldEnum = {
 } as const
 
 export type MerchantProfileScalarFieldEnum = (typeof MerchantProfileScalarFieldEnum)[keyof typeof MerchantProfileScalarFieldEnum]
-
-
-export const OrderScalarFieldEnum = {
-  id: 'id',
-  customerId: 'customerId',
-  riderId: 'riderId',
-  orderType: 'orderType',
-  category: 'category',
-  pickupAddress: 'pickupAddress',
-  dropoffAddress: 'dropoffAddress',
-  pickupLat: 'pickupLat',
-  pickupLng: 'pickupLng',
-  dropLat: 'dropLat',
-  dropLng: 'dropLng',
-  scheduledTime: 'scheduledTime',
-  status: 'status',
-  amount: 'amount',
-  createdAt: 'createdAt'
-} as const
-
-export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
 
 
 export const OrderProofScalarFieldEnum = {
@@ -227,6 +284,20 @@ export const ChatMessageScalarFieldEnum = {
 } as const
 
 export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const CallSessionScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  callerId: 'callerId',
+  receiverId: 'receiverId',
+  type: 'type',
+  status: 'status',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt'
+} as const
+
+export type CallSessionScalarFieldEnum = (typeof CallSessionScalarFieldEnum)[keyof typeof CallSessionScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

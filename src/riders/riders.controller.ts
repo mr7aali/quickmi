@@ -11,10 +11,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { RidersService } from './riders.service';
-import { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
+// import { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
 import { UpdateRiderProfileDto } from './dto/update-rider-profile.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+// import { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
 
 @UseGuards(JwtAuthGuard)
 @Controller('riders')
@@ -24,10 +25,10 @@ export class RidersController {
   @Post('profile')
   createProfile(
     @CurrentUser() user: any,
-    @Body() createDto: CreateRiderProfileDto,
+    // @Body() createDto: CreateRiderProfileDto,
   ) {
     console.log(user);
-    return this.ridersService.createProfile(user.sub, createDto);
+    return this.ridersService.createProfile(user.sub);
   }
 
   @Get()
@@ -38,6 +39,10 @@ export class RidersController {
   @Get('online')
   getOnlineRiders() {
     return this.ridersService.getOnlineRiders();
+  }
+  @Get('check-all-docsumtion')
+  checkAllDocSumtion(@CurrentUser() user: any) {
+    return this.ridersService.checkAllDocSumtion(user.sub);
   }
 
   @Get(':userId')
@@ -52,9 +57,14 @@ export class RidersController {
   ) {
     return this.ridersService.update(userId, updateDto);
   }
-
-  @Post(':userId/toggle-online')
-  toggleOnlineStatus(@Param('userId') userId: string) {
-    return this.ridersService.toggleOnlineStatus(userId);
+  // @CurrentUser() user: any;  @Param('userId') userId: string :userId/
+  @Post('toggle-online')
+  toggleOnlineStatus(@CurrentUser() user: any) {
+    return this.ridersService.toggleOnlineStatus(user.sub);
   }
+
+  // @Post('switch-online')
+  // switchOnlineStatatus(@CurrentUser() user: any) {
+  //   return this.ridersService.toggleOnlineStatus();
+  // }
 }

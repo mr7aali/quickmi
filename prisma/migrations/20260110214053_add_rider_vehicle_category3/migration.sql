@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "RiderProfile" ALTER COLUMN "type" SET DEFAULT 'UNDEFIEND';

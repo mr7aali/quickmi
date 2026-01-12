@@ -49,6 +49,15 @@ export class AuthService {
           isVerified: true,
         },
       });
+    } else {
+      await this.prisma.user.update({
+        where: {
+          phone,
+        },
+        data: {
+          isVerified: true,
+        },
+      });
     }
 
     return this.issueTokens(user.id, user.role);
@@ -62,7 +71,8 @@ export class AuthService {
     };
 
     const accessToken = this.jwt.sign(payload, {
-      expiresIn: '15m',
+      // expiresIn: '15m',
+      expiresIn: '365d',
     });
 
     const refreshToken = this.jwt.sign(payload, {

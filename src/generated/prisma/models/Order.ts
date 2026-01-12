@@ -46,12 +46,13 @@ export type OrderMinAggregateOutputType = {
   id: string | null
   customerId: string | null
   riderId: string | null
+  vehicleType: string | null
   orderType: string | null
   category: string | null
   pickupAddress: string | null
-  dropoffAddress: string | null
   pickupLat: number | null
   pickupLng: number | null
+  dropoffAddress: string | null
   dropLat: number | null
   dropLng: number | null
   scheduledTime: Date | null
@@ -64,12 +65,13 @@ export type OrderMaxAggregateOutputType = {
   id: string | null
   customerId: string | null
   riderId: string | null
+  vehicleType: string | null
   orderType: string | null
   category: string | null
   pickupAddress: string | null
-  dropoffAddress: string | null
   pickupLat: number | null
   pickupLng: number | null
+  dropoffAddress: string | null
   dropLat: number | null
   dropLng: number | null
   scheduledTime: Date | null
@@ -82,12 +84,13 @@ export type OrderCountAggregateOutputType = {
   id: number
   customerId: number
   riderId: number
+  vehicleType: number
   orderType: number
   category: number
   pickupAddress: number
-  dropoffAddress: number
   pickupLat: number
   pickupLng: number
+  dropoffAddress: number
   dropLat: number
   dropLng: number
   scheduledTime: number
@@ -118,12 +121,13 @@ export type OrderMinAggregateInputType = {
   id?: true
   customerId?: true
   riderId?: true
+  vehicleType?: true
   orderType?: true
   category?: true
   pickupAddress?: true
-  dropoffAddress?: true
   pickupLat?: true
   pickupLng?: true
+  dropoffAddress?: true
   dropLat?: true
   dropLng?: true
   scheduledTime?: true
@@ -136,12 +140,13 @@ export type OrderMaxAggregateInputType = {
   id?: true
   customerId?: true
   riderId?: true
+  vehicleType?: true
   orderType?: true
   category?: true
   pickupAddress?: true
-  dropoffAddress?: true
   pickupLat?: true
   pickupLng?: true
+  dropoffAddress?: true
   dropLat?: true
   dropLng?: true
   scheduledTime?: true
@@ -154,12 +159,13 @@ export type OrderCountAggregateInputType = {
   id?: true
   customerId?: true
   riderId?: true
+  vehicleType?: true
   orderType?: true
   category?: true
   pickupAddress?: true
-  dropoffAddress?: true
   pickupLat?: true
   pickupLng?: true
+  dropoffAddress?: true
   dropLat?: true
   dropLng?: true
   scheduledTime?: true
@@ -259,12 +265,13 @@ export type OrderGroupByOutputType = {
   id: string
   customerId: string
   riderId: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime: Date | null
@@ -300,12 +307,13 @@ export type OrderWhereInput = {
   id?: Prisma.UuidFilter<"Order"> | string
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringFilter<"Order"> | string
   orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
   pickupLng?: Prisma.FloatFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   dropLat?: Prisma.FloatFilter<"Order"> | number
   dropLng?: Prisma.FloatFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -320,18 +328,20 @@ export type OrderWhereInput = {
   proofs?: Prisma.OrderProofListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
   walletTxns?: Prisma.WalletTransactionListRelationFilter
+  callSessions?: Prisma.CallSessionListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -346,6 +356,7 @@ export type OrderOrderByWithRelationInput = {
   proofs?: Prisma.OrderProofOrderByRelationAggregateInput
   ratings?: Prisma.RatingOrderByRelationAggregateInput
   walletTxns?: Prisma.WalletTransactionOrderByRelationAggregateInput
+  callSessions?: Prisma.CallSessionOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -355,12 +366,13 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringFilter<"Order"> | string
   orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
   pickupLng?: Prisma.FloatFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   dropLat?: Prisma.FloatFilter<"Order"> | number
   dropLng?: Prisma.FloatFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -375,18 +387,20 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   proofs?: Prisma.OrderProofListRelationFilter
   ratings?: Prisma.RatingListRelationFilter
   walletTxns?: Prisma.WalletTransactionListRelationFilter
+  callSessions?: Prisma.CallSessionListRelationFilter
 }, "id">
 
 export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -407,12 +421,13 @@ export type OrderScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   customerId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   riderId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringWithAggregatesFilter<"Order"> | string
   orderType?: Prisma.StringWithAggregatesFilter<"Order"> | string
   category?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pickupAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pickupLat?: Prisma.FloatWithAggregatesFilter<"Order"> | number
   pickupLng?: Prisma.FloatWithAggregatesFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
   dropLat?: Prisma.FloatWithAggregatesFilter<"Order"> | number
   dropLng?: Prisma.FloatWithAggregatesFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
@@ -423,12 +438,13 @@ export type OrderScalarWhereWithAggregatesInput = {
 
 export type OrderCreateInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -443,18 +459,20 @@ export type OrderCreateInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -467,16 +485,18 @@ export type OrderUncheckedCreateInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -491,18 +511,20 @@ export type OrderUpdateInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -515,18 +537,20 @@ export type OrderUncheckedUpdateInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -537,12 +561,13 @@ export type OrderCreateManyInput = {
 
 export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -555,12 +580,13 @@ export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -583,12 +609,13 @@ export type OrderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrder
@@ -609,12 +636,13 @@ export type OrderMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrder
@@ -627,12 +655,13 @@ export type OrderMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
+  vehicleType?: Prisma.SortOrder
   orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
-  dropoffAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
   pickupLng?: Prisma.SortOrder
+  dropoffAddress?: Prisma.SortOrder
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   scheduledTime?: Prisma.SortOrder
@@ -751,6 +780,10 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type DecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -831,6 +864,20 @@ export type OrderUpdateOneRequiredWithoutChatMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutChatMessagesInput, Prisma.OrderUpdateWithoutChatMessagesInput>, Prisma.OrderUncheckedUpdateWithoutChatMessagesInput>
 }
 
+export type OrderCreateNestedOneWithoutCallSessionsInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCallSessionsInput, Prisma.OrderUncheckedCreateWithoutCallSessionsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCallSessionsInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutCallSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutCallSessionsInput, Prisma.OrderUncheckedCreateWithoutCallSessionsInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutCallSessionsInput
+  upsert?: Prisma.OrderUpsertWithoutCallSessionsInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutCallSessionsInput, Prisma.OrderUpdateWithoutCallSessionsInput>, Prisma.OrderUncheckedUpdateWithoutCallSessionsInput>
+}
+
 export type OrderCreateNestedOneWithoutRatingsInput = {
   create?: Prisma.XOR<Prisma.OrderCreateWithoutRatingsInput, Prisma.OrderUncheckedCreateWithoutRatingsInput>
   connectOrCreate?: Prisma.OrderCreateOrConnectWithoutRatingsInput
@@ -847,12 +894,13 @@ export type OrderUpdateOneRequiredWithoutRatingsNestedInput = {
 
 export type OrderCreateWithoutCustomerInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -866,17 +914,19 @@ export type OrderCreateWithoutCustomerInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCustomerInput = {
   id?: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -889,6 +939,7 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -903,12 +954,13 @@ export type OrderCreateManyCustomerInputEnvelope = {
 
 export type OrderCreateWithoutRiderInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -922,17 +974,19 @@ export type OrderCreateWithoutRiderInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutRiderInput = {
   id?: string
   customerId: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -945,6 +999,7 @@ export type OrderUncheckedCreateWithoutRiderInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutRiderInput = {
@@ -980,12 +1035,13 @@ export type OrderScalarWhereInput = {
   id?: Prisma.UuidFilter<"Order"> | string
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
+  vehicleType?: Prisma.StringFilter<"Order"> | string
   orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
-  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
   pickupLng?: Prisma.FloatFilter<"Order"> | number
+  dropoffAddress?: Prisma.StringFilter<"Order"> | string
   dropLat?: Prisma.FloatFilter<"Order"> | number
   dropLng?: Prisma.FloatFilter<"Order"> | number
   scheduledTime?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
@@ -1012,12 +1068,13 @@ export type OrderUpdateManyWithWhereWithoutRiderInput = {
 
 export type OrderCreateWithoutProofsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1031,18 +1088,20 @@ export type OrderCreateWithoutProofsInput = {
   rider?: Prisma.UserCreateNestedOneWithoutOrdersFulfilledInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutProofsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1054,6 +1113,7 @@ export type OrderUncheckedCreateWithoutProofsInput = {
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutProofsInput = {
@@ -1074,12 +1134,13 @@ export type OrderUpdateToOneWithWhereWithoutProofsInput = {
 
 export type OrderUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1093,18 +1154,20 @@ export type OrderUpdateWithoutProofsInput = {
   rider?: Prisma.UserUpdateOneWithoutOrdersFulfilledNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1116,16 +1179,18 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutLiveTrackingInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1139,18 +1204,20 @@ export type OrderCreateWithoutLiveTrackingInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutLiveTrackingInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1162,6 +1229,7 @@ export type OrderUncheckedCreateWithoutLiveTrackingInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutLiveTrackingInput = {
@@ -1182,12 +1250,13 @@ export type OrderUpdateToOneWithWhereWithoutLiveTrackingInput = {
 
 export type OrderUpdateWithoutLiveTrackingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1201,18 +1270,20 @@ export type OrderUpdateWithoutLiveTrackingInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1224,16 +1295,18 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutWalletTxnsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1247,18 +1320,20 @@ export type OrderCreateWithoutWalletTxnsInput = {
   rider?: Prisma.UserCreateNestedOneWithoutOrdersFulfilledInput
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutWalletTxnsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1270,6 +1345,7 @@ export type OrderUncheckedCreateWithoutWalletTxnsInput = {
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutWalletTxnsInput = {
@@ -1290,12 +1366,13 @@ export type OrderUpdateToOneWithWhereWithoutWalletTxnsInput = {
 
 export type OrderUpdateWithoutWalletTxnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1309,18 +1386,20 @@ export type OrderUpdateWithoutWalletTxnsInput = {
   rider?: Prisma.UserUpdateOneWithoutOrdersFulfilledNestedInput
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1332,16 +1411,18 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutCancellationLogsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1355,18 +1436,20 @@ export type OrderCreateWithoutCancellationLogsInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCancellationLogsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1378,6 +1461,7 @@ export type OrderUncheckedCreateWithoutCancellationLogsInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCancellationLogsInput = {
@@ -1398,12 +1482,13 @@ export type OrderUpdateToOneWithWhereWithoutCancellationLogsInput = {
 
 export type OrderUpdateWithoutCancellationLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1417,18 +1502,20 @@ export type OrderUpdateWithoutCancellationLogsInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1440,16 +1527,18 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutChatMessagesInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1463,18 +1552,20 @@ export type OrderCreateWithoutChatMessagesInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutChatMessagesInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1486,6 +1577,7 @@ export type OrderUncheckedCreateWithoutChatMessagesInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutChatMessagesInput = {
@@ -1506,12 +1598,13 @@ export type OrderUpdateToOneWithWhereWithoutChatMessagesInput = {
 
 export type OrderUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1525,18 +1618,20 @@ export type OrderUpdateWithoutChatMessagesInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1548,16 +1643,134 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderCreateWithoutCallSessionsInput = {
+  id?: string
+  vehicleType: string
+  orderType: string
+  category: string
+  pickupAddress: string
+  pickupLat: number
+  pickupLng: number
+  dropoffAddress: string
+  dropLat: number
+  dropLng: number
+  scheduledTime?: Date | string | null
+  status: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
+  liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
+  customer: Prisma.UserCreateNestedOneWithoutOrdersPlacedInput
+  rider?: Prisma.UserCreateNestedOneWithoutOrdersFulfilledInput
+  proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
+  walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutCallSessionsInput = {
+  id?: string
+  customerId: string
+  riderId?: string | null
+  vehicleType: string
+  orderType: string
+  category: string
+  pickupAddress: string
+  pickupLat: number
+  pickupLng: number
+  dropoffAddress: string
+  dropLat: number
+  dropLng: number
+  scheduledTime?: Date | string | null
+  status: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
+  liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
+  proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
+  walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutCallSessionsInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutCallSessionsInput, Prisma.OrderUncheckedCreateWithoutCallSessionsInput>
+}
+
+export type OrderUpsertWithoutCallSessionsInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutCallSessionsInput, Prisma.OrderUncheckedUpdateWithoutCallSessionsInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutCallSessionsInput, Prisma.OrderUncheckedCreateWithoutCallSessionsInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutCallSessionsInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutCallSessionsInput, Prisma.OrderUncheckedUpdateWithoutCallSessionsInput>
+}
+
+export type OrderUpdateWithoutCallSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
+  liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
+  customer?: Prisma.UserUpdateOneRequiredWithoutOrdersPlacedNestedInput
+  rider?: Prisma.UserUpdateOneWithoutOrdersFulfilledNestedInput
+  proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
+  walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutCallSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
+  liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
+  proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
+  walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutRatingsInput = {
   id?: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1571,18 +1784,20 @@ export type OrderCreateWithoutRatingsInput = {
   rider?: Prisma.UserCreateNestedOneWithoutOrdersFulfilledInput
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutRatingsInput = {
   id?: string
   customerId: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1594,6 +1809,7 @@ export type OrderUncheckedCreateWithoutRatingsInput = {
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutRatingsInput = {
@@ -1614,12 +1830,13 @@ export type OrderUpdateToOneWithWhereWithoutRatingsInput = {
 
 export type OrderUpdateWithoutRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1633,18 +1850,20 @@ export type OrderUpdateWithoutRatingsInput = {
   rider?: Prisma.UserUpdateOneWithoutOrdersFulfilledNestedInput
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1656,17 +1875,19 @@ export type OrderUncheckedUpdateWithoutRatingsInput = {
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyCustomerInput = {
   id?: string
   riderId?: string | null
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1678,12 +1899,13 @@ export type OrderCreateManyCustomerInput = {
 export type OrderCreateManyRiderInput = {
   id?: string
   customerId: string
+  vehicleType: string
   orderType: string
   category: string
   pickupAddress: string
-  dropoffAddress: string
   pickupLat: number
   pickupLng: number
+  dropoffAddress: string
   dropLat: number
   dropLng: number
   scheduledTime?: Date | string | null
@@ -1694,12 +1916,13 @@ export type OrderCreateManyRiderInput = {
 
 export type OrderUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1713,17 +1936,19 @@ export type OrderUpdateWithoutCustomerInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1736,17 +1961,19 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1757,12 +1984,13 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
 
 export type OrderUpdateWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1776,17 +2004,19 @@ export type OrderUpdateWithoutRiderInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1799,17 +2029,19 @@ export type OrderUncheckedUpdateWithoutRiderInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
   orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
   pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
   dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
   dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
   scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1829,6 +2061,7 @@ export type OrderCountOutputType = {
   proofs: number
   ratings: number
   walletTxns: number
+  callSessions: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1837,6 +2070,7 @@ export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   proofs?: boolean | OrderCountOutputTypeCountProofsArgs
   ratings?: boolean | OrderCountOutputTypeCountRatingsArgs
   walletTxns?: boolean | OrderCountOutputTypeCountWalletTxnsArgs
+  callSessions?: boolean | OrderCountOutputTypeCountCallSessionsArgs
 }
 
 /**
@@ -1884,17 +2118,25 @@ export type OrderCountOutputTypeCountWalletTxnsArgs<ExtArgs extends runtime.Type
   where?: Prisma.WalletTransactionWhereInput
 }
 
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountCallSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CallSessionWhereInput
+}
+
 
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1909,6 +2151,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   proofs?: boolean | Prisma.Order$proofsArgs<ExtArgs>
   ratings?: boolean | Prisma.Order$ratingsArgs<ExtArgs>
   walletTxns?: boolean | Prisma.Order$walletTxnsArgs<ExtArgs>
+  callSessions?: boolean | Prisma.Order$callSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -1916,12 +2159,13 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1936,12 +2180,13 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1956,12 +2201,13 @@ export type OrderSelectScalar = {
   id?: boolean
   customerId?: boolean
   riderId?: boolean
+  vehicleType?: boolean
   orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
-  dropoffAddress?: boolean
   pickupLat?: boolean
   pickupLng?: boolean
+  dropoffAddress?: boolean
   dropLat?: boolean
   dropLng?: boolean
   scheduledTime?: boolean
@@ -1970,7 +2216,7 @@ export type OrderSelectScalar = {
   createdAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "riderId" | "orderType" | "category" | "pickupAddress" | "dropoffAddress" | "pickupLat" | "pickupLng" | "dropLat" | "dropLng" | "scheduledTime" | "status" | "amount" | "createdAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "riderId" | "vehicleType" | "orderType" | "category" | "pickupAddress" | "pickupLat" | "pickupLng" | "dropoffAddress" | "dropLat" | "dropLng" | "scheduledTime" | "status" | "amount" | "createdAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cancellationLogs?: boolean | Prisma.Order$cancellationLogsArgs<ExtArgs>
   chatMessages?: boolean | Prisma.Order$chatMessagesArgs<ExtArgs>
@@ -1980,6 +2226,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   proofs?: boolean | Prisma.Order$proofsArgs<ExtArgs>
   ratings?: boolean | Prisma.Order$ratingsArgs<ExtArgs>
   walletTxns?: boolean | Prisma.Order$walletTxnsArgs<ExtArgs>
+  callSessions?: boolean | Prisma.Order$callSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2002,17 +2249,19 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     proofs: Prisma.$OrderProofPayload<ExtArgs>[]
     ratings: Prisma.$RatingPayload<ExtArgs>[]
     walletTxns: Prisma.$WalletTransactionPayload<ExtArgs>[]
+    callSessions: Prisma.$CallSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     customerId: string
     riderId: string | null
+    vehicleType: string
     orderType: string
     category: string
     pickupAddress: string
-    dropoffAddress: string
     pickupLat: number
     pickupLng: number
+    dropoffAddress: string
     dropLat: number
     dropLng: number
     scheduledTime: Date | null
@@ -2421,6 +2670,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   proofs<T extends Prisma.Order$proofsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$proofsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderProofPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ratings<T extends Prisma.Order$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   walletTxns<T extends Prisma.Order$walletTxnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$walletTxnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  callSessions<T extends Prisma.Order$callSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$callSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CallSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2453,12 +2703,13 @@ export interface OrderFieldRefs {
   readonly id: Prisma.FieldRef<"Order", 'String'>
   readonly customerId: Prisma.FieldRef<"Order", 'String'>
   readonly riderId: Prisma.FieldRef<"Order", 'String'>
+  readonly vehicleType: Prisma.FieldRef<"Order", 'String'>
   readonly orderType: Prisma.FieldRef<"Order", 'String'>
   readonly category: Prisma.FieldRef<"Order", 'String'>
   readonly pickupAddress: Prisma.FieldRef<"Order", 'String'>
-  readonly dropoffAddress: Prisma.FieldRef<"Order", 'String'>
   readonly pickupLat: Prisma.FieldRef<"Order", 'Float'>
   readonly pickupLng: Prisma.FieldRef<"Order", 'Float'>
+  readonly dropoffAddress: Prisma.FieldRef<"Order", 'String'>
   readonly dropLat: Prisma.FieldRef<"Order", 'Float'>
   readonly dropLng: Prisma.FieldRef<"Order", 'Float'>
   readonly scheduledTime: Prisma.FieldRef<"Order", 'DateTime'>
@@ -3016,6 +3267,30 @@ export type Order$walletTxnsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.WalletTransactionScalarFieldEnum | Prisma.WalletTransactionScalarFieldEnum[]
+}
+
+/**
+ * Order.callSessions
+ */
+export type Order$callSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CallSession
+   */
+  select?: Prisma.CallSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CallSession
+   */
+  omit?: Prisma.CallSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CallSessionInclude<ExtArgs> | null
+  where?: Prisma.CallSessionWhereInput
+  orderBy?: Prisma.CallSessionOrderByWithRelationInput | Prisma.CallSessionOrderByWithRelationInput[]
+  cursor?: Prisma.CallSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CallSessionScalarFieldEnum | Prisma.CallSessionScalarFieldEnum[]
 }
 
 /**

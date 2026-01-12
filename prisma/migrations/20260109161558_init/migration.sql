@@ -1,19 +1,3 @@
-/*
-  Warnings:
-
-  - You are about to drop the `PostTest` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `UserTest` table. If the table is not empty, all the data it contains will be lost.
-
-*/
--- DropForeignKey
-ALTER TABLE "PostTest" DROP CONSTRAINT "PostTest_authorId_fkey";
-
--- DropTable
-DROP TABLE "PostTest";
-
--- DropTable
-DROP TABLE "UserTest";
-
 -- CreateTable
 CREATE TABLE "User" (
     "id" UUID NOT NULL,
@@ -23,6 +7,10 @@ CREATE TABLE "User" (
     "isVerified" BOOLEAN NOT NULL DEFAULT false,
     "isBlocked" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "profileImag" TEXT NOT NULL DEFAULT '',
+    "profileImagPid" TEXT NOT NULL DEFAULT '',
+    "refreshTokenHash" TEXT,
+    "email" TEXT,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
@@ -42,12 +30,38 @@ CREATE TABLE "UserVerification" (
 -- CreateTable
 CREATE TABLE "RiderProfile" (
     "userId" UUID NOT NULL,
-    "riderType" TEXT NOT NULL,
-    "vehicleNumber" TEXT NOT NULL,
     "isOnline" BOOLEAN NOT NULL DEFAULT false,
     "rating" DOUBLE PRECISION,
 
     CONSTRAINT "RiderProfile_pkey" PRIMARY KEY ("userId")
+);
+
+-- CreateTable
+CREATE TABLE "DrivingLicense" (
+    "id" TEXT NOT NULL,
+    "userId" UUID NOT NULL,
+    "licenseNo" TEXT NOT NULL,
+    "pictureFrontUrl" TEXT NOT NULL,
+    "pictureFrontPid" TEXT NOT NULL,
+    "pictureBackUrl" TEXT NOT NULL,
+    "pictureBackPid" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "DrivingLicense_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "VehicleInformation" (
+    "VehicleModel" TEXT NOT NULL,
+    "userId" UUID NOT NULL,
+    "VehicleType" TEXT NOT NULL,
+    "numberPlateNo" TEXT NOT NULL,
+    "regNumImage" TEXT NOT NULL,
+    "regNumImagePid" TEXT NOT NULL,
+    "VehicleNumPlateImage" TEXT NOT NULL,
+    "VehicleNumPlateImagePid" TEXT NOT NULL,
+
+    CONSTRAINT "VehicleInformation_pkey" PRIMARY KEY ("userId")
 );
 
 -- CreateTable
@@ -187,11 +201,20 @@ CREATE TABLE "Rating" (
 -- CreateIndex
 CREATE UNIQUE INDEX "User_phone_key" ON "User"("phone");
 
+-- CreateIndex
+CREATE UNIQUE INDEX "DrivingLicense_userId_key" ON "DrivingLicense"("userId");
+
 -- AddForeignKey
 ALTER TABLE "UserVerification" ADD CONSTRAINT "UserVerification_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "RiderProfile" ADD CONSTRAINT "RiderProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "DrivingLicense" ADD CONSTRAINT "DrivingLicense_userId_fkey" FOREIGN KEY ("userId") REFERENCES "RiderProfile"("userId") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "VehicleInformation" ADD CONSTRAINT "VehicleInformation_userId_fkey" FOREIGN KEY ("userId") REFERENCES "RiderProfile"("userId") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "MerchantProfile" ADD CONSTRAINT "MerchantProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -212,16 +235,16 @@ ALTER TABLE "LiveTracking" ADD CONSTRAINT "LiveTracking_orderId_fkey" FOREIGN KE
 ALTER TABLE "Wallet" ADD CONSTRAINT "Wallet_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "WalletTransaction" ADD CONSTRAINT "WalletTransaction_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "WalletTransaction" ADD CONSTRAINT "WalletTransaction_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "CancellationLog" ADD CONSTRAINT "CancellationLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "WalletTransaction" ADD CONSTRAINT "WalletTransaction_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "CancellationLog" ADD CONSTRAINT "CancellationLog_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CancellationLog" ADD CONSTRAINT "CancellationLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Restriction" ADD CONSTRAINT "Restriction_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -239,7 +262,7 @@ ALTER TABLE "Notification" ADD CONSTRAINT "Notification_userId_fkey" FOREIGN KEY
 ALTER TABLE "Rating" ADD CONSTRAINT "Rating_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Rating" ADD CONSTRAINT "Rating_raterId_fkey" FOREIGN KEY ("raterId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Rating" ADD CONSTRAINT "Rating_rateeId_fkey" FOREIGN KEY ("rateeId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Rating" ADD CONSTRAINT "Rating_rateeId_fkey" FOREIGN KEY ("rateeId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Rating" ADD CONSTRAINT "Rating_raterId_fkey" FOREIGN KEY ("raterId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

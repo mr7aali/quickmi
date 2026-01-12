@@ -43,25 +43,45 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model UserVerification
- * 
- */
-export type UserVerification = Prisma.UserVerificationModel
-/**
  * Model RiderProfile
  * 
  */
 export type RiderProfile = Prisma.RiderProfileModel
 /**
- * Model MerchantProfile
+ * Model DrivingLicense
  * 
  */
-export type MerchantProfile = Prisma.MerchantProfileModel
+export type DrivingLicense = Prisma.DrivingLicenseModel
+/**
+ * Model NationalId
+ * 
+ */
+export type NationalId = Prisma.NationalIdModel
+/**
+ * Model VehicleInformation
+ * 
+ */
+export type VehicleInformation = Prisma.VehicleInformationModel
+/**
+ * Model VehicleCategory
+ * 
+ */
+export type VehicleCategory = Prisma.VehicleCategoryModel
 /**
  * Model Order
  * 
  */
 export type Order = Prisma.OrderModel
+/**
+ * Model UserVerification
+ * 
+ */
+export type UserVerification = Prisma.UserVerificationModel
+/**
+ * Model MerchantProfile
+ * 
+ */
+export type MerchantProfile = Prisma.MerchantProfileModel
 /**
  * Model OrderProof
  * 
@@ -97,6 +117,11 @@ export type Restriction = Prisma.RestrictionModel
  * 
  */
 export type ChatMessage = Prisma.ChatMessageModel
+/**
+ * Model CallSession
+ * 
+ */
+export type CallSession = Prisma.CallSessionModel
 /**
  * Model Notification
  * 

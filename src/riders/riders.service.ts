@@ -9,14 +9,14 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import type { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
+// import type { CreateRiderProfileDto } from './dto/create-rider-profile.dto';
 import type { UpdateRiderProfileDto } from './dto/update-rider-profile.dto';
 
 @Injectable()
 export class RidersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async createProfile(userId: string, createDto: CreateRiderProfileDto) {
+  async createProfile(userId: string) {
     // Check if user is verified
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
@@ -41,10 +41,11 @@ export class RidersService {
     return this.prisma.riderProfile.create({
       data: {
         userId,
-        ...createDto,
       },
       include: {
         user: true,
+        // drivingLicenses: true,
+        // vehicleInformations: true,
       },
     });
   }
@@ -53,8 +54,42 @@ export class RidersService {
     return this.prisma.riderProfile.findMany({
       include: {
         user: true,
+        // vehicleInformations: true,
       },
     });
+  }
+  async checkAllDocSumtion(usreId: string) {
+    const drivingLicense = await this.prisma.drivingLicense.findUnique({
+      where: { userId: usreId },
+    });
+    if (!drivingLicense) {
+      throw new NotFoundException('Driving license not found.');
+    }
+    const nationalId = await this.prisma.nationalId.findUnique({
+      where: { userId: usreId },
+    });
+    if (!nationalId) {
+      throw new NotFoundException('National Id not found.');
+    }
+    const vachialInfo = await this.prisma.vehicleInformation.findUnique({
+      where: { userId: usreId },
+    });
+    if (!vachialInfo) {
+      throw new NotFoundException('VehicleInfo not found.');
+    }
+    const user = await this.prisma.user.findUnique({
+      where: { id: usreId },
+      select: {
+        profileImag: true,
+      },
+    });
+
+    if (user && user?.profileImag.length < 3) {
+      throw new NotFoundException('Profile picture not found.');
+    }
+    return {
+      isAllDocSumbitDone: true,
+    };
   }
 
   async findOne(userId: string) {
@@ -66,6 +101,9 @@ export class RidersService {
             ratingsReceived: true,
           },
         },
+        drivingLicenses: true,
+        nationalId: true,
+        vehicleInformations: true,
       },
     });
 
@@ -112,4 +150,21 @@ export class RidersService {
 
     return this.update(userId, { rating: avgRating });
   }
+
+  // async switchOnlineStatatus({
+  //   userId,
+  //   isOnline,
+  // }: {
+  //   userId: string;
+  //   isOnline: boolean;
+  // }) {
+  //   return await this.prisma.riderProfile.update({
+  //     where: {
+  //       userId,
+  //     },
+  //     data: {
+  //       isOnline: isOnline,
+  //     },
+  //   });
+  // }
 }

@@ -5,7 +5,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
-// import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { JWTPayload } from 'src/@types/jwt';
 
@@ -20,8 +19,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JWTPayload) {
-    console.log('✅ JWT validated successfully');
-    console.log('Payload:', payload);
     return {
       sub: payload.sub,
       role: payload.role,

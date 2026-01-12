@@ -15,6 +15,11 @@ import { RestrictionsModule } from './restrictions/restrictions.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { RatingsModule } from './ratings/ratings.module';
 import { AuthModule } from './auth/auth.module';
+// import { UploadsModule } from './uploads/uploads.module';
+import { DrivingLicenseModule } from './driving-license/driving-license.module';
+import { VehicleInformationModule } from './vehicle-info/vehicle-information.module';
+import { NationalIdModule } from './national-id/national-id.module';
+import { CallModule } from './call/call.module';
 
 @Module({
   imports: [
@@ -35,6 +40,11 @@ import { AuthModule } from './auth/auth.module';
     NotificationsModule,
     RatingsModule,
     AuthModule,
+    // UploadsModule,
+    DrivingLicenseModule,
+    VehicleInformationModule,
+    NationalIdModule,
+    CallModule,
   ],
   controllers: [AppController],
   providers: [AppService],

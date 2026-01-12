@@ -36,6 +36,23 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
         message = 'Duplicate value';
         messages = fields.map((field: string) => `${field} already exists`);
+      } else if (exception.code === 'P2003') {
+        status = HttpStatus.BAD_REQUEST;
+
+        const constraint = (exception.meta as any)?.driverAdapterError?.cause
+          ?.constraint?.index;
+
+        let fields = 'reference';
+
+        if (constraint) {
+          // Order_customerId_fkey → customerId
+          fields = constraint
+            .replace(/^.*?_/, '') // remove table prefix
+            .replace(/_fkey$/, ''); // remove suffix
+        }
+
+        message = 'Invalid reference';
+        messages = [`${fields} does not exist or is invalid`];
       }
     }
 
