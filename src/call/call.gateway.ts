@@ -19,9 +19,21 @@ import { Logger } from '@nestjs/common';
 
 @WebSocketGateway({
   cors: {
-    origin: true,
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:5173',
+      'https://quickmi-production.up.railway.app',
+      /\.railway\.app$/,
+      /\.ngrok-free\.dev$/,
+      /^https?:\/\/.*$/, // Allow all origins in development (remove in production)
+    ],
     credentials: true,
+    methods: ['GET', 'POST'],
   },
+  transports: ['websocket', 'polling'], // Support both transports
+  allowEIO3: true, // Support older clients
+  pingTimeout: 60000,
+  pingInterval: 25000,
 })
 export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
   @WebSocketServer()
@@ -37,13 +49,14 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   handleConnection(client: Socket) {
     this.logger.log(
-      `🟢 Socket connected → id=${client.id}, ip=${client.handshake.address}`,
+      `🟢 Socket connected → id=${client.id}, ip=${client.handshake.address}, transport=${client.conn.transport.name}`,
     );
 
-    // Optional: send ping back
+    // Send connection confirmation
     client.emit('debug:connected', {
       socketId: client.id,
       time: new Date().toISOString(),
+      transport: client.conn.transport.name,
     });
   }
 
@@ -88,13 +101,19 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
       `📞 Call start → order=${data.orderId}, caller=${data.callerId}, type=${data.type}`,
     );
 
-    const call = await this.callService.startCall(
-      data.orderId,
-      data.callerId,
-      data.type,
-    );
+    try {
+      const call = await this.callService.startCall(
+        data.orderId,
+        data.callerId,
+        data.type,
+      );
 
-    this.server.to(data.orderId).emit('call:incoming', call);
+      this.server.to(data.orderId).emit('call:incoming', call);
+      this.logger.log(`✅ Call initiated: ${call.id}`);
+    } catch (error) {
+      this.logger.error(`❌ Failed to start call: ${error.message}`);
+      client.emit('call:error', { message: 'Failed to start call' });
+    }
   }
 
   @SubscribeMessage('call:accept')
@@ -104,8 +123,13 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
   ) {
     this.logger.log(`✅ Call accepted → callId=${callId}`);
 
-    const call = await this.callService.acceptCall(callId);
-    this.server.to(call.orderId).emit('call:accepted', call);
+    try {
+      const call = await this.callService.acceptCall(callId);
+      this.server.to(call.orderId).emit('call:accepted', call);
+    } catch (error) {
+      this.logger.error(`❌ Failed to accept call: ${error.message}`);
+      client.emit('call:error', { message: 'Failed to accept call' });
+    }
   }
 
   @SubscribeMessage('call:end')
@@ -115,8 +139,13 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
   ) {
     this.logger.warn(`❌ Call ended → callId=${callId}`);
 
-    const call = await this.callService.endCall(callId);
-    this.server.to(call.orderId).emit('call:ended', call);
+    try {
+      const call = await this.callService.endCall(callId);
+      this.server.to(call.orderId).emit('call:ended', call);
+    } catch (error) {
+      this.logger.error(`❌ Failed to end call: ${error.message}`);
+      client.emit('call:error', { message: 'Failed to end call' });
+    }
   }
 
   // ==========================

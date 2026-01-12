@@ -9,16 +9,29 @@ import { IoAdapter } from '@nestjs/platform-socket.io';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // 🔥 CRITICAL: CORS must allow Railway domain
   app.enableCors({
-    origin: true, // ✅ allow all origins
-    credentials: true, // ✅ allow cookies / auth headers
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:5173',
+      'https://quickmi-production.up.railway.app',
+      /\.railway\.app$/, // Allow all Railway domains
+      /\.ngrok-free\.dev$/, // Allow ngrok
+      '*',
+    ],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   });
-  // 🔥 THIS LINE FIXES /socket.io 404
+
+  // 🔥 WebSocket adapter with Railway-specific config
   app.useWebSocketAdapter(new IoAdapter(app));
-  // swagger
+
+  // Swagger
   const config = new DocumentBuilder()
-    .setTitle('Cats example')
-    .setDescription('The cats API description')
+    .setTitle('QuickMi API')
+    .setDescription('QuickMi API with WebSocket support')
     .setVersion('1.0')
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
@@ -26,11 +39,7 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, documentFactory);
 
   app.useGlobalInterceptors(new ResponseInterceptor());
-
-  // Register global exception filter
   app.useGlobalFilters(new AllExceptionsFilter());
-
-  // Optional: Global validation pipe (recommended)
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -39,9 +48,15 @@ async function bootstrap() {
     }),
   );
 
-  const port = process.env.PORT ?? 5000;
+  // 🔥 CRITICAL: Use Railway's PORT or fallback to 5000
+  const port = process.env.PORT || 5000;
 
-  await app.listen(port);
-  console.log(`🚀 Nest application is running on: http://localhost:${port}`);
+  // 🔥 IMPORTANT: Listen on 0.0.0.0 for Railway
+  await app.listen(port, '0.0.0.0');
+
+  console.log(`🚀 Server running on port: ${port}`);
+  console.log(`📡 WebSocket gateway enabled`);
+  console.log(`📚 API Docs: http://localhost:${port}/api`);
 }
+
 bootstrap();
