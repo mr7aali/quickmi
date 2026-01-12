@@ -98,6 +98,11 @@ export type Restriction = Prisma.RestrictionModel
  */
 export type ChatMessage = Prisma.ChatMessageModel
 /**
+ * Model CallSession
+ * 
+ */
+export type CallSession = Prisma.CallSessionModel
+/**
  * Model Notification
  * 
  */

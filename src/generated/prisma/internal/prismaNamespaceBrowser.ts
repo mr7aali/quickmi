@@ -67,6 +67,7 @@ export const ModelName = {
   CancellationLog: 'CancellationLog',
   Restriction: 'Restriction',
   ChatMessage: 'ChatMessage',
+  CallSession: 'CallSession',
   Notification: 'Notification',
   Rating: 'Rating'
 } as const
@@ -283,6 +284,20 @@ export const ChatMessageScalarFieldEnum = {
 } as const
 
 export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const CallSessionScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  callerId: 'callerId',
+  receiverId: 'receiverId',
+  type: 'type',
+  status: 'status',
+  startedAt: 'startedAt',
+  endedAt: 'endedAt'
+} as const
+
+export type CallSessionScalarFieldEnum = (typeof CallSessionScalarFieldEnum)[keyof typeof CallSessionScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

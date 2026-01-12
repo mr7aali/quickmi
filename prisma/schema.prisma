@@ -116,6 +116,7 @@ model Order {
   proofs           OrderProof[]
   ratings          Rating[]
   walletTxns       WalletTransaction[]
+  callSessions     CallSession[]
 }
 
 model UserVerification {
@@ -201,6 +202,19 @@ model ChatMessage {
   createdAt DateTime @default(now())
   order     Order    @relation(fields: [orderId], references: [id])
   sender    User     @relation(fields: [senderId], references: [id])
+}
+
+model CallSession {
+  id         String    @id @default(uuid()) @db.Uuid
+  orderId    String    @db.Uuid
+  callerId   String    @db.Uuid
+  receiverId String    @db.Uuid
+  type       String // AUDIO | VIDEO
+  status     String // RINGING | ACTIVE | ENDED | MISSED
+  startedAt  DateTime  @default(now())
+  endedAt    DateTime?
+
+  order Order @relation(fields: [orderId], references: [id])
 }
 
 model Notification {
