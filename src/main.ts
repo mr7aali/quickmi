@@ -29,14 +29,14 @@ async function bootstrap() {
   app.useWebSocketAdapter(new IoAdapter(app));
 
   // Swagger
-  const config = new DocumentBuilder()
-    .setTitle('QuickMi API')
-    .setDescription('QuickMi API with WebSocket support')
-    .setVersion('1.0')
-    .build();
-  const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, documentFactory);
-  SwaggerModule.setup('docs', app, documentFactory);
+  // const config = new DocumentBuilder()
+  //   .setTitle('QuickMi API')
+  //   .setDescription('QuickMi API with WebSocket support')
+  //   .setVersion('1.0')
+  //   .build();
+  // const documentFactory = () => SwaggerModule.createDocument(app, config);
+  // SwaggerModule.setup('api', app, documentFactory);
+  // SwaggerModule.setup('docs', app, documentFactory);
 
   app.useGlobalInterceptors(new ResponseInterceptor());
   app.useGlobalFilters(new AllExceptionsFilter());
@@ -49,7 +49,7 @@ async function bootstrap() {
   );
 
   // 🔥 CRITICAL: Use Railway's PORT or fallback to 5000
-  const port = process.env.PORT || 10000;
+  const port = process.env.PORT || 3000;
 
   // 🔥 IMPORTANT: Listen on 0.0.0.0 for Railway
   await app.listen(port, '0.0.0.0');
