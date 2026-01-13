@@ -14,8 +14,8 @@ export class CallService {
     const order = await this.prisma.order.findUnique({
       where: { id: orderId },
     });
-
-    if (!order || !order.riderId) {
+    //  || !order.riderId
+    if (!order) {
       throw new ForbiddenException('Order not accepted yet');
     }
 
@@ -27,7 +27,7 @@ export class CallService {
       data: {
         orderId,
         callerId,
-        receiverId,
+        receiverId: receiverId ? receiverId : 'w3fwrowieodosij',
         type,
         status: CallStatus.RINGING,
       },
