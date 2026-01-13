@@ -408,6 +408,11 @@
         const localPlaceholder = document.getElementById('localPlaceholder');
         const remotePlaceholder = document.getElementById('remotePlaceholder');
 
+        // Helper functions to get form values
+        function getBackendUrl() {
+            return document.getElementById('backendUrl').value.trim();
+        }
+
         function getOrderId() {
             return document.getElementById('orderId').value.trim();
         }
@@ -417,7 +422,7 @@
         }
 
         function getCallType() {
-            return document.getElementById('callType').val('backendUrl').value.trim();
+            return document.getElementById('callType').value;
         }
 
         function log(message, type = 'info') {

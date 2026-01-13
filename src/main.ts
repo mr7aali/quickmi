@@ -49,7 +49,7 @@ async function bootstrap() {
   );
 
   // 🔥 CRITICAL: Use Railway's PORT or fallback to 5000
-  const port = process.env.PORT || 5000;
+  const port = process.env.PORT || 10000;
 
   // 🔥 IMPORTANT: Listen on 0.0.0.0 for Railway
   await app.listen(port, '0.0.0.0');
