@@ -30,8 +30,8 @@ import { Logger } from '@nestjs/common';
     credentials: true,
     methods: ['GET', 'POST'],
   },
-  transports: ['websocket', 'polling'], // Support both transports
-  allowEIO3: true, // Support older clients
+  transports: ['websocket', 'polling'],
+  allowEIO3: true,
   pingTimeout: 60000,
   pingInterval: 25000,
 })
@@ -41,10 +41,13 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   private readonly logger = new Logger(CallGateway.name);
 
+  // Track user connections for direct notifications
+  private userSockets = new Map<string, Set<string>>(); // userId -> Set of socketIds
+
   constructor(private callService: CallService) {}
 
   // ==========================
-  // 🔌 CONNECTION DEBUGGING
+  // 🔌 CONNECTION MANAGEMENT
   // ==========================
 
   handleConnection(client: Socket) {
@@ -52,7 +55,21 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
       `🟢 Socket connected → id=${client.id}, ip=${client.handshake.address}, transport=${client.conn.transport.name}`,
     );
 
-    // Send connection confirmation
+    // Get userId from auth (adjust based on your auth implementation)
+    const userId =
+      client.handshake.auth?.userId || client.handshake.query?.userId;
+
+    if (userId) {
+      if (!this.userSockets.has(userId as string)) {
+        this.userSockets.set(userId as string, new Set());
+      }
+      const sockets = this.userSockets.get(userId as string);
+      if (sockets) {
+        sockets.add(client.id);
+      }
+      this.logger.log(`👤 User ${userId} connected with socket ${client.id}`);
+    }
+
     client.emit('debug:connected', {
       socketId: client.id,
       time: new Date().toISOString(),
@@ -62,10 +79,23 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   handleDisconnect(client: Socket) {
     this.logger.warn(`🔴 Socket disconnected → id=${client.id}`);
+
+    // Remove from user sockets map
+    const userId =
+      client.handshake.auth?.userId || client.handshake.query?.userId;
+    if (userId) {
+      const sockets = this.userSockets.get(userId as string);
+      if (sockets) {
+        sockets.delete(client.id);
+        if (sockets.size === 0) {
+          this.userSockets.delete(userId as string);
+        }
+      }
+    }
   }
 
   // ==========================
-  // 📦 ROOM DEBUGGING
+  // 📦 ROOM MANAGEMENT
   // ==========================
 
   @SubscribeMessage('join-order')
@@ -82,13 +112,92 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
       socketId: client.id,
     });
 
-    // Show room population
     const roomSize = this.server.sockets.adapter.rooms.get(orderId)?.size || 0;
     this.logger.log(`👥 Room ${orderId} members: ${roomSize}`);
   }
 
+  @SubscribeMessage('leave-order')
+  handleLeave(
+    @MessageBody() orderId: string,
+    @ConnectedSocket() client: Socket,
+  ) {
+    client.leave(orderId);
+    this.logger.log(`📦 Socket ${client.id} left order room → ${orderId}`);
+  }
+
   // ==========================
-  // 📞 CALL DEBUGGING
+  // 🚚 ORDER EVENTS (NEW)
+  // ==========================
+
+  // Notify specific user (rider, customer, merchant)
+  notifyUser(userId: string, event: string, data: any) {
+    const socketIds = this.userSockets.get(userId);
+    if (socketIds && socketIds.size > 0) {
+      socketIds.forEach((socketId) => {
+        this.server.to(socketId).emit(event, data);
+      });
+      this.logger.log(
+        `📨 Sent '${event}' to user ${userId} (${socketIds.size} sockets)`,
+      );
+      return true;
+    } else {
+      this.logger.warn(
+        `⚠️ User ${userId} not connected, cannot send '${event}'`,
+      );
+      return false;
+    }
+  }
+
+  // Notify everyone in an order room
+  notifyOrder(orderId: string, event: string, data: any) {
+    this.server.to(orderId).emit(event, data);
+    const roomSize = this.server.sockets.adapter.rooms.get(orderId)?.size || 0;
+    this.logger.log(
+      `📨 Sent '${event}' to order room ${orderId} (${roomSize} members)`,
+    );
+  }
+
+  // Broadcast to all riders
+  notifyAllRiders(event: string, data: any) {
+    this.server.emit(`riders:${event}`, data);
+    this.logger.log(`📢 Broadcast '${event}' to all riders`);
+  }
+
+  // ==========================
+  // 📍 LIVE TRACKING (NEW)
+  // ==========================
+
+  @SubscribeMessage('tracking:update')
+  handleTrackingUpdate(
+    @MessageBody()
+    data: { orderId: string; lat: number; lng: number; riderId: string },
+    @ConnectedSocket() client: Socket,
+  ) {
+    this.logger.debug(
+      `📍 Tracking update → order=${data.orderId}, rider=${data.riderId}, lat=${data.lat}, lng=${data.lng}`,
+    );
+
+    // Broadcast to order room (customer can see)
+    client.to(data.orderId).emit('tracking:update', {
+      lat: data.lat,
+      lng: data.lng,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  @SubscribeMessage('tracking:subscribe')
+  handleTrackingSubscribe(
+    @MessageBody() orderId: string,
+    @ConnectedSocket() client: Socket,
+  ) {
+    client.join(`tracking:${orderId}`);
+    this.logger.log(
+      `📍 Socket ${client.id} subscribed to tracking for order ${orderId}`,
+    );
+  }
+
+  // ==========================
+  // 📞 CALL EVENTS (EXISTING)
   // ==========================
 
   @SubscribeMessage('call:start')
@@ -149,7 +258,7 @@ export class CallGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   // ==========================
-  // 🔁 WEBRTC DEBUGGING
+  // 🔁 WEBRTC (EXISTING)
   // ==========================
 
   @SubscribeMessage('webrtc:offer')

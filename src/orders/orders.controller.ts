@@ -16,18 +16,13 @@ import { UpdateOrderDto } from './dto/update-order.dto';
 // import { CancelOrderDto } from './dto/cancel-order.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-import { JWTPayload } from 'src/@types/jwt';
+import type { JWTPayload } from 'src/@types/jwt';
+// import type { JwtPayload } from 'src/auth/interfaces/jwt-payload.interface';
 
 @UseGuards(JwtAuthGuard)
 @Controller('orders')
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
-
-  // ✅ CREATE ORDER
-  @Post()
-  create(@CurrentUser() user: any, @Body() createOrderDto: CreateOrderDto) {
-    return this.ordersService.create(user.sub, createOrderDto);
-  }
 
   // ✅ GET ALL ORDERS (ROLE AWARE)
   @Get()
@@ -85,6 +80,12 @@ export class OrdersController {
       body.videoUrl,
     );
   }
+
+  // ✅ CREATE ORDER
+  @Post()
+  create(@CurrentUser() user: any, @Body() createOrderDto: CreateOrderDto) {
+    return this.ordersService.create(user.sub, createOrderDto);
+  }
   // ✅ RIDER RESPONSE TO ORDER OFFER
   @Post(':id/rider-response')
   riderResponse(
@@ -98,5 +99,31 @@ export class OrdersController {
       riderId,
       ...dto,
     });
+  }
+
+  @Post(':id/merchant-accept/:offerId')
+  merchantAccept(
+    @Param('id') orderId: string,
+    @Param('offerId') offerId: string,
+    @CurrentUser() user: JWTPayload,
+  ) {
+    console.log(user);
+    // Add role check: user.role === 'MERCHANT'
+    return this.ordersService.merchantAccept(orderId, offerId);
+  }
+
+  @Post(':id/merchant-reject/:offerId')
+  merchantReject(
+    @Param('id') orderId: string,
+    @Param('offerId') offerId: string,
+    @CurrentUser() user: JWTPayload,
+  ) {
+    console.log(user);
+    return this.ordersService.merchantReject(orderId, offerId);
+  }
+
+  @Post(':id/rider-confirm')
+  riderConfirm(@Param('id') orderId: string, @CurrentUser() user: JWTPayload) {
+    return this.ordersService.riderConfirm(orderId, user.sub);
   }
 }

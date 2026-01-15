@@ -11,14 +11,18 @@ import {
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
-import { CancelOrderDto } from './dto/cancel-order.dto';
+import { CallGateway } from 'src/call/call.gateway';
+// import { CancelOrderDto } from './dto/cancel-order.dto';
 // import type { PrismaService } from "../prisma/prisma.service"
 // import type { CreateOrderDto } from "./dto/create-order.dto"
 // import type { UpdateOrderDto } from "./dto/update-order.dto"
 // import type { CancelOrderDto } from "./dto/cancel-order.dto"
 @Injectable()
 export class OrdersService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly gateway: CallGateway, // Inject gateway
+  ) {}
 
   /* ---------------- AMOUNT ---------------- */
 
@@ -71,7 +75,12 @@ export class OrdersService {
         status: 'WAITING_FOR_RIDER',
       },
     });
-
+    // 🔔 Notify customer
+    this.gateway.notifyUser(customerId, 'order:created', {
+      orderId: order.id,
+      status: order.status,
+      amount: order.amount,
+    });
     await this.rotateRider(order.id);
     return order;
   }
@@ -79,6 +88,8 @@ export class OrdersService {
   /* ---------------- ROTATION CORE ---------------- */
 
   async rotateRider(orderId: string) {
+    let nextRiderId: string | null = null;
+
     await this.prisma.$transaction(async (tx) => {
       const order = await tx.order.findUnique({ where: { id: orderId } });
 
@@ -122,6 +133,12 @@ export class OrdersService {
           where: { id: orderId },
           data: { status: 'EXPIRED' },
         });
+
+        // 🔔 Notify customer order expired
+        this.gateway.notifyUser(order.customerId, 'order:expired', {
+          orderId,
+          reason: 'No riders available',
+        });
         return;
       }
 
@@ -139,12 +156,29 @@ export class OrdersService {
         data: { status: 'RIDER_OFFERED' },
       });
 
-      // 🔔 websocket notify rider
+      nextRiderId = nextRider.id;
     });
+
+    // 🔔 Notify rider about new offer (outside transaction)
+    if (nextRiderId) {
+      const offer = await this.prisma.riderOffer.findFirst({
+        where: { orderId, riderId: nextRiderId, status: 'PENDING' },
+        include: { order: true },
+      });
+
+      if (offer) {
+        this.gateway.notifyUser(nextRiderId, 'offer:new', {
+          offerId: offer.id,
+          orderId: offer.orderId,
+          order: offer.order,
+          expiresAt: offer.expiresAt,
+          expiresIn: 20000, // milliseconds
+        });
+      }
+    }
   }
 
   /* ---------------- RIDER RESPONSE ---------------- */
-
   async riderResponse({
     orderId,
     riderId,
@@ -156,6 +190,9 @@ export class OrdersService {
     action: 'ACCEPT' | 'BID' | 'REJECT';
     bidPrice?: number;
   }) {
+    let shouldRotate = false;
+    let customerId: string | null = null;
+
     await this.prisma.$transaction(async (tx) => {
       const offer = await tx.riderOffer.findFirst({
         where: {
@@ -167,8 +204,11 @@ export class OrdersService {
       });
 
       if (!offer) {
-        throw new BadRequestException('Offer expired');
+        throw new BadRequestException('Offer expired or not found');
       }
+
+      const order = await tx.order.findUnique({ where: { id: orderId } });
+      customerId = order?.customerId || null;
 
       if (action === 'REJECT') {
         await tx.riderOffer.update({
@@ -181,6 +221,7 @@ export class OrdersService {
           data: { status: 'WAITING_FOR_RIDER' },
         });
 
+        shouldRotate = true;
         return;
       }
 
@@ -196,25 +237,57 @@ export class OrdersService {
         where: { id: orderId },
         data: { status: 'RIDER_RESPONDED' },
       });
-
-      // 🔔 notify merchant
     });
 
-    await this.rotateRider(orderId);
+    // 🔔 Notify customer/merchant
+    if (customerId && action !== 'REJECT') {
+      this.gateway.notifyUser(customerId, 'rider:responded', {
+        orderId,
+        action,
+        bidPrice,
+        riderId,
+      });
+
+      // Also notify in order room
+      this.gateway.notifyOrder(orderId, 'rider:responded', {
+        action,
+        bidPrice,
+        riderId,
+      });
+    }
+
+    if (shouldRotate) {
+      await this.rotateRider(orderId);
+    }
   }
 
   /* ---------------- MERCHANT DECISION ---------------- */
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async merchantAccept(orderId: string, offerId: string) {
+    const offer = await this.prisma.riderOffer.findUnique({
+      where: { id: offerId },
+    });
+
     await this.prisma.order.update({
       where: { id: orderId },
       data: { status: 'MERCHANT_ACCEPTED' },
     });
 
-    // 🔔 notify rider
+    // 🔔 Notify rider
+    if (offer) {
+      this.gateway.notifyUser(offer.riderId, 'merchant:accepted', {
+        orderId,
+        offerId,
+      });
+    }
   }
 
   async merchantReject(orderId: string, offerId: string) {
+    const offer = await this.prisma.riderOffer.findUnique({
+      where: { id: offerId },
+    });
+
     await this.prisma.riderOffer.update({
       where: { id: offerId },
       data: { status: 'MERCHANT_REJECTED' },
@@ -225,27 +298,22 @@ export class OrdersService {
       data: { status: 'WAITING_FOR_RIDER' },
     });
 
-    await this.rotateRider(orderId);
-  }
-  async addProof(
-    orderId: string,
-    proofType: string,
-    imageUrl?: string,
-    videoUrl?: string,
-  ) {
-    return this.prisma.orderProof.create({
-      data: {
+    // 🔔 Notify rider
+    if (offer) {
+      this.gateway.notifyUser(offer.riderId, 'merchant:rejected', {
         orderId,
-        proofType,
-        imageUrl,
-        videoUrl,
-      },
-    });
+        offerId,
+      });
+    }
+
+    await this.rotateRider(orderId);
   }
 
   /* ---------------- RIDER FINAL CONFIRM ---------------- */
 
   async riderConfirm(orderId: string, riderId: string) {
+    let customerId: string | null = null;
+
     await this.prisma.$transaction(async (tx) => {
       const offer = await tx.riderOffer.findFirst({
         where: {
@@ -264,7 +332,7 @@ export class OrdersService {
         data: { status: 'CONFIRMED' },
       });
 
-      await tx.order.update({
+      const order = await tx.order.update({
         where: { id: orderId },
         data: {
           riderId,
@@ -272,6 +340,21 @@ export class OrdersService {
           amount: offer.bidPrice ?? undefined,
         },
       });
+
+      customerId = order.customerId;
+    });
+
+    // 🔔 Notify customer order is assigned
+    if (customerId) {
+      this.gateway.notifyUser(customerId, 'order:assigned', {
+        orderId,
+        riderId,
+      });
+    }
+
+    // Notify order room
+    this.gateway.notifyOrder(orderId, 'order:assigned', {
+      riderId,
     });
   }
 
@@ -336,6 +419,21 @@ export class OrdersService {
       include: {
         customer: true,
         rider: true,
+      },
+    });
+  }
+  async addProof(
+    orderId: string,
+    proofType: string,
+    imageUrl?: string,
+    videoUrl?: string,
+  ) {
+    return this.prisma.orderProof.create({
+      data: {
+        orderId,
+        proofType,
+        imageUrl,
+        videoUrl,
       },
     });
   }
