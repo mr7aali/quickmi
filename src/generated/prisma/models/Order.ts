@@ -47,7 +47,6 @@ export type OrderMinAggregateOutputType = {
   customerId: string | null
   riderId: string | null
   vehicleType: string | null
-  orderType: string | null
   category: string | null
   pickupAddress: string | null
   pickupLat: number | null
@@ -59,6 +58,7 @@ export type OrderMinAggregateOutputType = {
   status: string | null
   amount: runtime.Decimal | null
   createdAt: Date | null
+  orderType: string | null
 }
 
 export type OrderMaxAggregateOutputType = {
@@ -66,7 +66,6 @@ export type OrderMaxAggregateOutputType = {
   customerId: string | null
   riderId: string | null
   vehicleType: string | null
-  orderType: string | null
   category: string | null
   pickupAddress: string | null
   pickupLat: number | null
@@ -78,6 +77,7 @@ export type OrderMaxAggregateOutputType = {
   status: string | null
   amount: runtime.Decimal | null
   createdAt: Date | null
+  orderType: string | null
 }
 
 export type OrderCountAggregateOutputType = {
@@ -85,7 +85,6 @@ export type OrderCountAggregateOutputType = {
   customerId: number
   riderId: number
   vehicleType: number
-  orderType: number
   category: number
   pickupAddress: number
   pickupLat: number
@@ -97,6 +96,7 @@ export type OrderCountAggregateOutputType = {
   status: number
   amount: number
   createdAt: number
+  orderType: number
   _all: number
 }
 
@@ -122,7 +122,6 @@ export type OrderMinAggregateInputType = {
   customerId?: true
   riderId?: true
   vehicleType?: true
-  orderType?: true
   category?: true
   pickupAddress?: true
   pickupLat?: true
@@ -134,6 +133,7 @@ export type OrderMinAggregateInputType = {
   status?: true
   amount?: true
   createdAt?: true
+  orderType?: true
 }
 
 export type OrderMaxAggregateInputType = {
@@ -141,7 +141,6 @@ export type OrderMaxAggregateInputType = {
   customerId?: true
   riderId?: true
   vehicleType?: true
-  orderType?: true
   category?: true
   pickupAddress?: true
   pickupLat?: true
@@ -153,6 +152,7 @@ export type OrderMaxAggregateInputType = {
   status?: true
   amount?: true
   createdAt?: true
+  orderType?: true
 }
 
 export type OrderCountAggregateInputType = {
@@ -160,7 +160,6 @@ export type OrderCountAggregateInputType = {
   customerId?: true
   riderId?: true
   vehicleType?: true
-  orderType?: true
   category?: true
   pickupAddress?: true
   pickupLat?: true
@@ -172,6 +171,7 @@ export type OrderCountAggregateInputType = {
   status?: true
   amount?: true
   createdAt?: true
+  orderType?: true
   _all?: true
 }
 
@@ -266,7 +266,6 @@ export type OrderGroupByOutputType = {
   customerId: string
   riderId: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -278,6 +277,7 @@ export type OrderGroupByOutputType = {
   status: string
   amount: runtime.Decimal
   createdAt: Date
+  orderType: string
   _count: OrderCountAggregateOutputType | null
   _avg: OrderAvgAggregateOutputType | null
   _sum: OrderSumAggregateOutputType | null
@@ -308,7 +308,6 @@ export type OrderWhereInput = {
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
   vehicleType?: Prisma.StringFilter<"Order"> | string
-  orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
@@ -320,6 +319,7 @@ export type OrderWhereInput = {
   status?: Prisma.StringFilter<"Order"> | string
   amount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  orderType?: Prisma.StringFilter<"Order"> | string
   cancellationLogs?: Prisma.CancellationLogListRelationFilter
   chatMessages?: Prisma.ChatMessageListRelationFilter
   liveTracking?: Prisma.XOR<Prisma.LiveTrackingNullableScalarRelationFilter, Prisma.LiveTrackingWhereInput> | null
@@ -336,7 +336,6 @@ export type OrderOrderByWithRelationInput = {
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrderInput | Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
-  orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
@@ -348,6 +347,7 @@ export type OrderOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orderType?: Prisma.SortOrder
   cancellationLogs?: Prisma.CancellationLogOrderByRelationAggregateInput
   chatMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
   liveTracking?: Prisma.LiveTrackingOrderByWithRelationInput
@@ -367,7 +367,6 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
   vehicleType?: Prisma.StringFilter<"Order"> | string
-  orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
@@ -379,6 +378,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"Order"> | string
   amount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  orderType?: Prisma.StringFilter<"Order"> | string
   cancellationLogs?: Prisma.CancellationLogListRelationFilter
   chatMessages?: Prisma.ChatMessageListRelationFilter
   liveTracking?: Prisma.XOR<Prisma.LiveTrackingNullableScalarRelationFilter, Prisma.LiveTrackingWhereInput> | null
@@ -395,7 +395,6 @@ export type OrderOrderByWithAggregationInput = {
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrderInput | Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
-  orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
@@ -407,6 +406,7 @@ export type OrderOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orderType?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
   _avg?: Prisma.OrderAvgOrderByAggregateInput
   _max?: Prisma.OrderMaxOrderByAggregateInput
@@ -422,7 +422,6 @@ export type OrderScalarWhereWithAggregatesInput = {
   customerId?: Prisma.UuidWithAggregatesFilter<"Order"> | string
   riderId?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
   vehicleType?: Prisma.StringWithAggregatesFilter<"Order"> | string
-  orderType?: Prisma.StringWithAggregatesFilter<"Order"> | string
   category?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pickupAddress?: Prisma.StringWithAggregatesFilter<"Order"> | string
   pickupLat?: Prisma.FloatWithAggregatesFilter<"Order"> | number
@@ -434,12 +433,12 @@ export type OrderScalarWhereWithAggregatesInput = {
   status?: Prisma.StringWithAggregatesFilter<"Order"> | string
   amount?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  orderType?: Prisma.StringWithAggregatesFilter<"Order"> | string
 }
 
 export type OrderCreateInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -451,6 +450,7 @@ export type OrderCreateInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -467,7 +467,6 @@ export type OrderUncheckedCreateInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -479,6 +478,7 @@ export type OrderUncheckedCreateInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -491,7 +491,6 @@ export type OrderUncheckedCreateInput = {
 export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -503,6 +502,7 @@ export type OrderUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -519,7 +519,6 @@ export type OrderUncheckedUpdateInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -531,6 +530,7 @@ export type OrderUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -545,7 +545,6 @@ export type OrderCreateManyInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -557,12 +556,12 @@ export type OrderCreateManyInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
 }
 
 export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -574,6 +573,7 @@ export type OrderUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type OrderUncheckedUpdateManyInput = {
@@ -581,7 +581,6 @@ export type OrderUncheckedUpdateManyInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -593,6 +592,7 @@ export type OrderUncheckedUpdateManyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type OrderListRelationFilter = {
@@ -610,7 +610,6 @@ export type OrderCountOrderByAggregateInput = {
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
-  orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
@@ -622,6 +621,7 @@ export type OrderCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orderType?: Prisma.SortOrder
 }
 
 export type OrderAvgOrderByAggregateInput = {
@@ -637,7 +637,6 @@ export type OrderMaxOrderByAggregateInput = {
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
-  orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
@@ -649,6 +648,7 @@ export type OrderMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orderType?: Prisma.SortOrder
 }
 
 export type OrderMinOrderByAggregateInput = {
@@ -656,7 +656,6 @@ export type OrderMinOrderByAggregateInput = {
   customerId?: Prisma.SortOrder
   riderId?: Prisma.SortOrder
   vehicleType?: Prisma.SortOrder
-  orderType?: Prisma.SortOrder
   category?: Prisma.SortOrder
   pickupAddress?: Prisma.SortOrder
   pickupLat?: Prisma.SortOrder
@@ -668,6 +667,7 @@ export type OrderMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orderType?: Prisma.SortOrder
 }
 
 export type OrderSumOrderByAggregateInput = {
@@ -895,7 +895,6 @@ export type OrderUpdateOneRequiredWithoutRatingsNestedInput = {
 export type OrderCreateWithoutCustomerInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -907,6 +906,7 @@ export type OrderCreateWithoutCustomerInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -921,7 +921,6 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   id?: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -933,6 +932,7 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -955,7 +955,6 @@ export type OrderCreateManyCustomerInputEnvelope = {
 export type OrderCreateWithoutRiderInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -967,6 +966,7 @@ export type OrderCreateWithoutRiderInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -981,7 +981,6 @@ export type OrderUncheckedCreateWithoutRiderInput = {
   id?: string
   customerId: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -993,6 +992,7 @@ export type OrderUncheckedCreateWithoutRiderInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -1036,7 +1036,6 @@ export type OrderScalarWhereInput = {
   customerId?: Prisma.UuidFilter<"Order"> | string
   riderId?: Prisma.UuidNullableFilter<"Order"> | string | null
   vehicleType?: Prisma.StringFilter<"Order"> | string
-  orderType?: Prisma.StringFilter<"Order"> | string
   category?: Prisma.StringFilter<"Order"> | string
   pickupAddress?: Prisma.StringFilter<"Order"> | string
   pickupLat?: Prisma.FloatFilter<"Order"> | number
@@ -1048,6 +1047,7 @@ export type OrderScalarWhereInput = {
   status?: Prisma.StringFilter<"Order"> | string
   amount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  orderType?: Prisma.StringFilter<"Order"> | string
 }
 
 export type OrderUpsertWithWhereUniqueWithoutRiderInput = {
@@ -1069,7 +1069,6 @@ export type OrderUpdateManyWithWhereWithoutRiderInput = {
 export type OrderCreateWithoutProofsInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1081,6 +1080,7 @@ export type OrderCreateWithoutProofsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -1096,7 +1096,6 @@ export type OrderUncheckedCreateWithoutProofsInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1108,6 +1107,7 @@ export type OrderUncheckedCreateWithoutProofsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -1135,7 +1135,6 @@ export type OrderUpdateToOneWithWhereWithoutProofsInput = {
 export type OrderUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1147,6 +1146,7 @@ export type OrderUpdateWithoutProofsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -1162,7 +1162,6 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1174,6 +1173,7 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -1185,7 +1185,6 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
 export type OrderCreateWithoutLiveTrackingInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1197,6 +1196,7 @@ export type OrderCreateWithoutLiveTrackingInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   customer: Prisma.UserCreateNestedOneWithoutOrdersPlacedInput
@@ -1212,7 +1212,6 @@ export type OrderUncheckedCreateWithoutLiveTrackingInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1224,6 +1223,7 @@ export type OrderUncheckedCreateWithoutLiveTrackingInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
@@ -1251,7 +1251,6 @@ export type OrderUpdateToOneWithWhereWithoutLiveTrackingInput = {
 export type OrderUpdateWithoutLiveTrackingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1263,6 +1262,7 @@ export type OrderUpdateWithoutLiveTrackingInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   customer?: Prisma.UserUpdateOneRequiredWithoutOrdersPlacedNestedInput
@@ -1278,7 +1278,6 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1290,6 +1289,7 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
@@ -1301,7 +1301,6 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
 export type OrderCreateWithoutWalletTxnsInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1313,6 +1312,7 @@ export type OrderCreateWithoutWalletTxnsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -1328,7 +1328,6 @@ export type OrderUncheckedCreateWithoutWalletTxnsInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1340,6 +1339,7 @@ export type OrderUncheckedCreateWithoutWalletTxnsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -1367,7 +1367,6 @@ export type OrderUpdateToOneWithWhereWithoutWalletTxnsInput = {
 export type OrderUpdateWithoutWalletTxnsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1379,6 +1378,7 @@ export type OrderUpdateWithoutWalletTxnsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -1394,7 +1394,6 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1406,6 +1405,7 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -1417,7 +1417,6 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
 export type OrderCreateWithoutCancellationLogsInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1429,6 +1428,7 @@ export type OrderCreateWithoutCancellationLogsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
   customer: Prisma.UserCreateNestedOneWithoutOrdersPlacedInput
@@ -1444,7 +1444,6 @@ export type OrderUncheckedCreateWithoutCancellationLogsInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1456,6 +1455,7 @@ export type OrderUncheckedCreateWithoutCancellationLogsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
@@ -1483,7 +1483,6 @@ export type OrderUpdateToOneWithWhereWithoutCancellationLogsInput = {
 export type OrderUpdateWithoutCancellationLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1495,6 +1494,7 @@ export type OrderUpdateWithoutCancellationLogsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
   customer?: Prisma.UserUpdateOneRequiredWithoutOrdersPlacedNestedInput
@@ -1510,7 +1510,6 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1522,6 +1521,7 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
@@ -1533,7 +1533,6 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
 export type OrderCreateWithoutChatMessagesInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1545,6 +1544,7 @@ export type OrderCreateWithoutChatMessagesInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
   customer: Prisma.UserCreateNestedOneWithoutOrdersPlacedInput
@@ -1560,7 +1560,6 @@ export type OrderUncheckedCreateWithoutChatMessagesInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1572,6 +1571,7 @@ export type OrderUncheckedCreateWithoutChatMessagesInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
@@ -1599,7 +1599,6 @@ export type OrderUpdateToOneWithWhereWithoutChatMessagesInput = {
 export type OrderUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1611,6 +1610,7 @@ export type OrderUpdateWithoutChatMessagesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
   customer?: Prisma.UserUpdateOneRequiredWithoutOrdersPlacedNestedInput
@@ -1626,7 +1626,6 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1638,6 +1637,7 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
@@ -1649,7 +1649,6 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
 export type OrderCreateWithoutCallSessionsInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1661,6 +1660,7 @@ export type OrderCreateWithoutCallSessionsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -1676,7 +1676,6 @@ export type OrderUncheckedCreateWithoutCallSessionsInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1688,6 +1687,7 @@ export type OrderUncheckedCreateWithoutCallSessionsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -1715,7 +1715,6 @@ export type OrderUpdateToOneWithWhereWithoutCallSessionsInput = {
 export type OrderUpdateWithoutCallSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1727,6 +1726,7 @@ export type OrderUpdateWithoutCallSessionsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -1742,7 +1742,6 @@ export type OrderUncheckedUpdateWithoutCallSessionsInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1754,6 +1753,7 @@ export type OrderUncheckedUpdateWithoutCallSessionsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -1765,7 +1765,6 @@ export type OrderUncheckedUpdateWithoutCallSessionsInput = {
 export type OrderCreateWithoutRatingsInput = {
   id?: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1777,6 +1776,7 @@ export type OrderCreateWithoutRatingsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
@@ -1792,7 +1792,6 @@ export type OrderUncheckedCreateWithoutRatingsInput = {
   customerId: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1804,6 +1803,7 @@ export type OrderUncheckedCreateWithoutRatingsInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
   cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
   chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
   liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
@@ -1831,7 +1831,6 @@ export type OrderUpdateToOneWithWhereWithoutRatingsInput = {
 export type OrderUpdateWithoutRatingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1843,6 +1842,7 @@ export type OrderUpdateWithoutRatingsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -1858,7 +1858,6 @@ export type OrderUncheckedUpdateWithoutRatingsInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1870,6 +1869,7 @@ export type OrderUncheckedUpdateWithoutRatingsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -1882,7 +1882,6 @@ export type OrderCreateManyCustomerInput = {
   id?: string
   riderId?: string | null
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1894,13 +1893,13 @@ export type OrderCreateManyCustomerInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
 }
 
 export type OrderCreateManyRiderInput = {
   id?: string
   customerId: string
   vehicleType: string
-  orderType: string
   category: string
   pickupAddress: string
   pickupLat: number
@@ -1912,12 +1911,12 @@ export type OrderCreateManyRiderInput = {
   status: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
+  orderType?: string
 }
 
 export type OrderUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1929,6 +1928,7 @@ export type OrderUpdateWithoutCustomerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -1943,7 +1943,6 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1955,6 +1954,7 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -1968,7 +1968,6 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1980,12 +1979,12 @@ export type OrderUncheckedUpdateManyWithoutCustomerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type OrderUpdateWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -1997,6 +1996,7 @@ export type OrderUpdateWithoutRiderInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
@@ -2011,7 +2011,6 @@ export type OrderUncheckedUpdateWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2023,6 +2022,7 @@ export type OrderUncheckedUpdateWithoutRiderInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
   chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
   liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
@@ -2036,7 +2036,6 @@ export type OrderUncheckedUpdateManyWithoutRiderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
-  orderType?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
   pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
@@ -2048,6 +2047,7 @@ export type OrderUncheckedUpdateManyWithoutRiderInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -2131,7 +2131,6 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   customerId?: boolean
   riderId?: boolean
   vehicleType?: boolean
-  orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
   pickupLat?: boolean
@@ -2143,6 +2142,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   status?: boolean
   amount?: boolean
   createdAt?: boolean
+  orderType?: boolean
   cancellationLogs?: boolean | Prisma.Order$cancellationLogsArgs<ExtArgs>
   chatMessages?: boolean | Prisma.Order$chatMessagesArgs<ExtArgs>
   liveTracking?: boolean | Prisma.Order$liveTrackingArgs<ExtArgs>
@@ -2160,7 +2160,6 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   customerId?: boolean
   riderId?: boolean
   vehicleType?: boolean
-  orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
   pickupLat?: boolean
@@ -2172,6 +2171,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   amount?: boolean
   createdAt?: boolean
+  orderType?: boolean
   customer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rider?: boolean | Prisma.Order$riderArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -2181,7 +2181,6 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   customerId?: boolean
   riderId?: boolean
   vehicleType?: boolean
-  orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
   pickupLat?: boolean
@@ -2193,6 +2192,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   status?: boolean
   amount?: boolean
   createdAt?: boolean
+  orderType?: boolean
   customer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   rider?: boolean | Prisma.Order$riderArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -2202,7 +2202,6 @@ export type OrderSelectScalar = {
   customerId?: boolean
   riderId?: boolean
   vehicleType?: boolean
-  orderType?: boolean
   category?: boolean
   pickupAddress?: boolean
   pickupLat?: boolean
@@ -2214,9 +2213,10 @@ export type OrderSelectScalar = {
   status?: boolean
   amount?: boolean
   createdAt?: boolean
+  orderType?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "riderId" | "vehicleType" | "orderType" | "category" | "pickupAddress" | "pickupLat" | "pickupLng" | "dropoffAddress" | "dropLat" | "dropLng" | "scheduledTime" | "status" | "amount" | "createdAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerId" | "riderId" | "vehicleType" | "category" | "pickupAddress" | "pickupLat" | "pickupLng" | "dropoffAddress" | "dropLat" | "dropLng" | "scheduledTime" | "status" | "amount" | "createdAt" | "orderType", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cancellationLogs?: boolean | Prisma.Order$cancellationLogsArgs<ExtArgs>
   chatMessages?: boolean | Prisma.Order$chatMessagesArgs<ExtArgs>
@@ -2256,7 +2256,6 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     customerId: string
     riderId: string | null
     vehicleType: string
-    orderType: string
     category: string
     pickupAddress: string
     pickupLat: number
@@ -2268,6 +2267,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     status: string
     amount: runtime.Decimal
     createdAt: Date
+    orderType: string
   }, ExtArgs["result"]["order"]>
   composites: {}
 }
@@ -2704,7 +2704,6 @@ export interface OrderFieldRefs {
   readonly customerId: Prisma.FieldRef<"Order", 'String'>
   readonly riderId: Prisma.FieldRef<"Order", 'String'>
   readonly vehicleType: Prisma.FieldRef<"Order", 'String'>
-  readonly orderType: Prisma.FieldRef<"Order", 'String'>
   readonly category: Prisma.FieldRef<"Order", 'String'>
   readonly pickupAddress: Prisma.FieldRef<"Order", 'String'>
   readonly pickupLat: Prisma.FieldRef<"Order", 'Float'>
@@ -2716,6 +2715,7 @@ export interface OrderFieldRefs {
   readonly status: Prisma.FieldRef<"Order", 'String'>
   readonly amount: Prisma.FieldRef<"Order", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly orderType: Prisma.FieldRef<"Order", 'String'>
 }
     
 

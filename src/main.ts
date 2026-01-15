@@ -8,6 +8,10 @@ import { ResponseInterceptor } from './common/interceptors/response.interceptor'
 import { IoAdapter } from '@nestjs/platform-socket.io';
 
 async function bootstrap() {
+  console.log('🔍 Bootstrap function started...');
+  console.log('📍 Current directory:', process.cwd());
+  console.log('🌍 Environment:', process.env.NODE_ENV);
+  console.log('🔌 PORT:', process.env.PORT);
   const app = await NestFactory.create(AppModule);
 
   // 🔥 CRITICAL: CORS must allow Railway domain
@@ -18,7 +22,6 @@ async function bootstrap() {
       'https://quickmi-production.up.railway.app',
       /\.railway\.app$/, // Allow all Railway domains
       /\.ngrok-free\.dev$/, // Allow ngrok
-      '*',
     ],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
@@ -29,14 +32,14 @@ async function bootstrap() {
   app.useWebSocketAdapter(new IoAdapter(app));
 
   // Swagger
-  // const config = new DocumentBuilder()
-  //   .setTitle('QuickMi API')
-  //   .setDescription('QuickMi API with WebSocket support')
-  //   .setVersion('1.0')
-  //   .build();
-  // const documentFactory = () => SwaggerModule.createDocument(app, config);
-  // SwaggerModule.setup('api', app, documentFactory);
-  // SwaggerModule.setup('docs', app, documentFactory);
+  const config = new DocumentBuilder()
+    .setTitle('QuickMi API')
+    .setDescription('QuickMi API with WebSocket support')
+    .setVersion('1.0')
+    .build();
+  const documentFactory = () => SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('api', app, documentFactory);
+  SwaggerModule.setup('docs', app, documentFactory);
 
   app.useGlobalInterceptors(new ResponseInterceptor());
   app.useGlobalFilters(new AllExceptionsFilter());
