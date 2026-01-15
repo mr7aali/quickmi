@@ -83,18 +83,18 @@ model VehicleInformation {
   riderProfile            RiderProfile @relation(fields: [userId], references: [userId])
 }
 
-// ------------------------------------------------already implementaion End--------------------------------------------------------------
 model VehicleCategory {
   id   String @id @default(uuid()) @db.Uuid
   name String @unique // BIKE, CAR, VAN
 }
+
+// ------------------------------------------------already implementaion End--------------------------------------------------------------
 
 model Order {
   id               String              @id @default(uuid()) @db.Uuid
   customerId       String              @db.Uuid
   riderId          String?             @db.Uuid
   vehicleType      String
-  orderType        String
   category         String
   // pick up
   pickupAddress    String
@@ -108,6 +108,7 @@ model Order {
   status           String
   amount           Decimal             @db.Decimal(10, 2)
   createdAt        DateTime            @default(now())
+  orderType        String              @default("INSTANT") // INSTANT | SCHEDULED
   cancellationLogs CancellationLog[]
   chatMessages     ChatMessage[]
   liveTracking     LiveTracking?

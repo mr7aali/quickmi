@@ -169,7 +169,6 @@ export const OrderScalarFieldEnum = {
   customerId: 'customerId',
   riderId: 'riderId',
   vehicleType: 'vehicleType',
-  orderType: 'orderType',
   category: 'category',
   pickupAddress: 'pickupAddress',
   pickupLat: 'pickupLat',
@@ -180,7 +179,8 @@ export const OrderScalarFieldEnum = {
   scheduledTime: 'scheduledTime',
   status: 'status',
   amount: 'amount',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  orderType: 'orderType'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
