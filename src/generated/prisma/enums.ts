@@ -9,7 +9,29 @@
 * 🟢 You can import this file directly.
 */
 
+export const OrderStatus = {
+  WAITING_FOR_RIDER: 'WAITING_FOR_RIDER',
+  RIDER_OFFERED: 'RIDER_OFFERED',
+  RIDER_RESPONDED: 'RIDER_RESPONDED',
+  MERCHANT_ACCEPTED: 'MERCHANT_ACCEPTED',
+  ASSIGNED: 'ASSIGNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const RiderOfferStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  BID: 'BID',
+  REJECTED: 'REJECTED',
+  EXPIRED: 'EXPIRED',
+  MERCHANT_REJECTED: 'MERCHANT_REJECTED',
+  CONFIRMED: 'CONFIRMED'
+} as const
+
+export type RiderOfferStatus = (typeof RiderOfferStatus)[keyof typeof RiderOfferStatus]

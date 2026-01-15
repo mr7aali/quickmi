@@ -68,6 +68,11 @@ export type VehicleInformation = Prisma.VehicleInformationModel
  */
 export type VehicleCategory = Prisma.VehicleCategoryModel
 /**
+ * Model RiderOffer
+ * 
+ */
+export type RiderOffer = Prisma.RiderOfferModel
+/**
  * Model Order
  * 
  */

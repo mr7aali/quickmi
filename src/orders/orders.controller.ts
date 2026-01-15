@@ -13,7 +13,7 @@ import {
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
-import { CancelOrderDto } from './dto/cancel-order.dto';
+// import { CancelOrderDto } from './dto/cancel-order.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { JWTPayload } from 'src/@types/jwt';
@@ -39,7 +39,7 @@ export class OrdersController {
     return this.ordersService.findAll(userPayload.sub, userPayload.role);
   }
 
-  // ✅ GET SINGLE ORDER
+  // // ✅ GET SINGLE ORDER
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.ordersService.findOne(id);
@@ -52,20 +52,20 @@ export class OrdersController {
   }
 
   // ✅ ACCEPT ORDER (RIDER)
-  @Post(':id/accept')
-  acceptOrder(@Param('id') id: string, @CurrentUser() user: any) {
-    return this.ordersService.acceptOrder(id, user.sub);
-  }
+  // @Post(':id/accept')
+  // acceptOrder(@Param('id') id: string, @CurrentUser() user: any) {
+  //   return this.ordersService.acceptOrder(id, user.sub);
+  // }
 
   // ✅ CANCEL ORDER
-  @Post(':id/cancel')
-  cancelOrder(
-    @Param('id') id: string,
-    @CurrentUser() user: any,
-    @Body() cancelDto: CancelOrderDto,
-  ) {
-    return this.ordersService.cancelOrder(id, user.sub, cancelDto);
-  }
+  // @Post(':id/cancel')
+  // cancelOrder(
+  //   @Param('id') id: string,
+  //   @CurrentUser() user: any,
+  //   @Body() cancelDto: CancelOrderDto,
+  // ) {
+  //   return this.ordersService.cancelOrder(id, user.sub, cancelDto);
+  // }
 
   // ✅ ADD DELIVERY PROOF
   @Post(':id/proof')
@@ -84,5 +84,19 @@ export class OrdersController {
       body.imageUrl,
       body.videoUrl,
     );
+  }
+  // ✅ RIDER RESPONSE TO ORDER OFFER
+  @Post(':id/rider-response')
+  riderResponse(
+    @Param('id') orderId: string,
+    @CurrentUser() user,
+    @Body() dto: { action: 'ACCEPT' | 'BID' | 'REJECT'; bidPrice?: number },
+  ) {
+    const riderId = user.sub as string;
+    return this.ordersService.riderResponse({
+      orderId,
+      riderId,
+      ...dto,
+    });
   }
 }

@@ -329,6 +329,7 @@ export type OrderWhereInput = {
   ratings?: Prisma.RatingListRelationFilter
   walletTxns?: Prisma.WalletTransactionListRelationFilter
   callSessions?: Prisma.CallSessionListRelationFilter
+  riderOffers?: Prisma.RiderOfferListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
@@ -357,6 +358,7 @@ export type OrderOrderByWithRelationInput = {
   ratings?: Prisma.RatingOrderByRelationAggregateInput
   walletTxns?: Prisma.WalletTransactionOrderByRelationAggregateInput
   callSessions?: Prisma.CallSessionOrderByRelationAggregateInput
+  riderOffers?: Prisma.RiderOfferOrderByRelationAggregateInput
 }
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -388,6 +390,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   ratings?: Prisma.RatingListRelationFilter
   walletTxns?: Prisma.WalletTransactionListRelationFilter
   callSessions?: Prisma.CallSessionListRelationFilter
+  riderOffers?: Prisma.RiderOfferListRelationFilter
 }, "id">
 
 export type OrderOrderByWithAggregationInput = {
@@ -460,6 +463,7 @@ export type OrderCreateInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
@@ -486,6 +490,7 @@ export type OrderUncheckedCreateInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
@@ -512,6 +517,7 @@ export type OrderUpdateInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
@@ -538,6 +544,7 @@ export type OrderUncheckedUpdateInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
@@ -603,6 +610,11 @@ export type OrderListRelationFilter = {
 
 export type OrderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type OrderScalarRelationFilter = {
+  is?: Prisma.OrderWhereInput
+  isNot?: Prisma.OrderWhereInput
 }
 
 export type OrderCountOrderByAggregateInput = {
@@ -676,11 +688,6 @@ export type OrderSumOrderByAggregateInput = {
   dropLat?: Prisma.SortOrder
   dropLng?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-}
-
-export type OrderScalarRelationFilter = {
-  is?: Prisma.OrderWhereInput
-  isNot?: Prisma.OrderWhereInput
 }
 
 export type OrderNullableScalarRelationFilter = {
@@ -770,6 +777,20 @@ export type OrderUncheckedUpdateManyWithoutRiderNestedInput = {
   update?: Prisma.OrderUpdateWithWhereUniqueWithoutRiderInput | Prisma.OrderUpdateWithWhereUniqueWithoutRiderInput[]
   updateMany?: Prisma.OrderUpdateManyWithWhereWithoutRiderInput | Prisma.OrderUpdateManyWithWhereWithoutRiderInput[]
   deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderCreateNestedOneWithoutRiderOffersInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutRiderOffersInput, Prisma.OrderUncheckedCreateWithoutRiderOffersInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutRiderOffersInput
+  connect?: Prisma.OrderWhereUniqueInput
+}
+
+export type OrderUpdateOneRequiredWithoutRiderOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutRiderOffersInput, Prisma.OrderUncheckedCreateWithoutRiderOffersInput>
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutRiderOffersInput
+  upsert?: Prisma.OrderUpsertWithoutRiderOffersInput
+  connect?: Prisma.OrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutRiderOffersInput, Prisma.OrderUpdateWithoutRiderOffersInput>, Prisma.OrderUncheckedUpdateWithoutRiderOffersInput>
 }
 
 export type FloatFieldUpdateOperationsInput = {
@@ -915,6 +936,7 @@ export type OrderCreateWithoutCustomerInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCustomerInput = {
@@ -940,6 +962,7 @@ export type OrderUncheckedCreateWithoutCustomerInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -975,6 +998,7 @@ export type OrderCreateWithoutRiderInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutRiderInput = {
@@ -1000,6 +1024,7 @@ export type OrderUncheckedCreateWithoutRiderInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutRiderInput = {
@@ -1066,6 +1091,126 @@ export type OrderUpdateManyWithWhereWithoutRiderInput = {
   data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutRiderInput>
 }
 
+export type OrderCreateWithoutRiderOffersInput = {
+  id?: string
+  vehicleType: string
+  category: string
+  pickupAddress: string
+  pickupLat: number
+  pickupLng: number
+  dropoffAddress: string
+  dropLat: number
+  dropLng: number
+  scheduledTime?: Date | string | null
+  status: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  orderType?: string
+  cancellationLogs?: Prisma.CancellationLogCreateNestedManyWithoutOrderInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutOrderInput
+  liveTracking?: Prisma.LiveTrackingCreateNestedOneWithoutOrderInput
+  customer: Prisma.UserCreateNestedOneWithoutOrdersPlacedInput
+  rider?: Prisma.UserCreateNestedOneWithoutOrdersFulfilledInput
+  proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
+  ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
+  walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutRiderOffersInput = {
+  id?: string
+  customerId: string
+  riderId?: string | null
+  vehicleType: string
+  category: string
+  pickupAddress: string
+  pickupLat: number
+  pickupLng: number
+  dropoffAddress: string
+  dropLat: number
+  dropLng: number
+  scheduledTime?: Date | string | null
+  status: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  orderType?: string
+  cancellationLogs?: Prisma.CancellationLogUncheckedCreateNestedManyWithoutOrderInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutOrderInput
+  liveTracking?: Prisma.LiveTrackingUncheckedCreateNestedOneWithoutOrderInput
+  proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
+  ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
+  walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutRiderOffersInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutRiderOffersInput, Prisma.OrderUncheckedCreateWithoutRiderOffersInput>
+}
+
+export type OrderUpsertWithoutRiderOffersInput = {
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutRiderOffersInput, Prisma.OrderUncheckedUpdateWithoutRiderOffersInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutRiderOffersInput, Prisma.OrderUncheckedCreateWithoutRiderOffersInput>
+  where?: Prisma.OrderWhereInput
+}
+
+export type OrderUpdateToOneWithWhereWithoutRiderOffersInput = {
+  where?: Prisma.OrderWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutRiderOffersInput, Prisma.OrderUncheckedUpdateWithoutRiderOffersInput>
+}
+
+export type OrderUpdateWithoutRiderOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
+  cancellationLogs?: Prisma.CancellationLogUpdateManyWithoutOrderNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutOrderNestedInput
+  liveTracking?: Prisma.LiveTrackingUpdateOneWithoutOrderNestedInput
+  customer?: Prisma.UserUpdateOneRequiredWithoutOrdersPlacedNestedInput
+  rider?: Prisma.UserUpdateOneWithoutOrdersFulfilledNestedInput
+  proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
+  ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
+  walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutRiderOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  riderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vehicleType?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  pickupLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  pickupLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropoffAddress?: Prisma.StringFieldUpdateOperationsInput | string
+  dropLat?: Prisma.FloatFieldUpdateOperationsInput | number
+  dropLng?: Prisma.FloatFieldUpdateOperationsInput | number
+  scheduledTime?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orderType?: Prisma.StringFieldUpdateOperationsInput | string
+  cancellationLogs?: Prisma.CancellationLogUncheckedUpdateManyWithoutOrderNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutOrderNestedInput
+  liveTracking?: Prisma.LiveTrackingUncheckedUpdateOneWithoutOrderNestedInput
+  proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
+  ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
+  walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+}
+
 export type OrderCreateWithoutProofsInput = {
   id?: string
   vehicleType: string
@@ -1089,6 +1234,7 @@ export type OrderCreateWithoutProofsInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutProofsInput = {
@@ -1114,6 +1260,7 @@ export type OrderUncheckedCreateWithoutProofsInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutProofsInput = {
@@ -1155,6 +1302,7 @@ export type OrderUpdateWithoutProofsInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutProofsInput = {
@@ -1180,6 +1328,7 @@ export type OrderUncheckedUpdateWithoutProofsInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutLiveTrackingInput = {
@@ -1205,6 +1354,7 @@ export type OrderCreateWithoutLiveTrackingInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutLiveTrackingInput = {
@@ -1230,6 +1380,7 @@ export type OrderUncheckedCreateWithoutLiveTrackingInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutLiveTrackingInput = {
@@ -1271,6 +1422,7 @@ export type OrderUpdateWithoutLiveTrackingInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
@@ -1296,6 +1448,7 @@ export type OrderUncheckedUpdateWithoutLiveTrackingInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutWalletTxnsInput = {
@@ -1321,6 +1474,7 @@ export type OrderCreateWithoutWalletTxnsInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutWalletTxnsInput = {
@@ -1346,6 +1500,7 @@ export type OrderUncheckedCreateWithoutWalletTxnsInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutWalletTxnsInput = {
@@ -1387,6 +1542,7 @@ export type OrderUpdateWithoutWalletTxnsInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
@@ -1412,6 +1568,7 @@ export type OrderUncheckedUpdateWithoutWalletTxnsInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutCancellationLogsInput = {
@@ -1437,6 +1594,7 @@ export type OrderCreateWithoutCancellationLogsInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCancellationLogsInput = {
@@ -1462,6 +1620,7 @@ export type OrderUncheckedCreateWithoutCancellationLogsInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCancellationLogsInput = {
@@ -1503,6 +1662,7 @@ export type OrderUpdateWithoutCancellationLogsInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
@@ -1528,6 +1688,7 @@ export type OrderUncheckedUpdateWithoutCancellationLogsInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutChatMessagesInput = {
@@ -1553,6 +1714,7 @@ export type OrderCreateWithoutChatMessagesInput = {
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutChatMessagesInput = {
@@ -1578,6 +1740,7 @@ export type OrderUncheckedCreateWithoutChatMessagesInput = {
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutChatMessagesInput = {
@@ -1619,6 +1782,7 @@ export type OrderUpdateWithoutChatMessagesInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutChatMessagesInput = {
@@ -1644,6 +1808,7 @@ export type OrderUncheckedUpdateWithoutChatMessagesInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutCallSessionsInput = {
@@ -1669,6 +1834,7 @@ export type OrderCreateWithoutCallSessionsInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutCallSessionsInput = {
@@ -1694,6 +1860,7 @@ export type OrderUncheckedCreateWithoutCallSessionsInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   ratings?: Prisma.RatingUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutCallSessionsInput = {
@@ -1735,6 +1902,7 @@ export type OrderUpdateWithoutCallSessionsInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCallSessionsInput = {
@@ -1760,6 +1928,7 @@ export type OrderUncheckedUpdateWithoutCallSessionsInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateWithoutRatingsInput = {
@@ -1785,6 +1954,7 @@ export type OrderCreateWithoutRatingsInput = {
   proofs?: Prisma.OrderProofCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateWithoutRatingsInput = {
@@ -1810,6 +1980,7 @@ export type OrderUncheckedCreateWithoutRatingsInput = {
   proofs?: Prisma.OrderProofUncheckedCreateNestedManyWithoutOrderInput
   walletTxns?: Prisma.WalletTransactionUncheckedCreateNestedManyWithoutOrderInput
   callSessions?: Prisma.CallSessionUncheckedCreateNestedManyWithoutOrderInput
+  riderOffers?: Prisma.RiderOfferUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderCreateOrConnectWithoutRatingsInput = {
@@ -1851,6 +2022,7 @@ export type OrderUpdateWithoutRatingsInput = {
   proofs?: Prisma.OrderProofUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutRatingsInput = {
@@ -1876,6 +2048,7 @@ export type OrderUncheckedUpdateWithoutRatingsInput = {
   proofs?: Prisma.OrderProofUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyCustomerInput = {
@@ -1937,6 +2110,7 @@ export type OrderUpdateWithoutCustomerInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutCustomerInput = {
@@ -1962,6 +2136,7 @@ export type OrderUncheckedUpdateWithoutCustomerInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -2005,6 +2180,7 @@ export type OrderUpdateWithoutRiderInput = {
   ratings?: Prisma.RatingUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutRiderInput = {
@@ -2030,6 +2206,7 @@ export type OrderUncheckedUpdateWithoutRiderInput = {
   ratings?: Prisma.RatingUncheckedUpdateManyWithoutOrderNestedInput
   walletTxns?: Prisma.WalletTransactionUncheckedUpdateManyWithoutOrderNestedInput
   callSessions?: Prisma.CallSessionUncheckedUpdateManyWithoutOrderNestedInput
+  riderOffers?: Prisma.RiderOfferUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateManyWithoutRiderInput = {
@@ -2062,6 +2239,7 @@ export type OrderCountOutputType = {
   ratings: number
   walletTxns: number
   callSessions: number
+  riderOffers: number
 }
 
 export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2071,6 +2249,7 @@ export type OrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   ratings?: boolean | OrderCountOutputTypeCountRatingsArgs
   walletTxns?: boolean | OrderCountOutputTypeCountWalletTxnsArgs
   callSessions?: boolean | OrderCountOutputTypeCountCallSessionsArgs
+  riderOffers?: boolean | OrderCountOutputTypeCountRiderOffersArgs
 }
 
 /**
@@ -2125,6 +2304,13 @@ export type OrderCountOutputTypeCountCallSessionsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.CallSessionWhereInput
 }
 
+/**
+ * OrderCountOutputType without action
+ */
+export type OrderCountOutputTypeCountRiderOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RiderOfferWhereInput
+}
+
 
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2152,6 +2338,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   ratings?: boolean | Prisma.Order$ratingsArgs<ExtArgs>
   walletTxns?: boolean | Prisma.Order$walletTxnsArgs<ExtArgs>
   callSessions?: boolean | Prisma.Order$callSessionsArgs<ExtArgs>
+  riderOffers?: boolean | Prisma.Order$riderOffersArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
@@ -2227,6 +2414,7 @@ export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   ratings?: boolean | Prisma.Order$ratingsArgs<ExtArgs>
   walletTxns?: boolean | Prisma.Order$walletTxnsArgs<ExtArgs>
   callSessions?: boolean | Prisma.Order$callSessionsArgs<ExtArgs>
+  riderOffers?: boolean | Prisma.Order$riderOffersArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2250,6 +2438,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     ratings: Prisma.$RatingPayload<ExtArgs>[]
     walletTxns: Prisma.$WalletTransactionPayload<ExtArgs>[]
     callSessions: Prisma.$CallSessionPayload<ExtArgs>[]
+    riderOffers: Prisma.$RiderOfferPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2671,6 +2860,7 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
   ratings<T extends Prisma.Order$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   walletTxns<T extends Prisma.Order$walletTxnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$walletTxnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   callSessions<T extends Prisma.Order$callSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$callSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CallSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  riderOffers<T extends Prisma.Order$riderOffersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$riderOffersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RiderOfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3291,6 +3481,30 @@ export type Order$callSessionsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.CallSessionScalarFieldEnum | Prisma.CallSessionScalarFieldEnum[]
+}
+
+/**
+ * Order.riderOffers
+ */
+export type Order$riderOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RiderOffer
+   */
+  select?: Prisma.RiderOfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RiderOffer
+   */
+  omit?: Prisma.RiderOfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RiderOfferInclude<ExtArgs> | null
+  where?: Prisma.RiderOfferWhereInput
+  orderBy?: Prisma.RiderOfferOrderByWithRelationInput | Prisma.RiderOfferOrderByWithRelationInput[]
+  cursor?: Prisma.RiderOfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RiderOfferScalarFieldEnum | Prisma.RiderOfferScalarFieldEnum[]
 }
 
 /**

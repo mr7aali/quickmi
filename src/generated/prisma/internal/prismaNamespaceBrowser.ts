@@ -57,6 +57,7 @@ export const ModelName = {
   NationalId: 'NationalId',
   VehicleInformation: 'VehicleInformation',
   VehicleCategory: 'VehicleCategory',
+  RiderOffer: 'RiderOffer',
   Order: 'Order',
   UserVerification: 'UserVerification',
   MerchantProfile: 'MerchantProfile',
@@ -162,6 +163,19 @@ export const VehicleCategoryScalarFieldEnum = {
 } as const
 
 export type VehicleCategoryScalarFieldEnum = (typeof VehicleCategoryScalarFieldEnum)[keyof typeof VehicleCategoryScalarFieldEnum]
+
+
+export const RiderOfferScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  riderId: 'riderId',
+  bidPrice: 'bidPrice',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RiderOfferScalarFieldEnum = (typeof RiderOfferScalarFieldEnum)[keyof typeof RiderOfferScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {

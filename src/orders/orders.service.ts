@@ -16,39 +16,35 @@ import { CancelOrderDto } from './dto/cancel-order.dto';
 // import type { CreateOrderDto } from "./dto/create-order.dto"
 // import type { UpdateOrderDto } from "./dto/update-order.dto"
 // import type { CancelOrderDto } from "./dto/cancel-order.dto"
-
 @Injectable()
 export class OrdersService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  // Calculate delivery amount based on distance
+  /* ---------------- AMOUNT ---------------- */
+
   private calculateAmount(
     pickupLat: number,
     pickupLng: number,
     dropLat: number,
     dropLng: number,
   ): number {
-    // Simple distance calculation (Haversine formula)
-    const R = 6371; // Radius of Earth in km
+    const R = 6371;
     const dLat = ((dropLat - pickupLat) * Math.PI) / 180;
     const dLng = ((dropLng - pickupLng) * Math.PI) / 180;
+
     const a =
-      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.sin(dLat / 2) ** 2 +
       Math.cos((pickupLat * Math.PI) / 180) *
         Math.cos((dropLat * Math.PI) / 180) *
-        Math.sin(dLng / 2) *
-        Math.sin(dLng / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    const distance = R * c;
+        Math.sin(dLng / 2) ** 2;
 
-    // Base fare + per km rate
-    const baseFare = 500;
-    const perKmRate = 100;
-    return baseFare + distance * perKmRate;
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return 500 + c * R * 100;
   }
 
-  async create(customerId: string, createOrderDto: CreateOrderDto) {
-    // Check if user is restricted
+  /* ---------------- CREATE ORDER ---------------- */
+
+  async create(customerId: string, dto: CreateOrderDto) {
     const restriction = await this.prisma.restriction.findFirst({
       where: {
         userId: customerId,
@@ -57,30 +53,229 @@ export class OrdersService {
     });
 
     if (restriction) {
-      throw new BadRequestException(
-        'You are currently restricted from creating orders',
-      );
+      throw new BadRequestException('You are restricted');
     }
 
     const amount = this.calculateAmount(
-      createOrderDto.pickupLat,
-      createOrderDto.pickupLng,
-      createOrderDto.dropLat,
-      createOrderDto.dropLng,
+      dto.pickupLat,
+      dto.pickupLng,
+      dto.dropLat,
+      dto.dropLng,
     );
 
-    return this.prisma.order.create({
+    const order = await this.prisma.order.create({
       data: {
         customerId,
-        ...createOrderDto,
+        ...dto,
         amount,
-        status: 'PENDING',
+        status: 'WAITING_FOR_RIDER',
       },
-      include: {
-        customer: true,
+    });
+
+    await this.rotateRider(order.id);
+    return order;
+  }
+
+  /* ---------------- ROTATION CORE ---------------- */
+
+  async rotateRider(orderId: string) {
+    await this.prisma.$transaction(async (tx) => {
+      const order = await tx.order.findUnique({ where: { id: orderId } });
+
+      if (!order || order.status !== 'WAITING_FOR_RIDER') return;
+
+      // expire old offers
+      await tx.riderOffer.updateMany({
+        where: {
+          orderId,
+          status: 'PENDING',
+          expiresAt: { lt: new Date() },
+        },
+        data: { status: 'EXPIRED' },
+      });
+
+      const activeOffer = await tx.riderOffer.findFirst({
+        where: {
+          orderId,
+          status: 'PENDING',
+          expiresAt: { gt: new Date() },
+        },
+      });
+
+      if (activeOffer) return;
+
+      const usedRiders = await tx.riderOffer.findMany({
+        where: { orderId },
+        select: { riderId: true },
+      });
+
+      const nextRider = await tx.user.findFirst({
+        where: {
+          role: 'RIDER',
+          isBlocked: false,
+          id: { notIn: usedRiders.map((r) => r.riderId) },
+        },
+      });
+
+      if (!nextRider) {
+        await tx.order.update({
+          where: { id: orderId },
+          data: { status: 'EXPIRED' },
+        });
+        return;
+      }
+
+      await tx.riderOffer.create({
+        data: {
+          orderId,
+          riderId: nextRider.id,
+          status: 'PENDING',
+          expiresAt: new Date(Date.now() + 20_000),
+        },
+      });
+
+      await tx.order.update({
+        where: { id: orderId },
+        data: { status: 'RIDER_OFFERED' },
+      });
+
+      // 🔔 websocket notify rider
+    });
+  }
+
+  /* ---------------- RIDER RESPONSE ---------------- */
+
+  async riderResponse({
+    orderId,
+    riderId,
+    action,
+    bidPrice,
+  }: {
+    orderId: string;
+    riderId: string;
+    action: 'ACCEPT' | 'BID' | 'REJECT';
+    bidPrice?: number;
+  }) {
+    await this.prisma.$transaction(async (tx) => {
+      const offer = await tx.riderOffer.findFirst({
+        where: {
+          orderId,
+          riderId,
+          status: 'PENDING',
+          expiresAt: { gt: new Date() },
+        },
+      });
+
+      if (!offer) {
+        throw new BadRequestException('Offer expired');
+      }
+
+      if (action === 'REJECT') {
+        await tx.riderOffer.update({
+          where: { id: offer.id },
+          data: { status: 'REJECTED' },
+        });
+
+        await tx.order.update({
+          where: { id: orderId },
+          data: { status: 'WAITING_FOR_RIDER' },
+        });
+
+        return;
+      }
+
+      await tx.riderOffer.update({
+        where: { id: offer.id },
+        data: {
+          status: action === 'BID' ? 'BID' : 'ACCEPTED',
+          bidPrice,
+        },
+      });
+
+      await tx.order.update({
+        where: { id: orderId },
+        data: { status: 'RIDER_RESPONDED' },
+      });
+
+      // 🔔 notify merchant
+    });
+
+    await this.rotateRider(orderId);
+  }
+
+  /* ---------------- MERCHANT DECISION ---------------- */
+
+  async merchantAccept(orderId: string, offerId: string) {
+    await this.prisma.order.update({
+      where: { id: orderId },
+      data: { status: 'MERCHANT_ACCEPTED' },
+    });
+
+    // 🔔 notify rider
+  }
+
+  async merchantReject(orderId: string, offerId: string) {
+    await this.prisma.riderOffer.update({
+      where: { id: offerId },
+      data: { status: 'MERCHANT_REJECTED' },
+    });
+
+    await this.prisma.order.update({
+      where: { id: orderId },
+      data: { status: 'WAITING_FOR_RIDER' },
+    });
+
+    await this.rotateRider(orderId);
+  }
+  async addProof(
+    orderId: string,
+    proofType: string,
+    imageUrl?: string,
+    videoUrl?: string,
+  ) {
+    return this.prisma.orderProof.create({
+      data: {
+        orderId,
+        proofType,
+        imageUrl,
+        videoUrl,
       },
     });
   }
+
+  /* ---------------- RIDER FINAL CONFIRM ---------------- */
+
+  async riderConfirm(orderId: string, riderId: string) {
+    await this.prisma.$transaction(async (tx) => {
+      const offer = await tx.riderOffer.findFirst({
+        where: {
+          orderId,
+          riderId,
+          status: { in: ['ACCEPTED', 'BID'] },
+        },
+      });
+
+      if (!offer) {
+        throw new BadRequestException('No accepted offer');
+      }
+
+      await tx.riderOffer.update({
+        where: { id: offer.id },
+        data: { status: 'CONFIRMED' },
+      });
+
+      await tx.order.update({
+        where: { id: orderId },
+        data: {
+          riderId,
+          status: 'ASSIGNED',
+          amount: offer.bidPrice ?? undefined,
+        },
+      });
+    });
+  }
+
+  // CURD
 
   async findAll(userId?: string, role?: string) {
     if (role === 'RIDER') {
@@ -141,106 +336,6 @@ export class OrdersService {
       include: {
         customer: true,
         rider: true,
-      },
-    });
-  }
-
-  async acceptOrder(orderId: string, riderId: string) {
-    // Check if rider is restricted
-    const restriction = await this.prisma.restriction.findFirst({
-      where: {
-        userId: riderId,
-        restrictedUntil: { gte: new Date() },
-      },
-    });
-
-    if (restriction) {
-      throw new BadRequestException(
-        'You are currently restricted from accepting orders',
-      );
-    }
-    const checkOwner = await this.prisma.order.findUnique({
-      where: { id: orderId, customerId: riderId },
-    });
-    if (checkOwner) {
-      throw new BadRequestException('You are own this order');
-    }
-
-    return this.prisma.order.update({
-      where: { id: orderId },
-      data: {
-        riderId,
-        status: 'ACCEPTED',
-      },
-      include: {
-        customer: true,
-        rider: true,
-      },
-    });
-  }
-
-  async cancelOrder(
-    orderId: string,
-    userId: string,
-    cancelDto: CancelOrderDto,
-  ) {
-    const order = await this.findOne(orderId);
-
-    // Create cancellation log
-    await this.prisma.cancellationLog.create({
-      data: {
-        orderId,
-        userId,
-        reason: cancelDto.reason,
-      },
-    });
-
-    // Check for consecutive cancellations
-    const recentCancellations = await this.prisma.cancellationLog.findMany({
-      where: {
-        userId,
-        createdAt: {
-          gte: new Date(Date.now() - 24 * 60 * 60 * 1000), // Last 24 hours
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 3,
-    });
-
-    // If 3 consecutive cancellations, apply restriction
-    if (recentCancellations.length >= 3) {
-      const isRider = order.riderId === userId;
-      const restrictionDuration = isRider
-        ? 7 * 24 * 60 * 60 * 1000
-        : 24 * 60 * 60 * 1000; // 7 days for riders, 1 day for customers
-
-      await this.prisma.restriction.create({
-        data: {
-          userId,
-          reason: '3 consecutive cancellations',
-          restrictedUntil: new Date(Date.now() + restrictionDuration),
-        },
-      });
-    }
-
-    return this.prisma.order.update({
-      where: { id: orderId },
-      data: { status: 'CANCELLED' },
-    });
-  }
-
-  async addProof(
-    orderId: string,
-    proofType: string,
-    imageUrl?: string,
-    videoUrl?: string,
-  ) {
-    return this.prisma.orderProof.create({
-      data: {
-        orderId,
-        proofType,
-        imageUrl,
-        videoUrl,
       },
     });
   }

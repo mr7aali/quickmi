@@ -390,6 +390,7 @@ export const ModelName = {
   NationalId: 'NationalId',
   VehicleInformation: 'VehicleInformation',
   VehicleCategory: 'VehicleCategory',
+  RiderOffer: 'RiderOffer',
   Order: 'Order',
   UserVerification: 'UserVerification',
   MerchantProfile: 'MerchantProfile',
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "vehicleCategory" | "order" | "userVerification" | "merchantProfile" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "callSession" | "notification" | "rating"
+    modelProps: "user" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "vehicleCategory" | "riderOffer" | "order" | "userVerification" | "merchantProfile" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "callSession" | "notification" | "rating"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -863,6 +864,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.VehicleCategoryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.VehicleCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    RiderOffer: {
+      payload: Prisma.$RiderOfferPayload<ExtArgs>
+      fields: Prisma.RiderOfferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RiderOfferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RiderOfferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>
+        }
+        findFirst: {
+          args: Prisma.RiderOfferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RiderOfferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>
+        }
+        findMany: {
+          args: Prisma.RiderOfferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>[]
+        }
+        create: {
+          args: Prisma.RiderOfferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>
+        }
+        createMany: {
+          args: Prisma.RiderOfferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RiderOfferCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>[]
+        }
+        delete: {
+          args: Prisma.RiderOfferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>
+        }
+        update: {
+          args: Prisma.RiderOfferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>
+        }
+        deleteMany: {
+          args: Prisma.RiderOfferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RiderOfferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RiderOfferUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>[]
+        }
+        upsert: {
+          args: Prisma.RiderOfferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RiderOfferPayload>
+        }
+        aggregate: {
+          args: Prisma.RiderOfferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRiderOffer>
+        }
+        groupBy: {
+          args: Prisma.RiderOfferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RiderOfferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RiderOfferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RiderOfferCountAggregateOutputType> | number
         }
       }
     }
@@ -1943,6 +2018,19 @@ export const VehicleCategoryScalarFieldEnum = {
 export type VehicleCategoryScalarFieldEnum = (typeof VehicleCategoryScalarFieldEnum)[keyof typeof VehicleCategoryScalarFieldEnum]
 
 
+export const RiderOfferScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  riderId: 'riderId',
+  bidPrice: 'bidPrice',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RiderOfferScalarFieldEnum = (typeof RiderOfferScalarFieldEnum)[keyof typeof RiderOfferScalarFieldEnum]
+
+
 export const OrderScalarFieldEnum = {
   id: 'id',
   customerId: 'customerId',
@@ -2198,6 +2286,20 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
+ * Reference to a field of type 'RiderOfferStatus'
+ */
+export type EnumRiderOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RiderOfferStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RiderOfferStatus[]'
+ */
+export type ListEnumRiderOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RiderOfferStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -2311,6 +2413,7 @@ export type GlobalOmitConfig = {
   nationalId?: Prisma.NationalIdOmit
   vehicleInformation?: Prisma.VehicleInformationOmit
   vehicleCategory?: Prisma.VehicleCategoryOmit
+  riderOffer?: Prisma.RiderOfferOmit
   order?: Prisma.OrderOmit
   userVerification?: Prisma.UserVerificationOmit
   merchantProfile?: Prisma.MerchantProfileOmit
