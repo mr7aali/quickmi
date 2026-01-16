@@ -27,7 +27,21 @@ export class PaystackService {
   }
 
   // Initialize payment for wallet topup
-  async initializeWalletTopup(userId: string, amount: number, email: string) {
+  async initializeWalletTopup(
+    {
+      userId,
+      amount,
+      email,
+      orderId,
+    }: {
+      userId: string;
+      amount: number;
+      email: string;
+      orderId: string;
+    },
+    // amount?: number,
+    // email?: string,
+  ) {
     try {
       const reference = this.generateReference();
       const amountInKobo = Math.round(amount * 100); // Convert to kobo
@@ -42,6 +56,7 @@ export class PaystackService {
           metadata: {
             userId,
             type: 'WALLET_TOPUP',
+            orderId,
           },
         },
         {
@@ -56,6 +71,7 @@ export class PaystackService {
       await this.prisma.paystackTransaction.create({
         data: {
           userId,
+          orderId,
           reference,
           amount,
           status: 'pending',
