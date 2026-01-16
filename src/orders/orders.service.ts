@@ -358,8 +358,7 @@ export class OrdersService {
     });
   }
 
-  // CURD
-
+  // CURD OPERATIONS
   async findAll(userId?: string, role?: string) {
     if (role === 'RIDER') {
       return this.prisma.order.findMany({
@@ -436,5 +435,75 @@ export class OrdersService {
         videoUrl,
       },
     });
+  }
+  async findAllWithQuery(userId: string, role: string, query: any) {
+    const {
+      status,
+      orderType,
+      vehicleType,
+      category,
+      fromDate,
+      toDate,
+      sortBy = 'createdAt',
+      sortOrder = 'desc',
+      page = 1,
+      limit = 20,
+    } = query;
+
+    const skip = (page - 1) * limit;
+
+    /* ---------------- WHERE CLAUSE ---------------- */
+    const where: any = {};
+
+    // Role-based access
+    // if (role === 'CUSTOMER') {
+    //   where.customerId = userId;
+    // }
+
+    // if (role === 'RIDER') {
+    //   where.OR = [
+    //     { riderId: userId },
+    //     { riderId: null, status: 'WAITING_FOR_RIDER' },
+    //   ];
+    // }
+
+    // Filters
+    if (status) where.status = status;
+    if (orderType) where.orderType = orderType;
+    if (vehicleType) where.vehicleType = vehicleType;
+    if (category) where.category = category;
+
+    if (fromDate || toDate) {
+      where.createdAt = {};
+      if (fromDate) where.createdAt.gte = new Date(fromDate);
+      if (toDate) where.createdAt.lte = new Date(toDate);
+    }
+
+    /* ---------------- QUERY ---------------- */
+    const [data, total] = await this.prisma.$transaction([
+      this.prisma.order.findMany({
+        where,
+        // include: {
+        //   customer: true,
+        //   rider: true,
+        // },
+        orderBy: {
+          [sortBy]: sortOrder,
+        },
+        skip,
+        take: limit,
+      }),
+      this.prisma.order.count({ where }),
+    ]);
+
+    return {
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+      data,
+    };
   }
 }

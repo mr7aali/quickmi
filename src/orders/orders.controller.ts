@@ -9,6 +9,7 @@ import {
   Param,
   NotFoundException,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -17,13 +18,20 @@ import { UpdateOrderDto } from './dto/update-order.dto';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import type { JWTPayload } from 'src/@types/jwt';
+import { OrderQueryDto } from './dto/order-query.dto';
 // import type { JwtPayload } from 'src/auth/interfaces/jwt-payload.interface';
 
 @UseGuards(JwtAuthGuard)
 @Controller('orders')
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
-
+  @Get('query')
+  findAllByQury(
+    @CurrentUser() user: JWTPayload,
+    @Query() query: OrderQueryDto,
+  ) {
+    return this.ordersService.findAllWithQuery(user.sub, user.role, query);
+  }
   // ✅ GET ALL ORDERS (ROLE AWARE)
   @Get()
   findAll(@CurrentUser() user: any) {

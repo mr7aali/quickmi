@@ -58,10 +58,30 @@ export type RiderOffer = Prisma.RiderOfferModel
  */
 export type Order = Prisma.OrderModel
 /**
+ * Model PaystackTransaction
+ * 
+ */
+export type PaystackTransaction = Prisma.PaystackTransactionModel
+/**
+ * Model PaystackWebhookLog
+ * 
+ */
+export type PaystackWebhookLog = Prisma.PaystackWebhookLogModel
+/**
+ * Model WalletTransaction
+ * 
+ */
+export type WalletTransaction = Prisma.WalletTransactionModel
+/**
  * Model UserVerification
  * 
  */
 export type UserVerification = Prisma.UserVerificationModel
+/**
+ * Model Receipt
+ * 
+ */
+export type Receipt = Prisma.ReceiptModel
 /**
  * Model MerchantProfile
  * 
@@ -82,11 +102,6 @@ export type LiveTracking = Prisma.LiveTrackingModel
  * 
  */
 export type Wallet = Prisma.WalletModel
-/**
- * Model WalletTransaction
- * 
- */
-export type WalletTransaction = Prisma.WalletTransactionModel
 /**
  * Model CancellationLog
  * 

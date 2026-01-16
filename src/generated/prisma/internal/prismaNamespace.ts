@@ -392,12 +392,15 @@ export const ModelName = {
   VehicleCategory: 'VehicleCategory',
   RiderOffer: 'RiderOffer',
   Order: 'Order',
+  PaystackTransaction: 'PaystackTransaction',
+  PaystackWebhookLog: 'PaystackWebhookLog',
+  WalletTransaction: 'WalletTransaction',
   UserVerification: 'UserVerification',
+  Receipt: 'Receipt',
   MerchantProfile: 'MerchantProfile',
   OrderProof: 'OrderProof',
   LiveTracking: 'LiveTracking',
   Wallet: 'Wallet',
-  WalletTransaction: 'WalletTransaction',
   CancellationLog: 'CancellationLog',
   Restriction: 'Restriction',
   ChatMessage: 'ChatMessage',
@@ -419,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "vehicleCategory" | "riderOffer" | "order" | "userVerification" | "merchantProfile" | "orderProof" | "liveTracking" | "wallet" | "walletTransaction" | "cancellationLog" | "restriction" | "chatMessage" | "callSession" | "notification" | "rating"
+    modelProps: "user" | "riderProfile" | "drivingLicense" | "nationalId" | "vehicleInformation" | "vehicleCategory" | "riderOffer" | "order" | "paystackTransaction" | "paystackWebhookLog" | "walletTransaction" | "userVerification" | "receipt" | "merchantProfile" | "orderProof" | "liveTracking" | "wallet" | "cancellationLog" | "restriction" | "chatMessage" | "callSession" | "notification" | "rating"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1015,6 +1018,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PaystackTransaction: {
+      payload: Prisma.$PaystackTransactionPayload<ExtArgs>
+      fields: Prisma.PaystackTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaystackTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaystackTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.PaystackTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaystackTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.PaystackTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.PaystackTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.PaystackTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaystackTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.PaystackTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>
+        }
+        update: {
+          args: Prisma.PaystackTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaystackTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaystackTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaystackTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaystackTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.PaystackTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaystackTransaction>
+        }
+        groupBy: {
+          args: Prisma.PaystackTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaystackTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaystackTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaystackTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
+    PaystackWebhookLog: {
+      payload: Prisma.$PaystackWebhookLogPayload<ExtArgs>
+      fields: Prisma.PaystackWebhookLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaystackWebhookLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaystackWebhookLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>
+        }
+        findFirst: {
+          args: Prisma.PaystackWebhookLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaystackWebhookLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>
+        }
+        findMany: {
+          args: Prisma.PaystackWebhookLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>[]
+        }
+        create: {
+          args: Prisma.PaystackWebhookLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>
+        }
+        createMany: {
+          args: Prisma.PaystackWebhookLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaystackWebhookLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>[]
+        }
+        delete: {
+          args: Prisma.PaystackWebhookLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>
+        }
+        update: {
+          args: Prisma.PaystackWebhookLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaystackWebhookLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaystackWebhookLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaystackWebhookLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaystackWebhookLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaystackWebhookLogPayload>
+        }
+        aggregate: {
+          args: Prisma.PaystackWebhookLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePaystackWebhookLog>
+        }
+        groupBy: {
+          args: Prisma.PaystackWebhookLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaystackWebhookLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaystackWebhookLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaystackWebhookLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    WalletTransaction: {
+      payload: Prisma.$WalletTransactionPayload<ExtArgs>
+      fields: Prisma.WalletTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WalletTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WalletTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.WalletTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WalletTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.WalletTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.WalletTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.WalletTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WalletTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.WalletTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+        }
+        update: {
+          args: Prisma.WalletTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.WalletTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WalletTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WalletTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.WalletTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.WalletTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWalletTransaction>
+        }
+        groupBy: {
+          args: Prisma.WalletTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WalletTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WalletTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WalletTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
     UserVerification: {
       payload: Prisma.$UserVerificationPayload<ExtArgs>
       fields: Prisma.UserVerificationFieldRefs
@@ -1086,6 +1311,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserVerificationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserVerificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    Receipt: {
+      payload: Prisma.$ReceiptPayload<ExtArgs>
+      fields: Prisma.ReceiptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReceiptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReceiptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>
+        }
+        findFirst: {
+          args: Prisma.ReceiptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReceiptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>
+        }
+        findMany: {
+          args: Prisma.ReceiptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>[]
+        }
+        create: {
+          args: Prisma.ReceiptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>
+        }
+        createMany: {
+          args: Prisma.ReceiptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReceiptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>[]
+        }
+        delete: {
+          args: Prisma.ReceiptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>
+        }
+        update: {
+          args: Prisma.ReceiptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReceiptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReceiptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReceiptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReceiptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReceiptPayload>
+        }
+        aggregate: {
+          args: Prisma.ReceiptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReceipt>
+        }
+        groupBy: {
+          args: Prisma.ReceiptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReceiptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReceiptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReceiptCountAggregateOutputType> | number
         }
       }
     }
@@ -1382,80 +1681,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.WalletCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.WalletCountAggregateOutputType> | number
-        }
-      }
-    }
-    WalletTransaction: {
-      payload: Prisma.$WalletTransactionPayload<ExtArgs>
-      fields: Prisma.WalletTransactionFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.WalletTransactionFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.WalletTransactionFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
-        }
-        findFirst: {
-          args: Prisma.WalletTransactionFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.WalletTransactionFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
-        }
-        findMany: {
-          args: Prisma.WalletTransactionFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
-        }
-        create: {
-          args: Prisma.WalletTransactionCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
-        }
-        createMany: {
-          args: Prisma.WalletTransactionCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.WalletTransactionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
-        }
-        delete: {
-          args: Prisma.WalletTransactionDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
-        }
-        update: {
-          args: Prisma.WalletTransactionUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
-        }
-        deleteMany: {
-          args: Prisma.WalletTransactionDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.WalletTransactionUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.WalletTransactionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>[]
-        }
-        upsert: {
-          args: Prisma.WalletTransactionUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WalletTransactionPayload>
-        }
-        aggregate: {
-          args: Prisma.WalletTransactionAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateWalletTransaction>
-        }
-        groupBy: {
-          args: Prisma.WalletTransactionGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.WalletTransactionGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.WalletTransactionCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.WalletTransactionCountAggregateOutputType> | number
         }
       }
     }
@@ -1953,7 +2178,11 @@ export const UserScalarFieldEnum = {
   profileImag: 'profileImag',
   profileImagPid: 'profileImagPid',
   refreshTokenHash: 'refreshTokenHash',
-  email: 'email'
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  homeAddress: 'homeAddress',
+  workAddress: 'workAddress'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -2045,12 +2274,59 @@ export const OrderScalarFieldEnum = {
   dropLng: 'dropLng',
   scheduledTime: 'scheduledTime',
   status: 'status',
-  amount: 'amount',
+  fareAmount: 'fareAmount',
+  payableAmount: 'payableAmount',
   createdAt: 'createdAt',
-  orderType: 'orderType'
+  orderType: 'orderType',
+  whoPay: 'whoPay',
+  aditonalInfo: 'aditonalInfo',
+  distance: 'distance'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const PaystackTransactionScalarFieldEnum = {
+  orderId: 'orderId',
+  userId: 'userId',
+  reference: 'reference',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  paymentChannel: 'paymentChannel',
+  authorizationCode: 'authorizationCode',
+  paystackResponse: 'paystackResponse',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaystackTransactionScalarFieldEnum = (typeof PaystackTransactionScalarFieldEnum)[keyof typeof PaystackTransactionScalarFieldEnum]
+
+
+export const PaystackWebhookLogScalarFieldEnum = {
+  id: 'id',
+  event: 'event',
+  data: 'data',
+  processed: 'processed',
+  createdAt: 'createdAt'
+} as const
+
+export type PaystackWebhookLogScalarFieldEnum = (typeof PaystackWebhookLogScalarFieldEnum)[keyof typeof PaystackWebhookLogScalarFieldEnum]
+
+
+export const WalletTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  orderId: 'orderId',
+  type: 'type',
+  amount: 'amount',
+  reference: 'reference',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type WalletTransactionScalarFieldEnum = (typeof WalletTransactionScalarFieldEnum)[keyof typeof WalletTransactionScalarFieldEnum]
 
 
 export const UserVerificationScalarFieldEnum = {
@@ -2063,6 +2339,18 @@ export const UserVerificationScalarFieldEnum = {
 } as const
 
 export type UserVerificationScalarFieldEnum = (typeof UserVerificationScalarFieldEnum)[keyof typeof UserVerificationScalarFieldEnum]
+
+
+export const ReceiptScalarFieldEnum = {
+  orderId: 'orderId',
+  baseFare: 'baseFare',
+  distanceFare: 'distanceFare',
+  timeFare: 'timeFare',
+  discount: 'discount',
+  totalFare: 'totalFare'
+} as const
+
+export type ReceiptScalarFieldEnum = (typeof ReceiptScalarFieldEnum)[keyof typeof ReceiptScalarFieldEnum]
 
 
 export const MerchantProfileScalarFieldEnum = {
@@ -2104,20 +2392,6 @@ export const WalletScalarFieldEnum = {
 } as const
 
 export type WalletScalarFieldEnum = (typeof WalletScalarFieldEnum)[keyof typeof WalletScalarFieldEnum]
-
-
-export const WalletTransactionScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  orderId: 'orderId',
-  type: 'type',
-  amount: 'amount',
-  reference: 'reference',
-  status: 'status',
-  createdAt: 'createdAt'
-} as const
-
-export type WalletTransactionScalarFieldEnum = (typeof WalletTransactionScalarFieldEnum)[keyof typeof WalletTransactionScalarFieldEnum]
 
 
 export const CancellationLogScalarFieldEnum = {
@@ -2200,6 +2474,21 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -2214,6 +2503,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -2296,6 +2594,20 @@ export type EnumRiderOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'RiderOfferStatus[]'
  */
 export type ListEnumRiderOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RiderOfferStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2415,12 +2727,15 @@ export type GlobalOmitConfig = {
   vehicleCategory?: Prisma.VehicleCategoryOmit
   riderOffer?: Prisma.RiderOfferOmit
   order?: Prisma.OrderOmit
+  paystackTransaction?: Prisma.PaystackTransactionOmit
+  paystackWebhookLog?: Prisma.PaystackWebhookLogOmit
+  walletTransaction?: Prisma.WalletTransactionOmit
   userVerification?: Prisma.UserVerificationOmit
+  receipt?: Prisma.ReceiptOmit
   merchantProfile?: Prisma.MerchantProfileOmit
   orderProof?: Prisma.OrderProofOmit
   liveTracking?: Prisma.LiveTrackingOmit
   wallet?: Prisma.WalletOmit
-  walletTransaction?: Prisma.WalletTransactionOmit
   cancellationLog?: Prisma.CancellationLogOmit
   restriction?: Prisma.RestrictionOmit
   chatMessage?: Prisma.ChatMessageOmit

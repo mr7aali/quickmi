@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Order" ADD COLUMN     "whoPay" TEXT NOT NULL DEFAULT 'SENDER';

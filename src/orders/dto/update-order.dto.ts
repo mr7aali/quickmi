@@ -1,11 +1,11 @@
-import { IsOptional, IsString } from "class-validator"
+import { IsOptional, IsString } from 'class-validator';
 
 export class UpdateOrderDto {
   @IsOptional()
   @IsString()
-  status?: string // 'PENDING' | 'ACCEPTED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
+  status?: string; // 'PENDING' | 'ACCEPTED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
 
   @IsOptional()
   @IsString()
-  riderId?: string
+  riderId?: string;
 }
