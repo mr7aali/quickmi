@@ -71,7 +71,7 @@ export class OrdersService {
       data: {
         customerId,
         ...dto,
-        amount,
+        fareAmount: amount,
         status: 'WAITING_FOR_RIDER',
       },
     });
@@ -79,7 +79,7 @@ export class OrdersService {
     this.gateway.notifyUser(customerId, 'order:created', {
       orderId: order.id,
       status: order.status,
-      amount: order.amount,
+      amount: order.fareAmount,
     });
     await this.rotateRider(order.id);
     return order;
@@ -337,7 +337,8 @@ export class OrdersService {
         data: {
           riderId,
           status: 'ASSIGNED',
-          amount: offer.bidPrice ?? undefined,
+          // amount: offer.bidPrice ?? undefined,
+          payableAmount: offer.bidPrice ?? undefined,
         },
       });
 
