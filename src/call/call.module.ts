@@ -9,5 +9,6 @@ import { PrismaModule } from 'src/prisma/prisma.module';
 @Module({
   imports: [PrismaModule],
   providers: [CallGateway, CallService, PrismaService],
+  exports: [CallGateway, CallService], // ← MUST EXPORT BOTH
 })
 export class CallModule {}
