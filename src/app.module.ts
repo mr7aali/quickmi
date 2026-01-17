@@ -20,6 +20,7 @@ import { DrivingLicenseModule } from './driving-license/driving-license.module';
 import { VehicleInformationModule } from './vehicle-info/vehicle-information.module';
 import { NationalIdModule } from './national-id/national-id.module';
 import { CallModule } from './call/call.module';
+import { PaystackModule } from './paystack/paystack.module';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { CallModule } from './call/call.module';
     VehicleInformationModule,
     NationalIdModule,
     CallModule,
+    PaystackModule,
   ],
   controllers: [AppController],
   providers: [AppService],

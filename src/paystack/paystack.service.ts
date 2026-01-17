@@ -68,19 +68,23 @@ export class PaystackService {
       );
 
       // Save transaction to database
-      await this.prisma.paystackTransaction.create({
-        data: {
-          userId,
-          orderId,
-          reference,
-          amount,
-          status: 'pending',
-          paystackResponse: response.data,
-          metadata: {
-            type: 'WALLET_TOPUP',
+      try {
+        await this.prisma.paystackTransaction.create({
+          data: {
+            userId,
+            orderId,
+            reference,
+            amount,
+            status: 'pending',
+            paystackResponse: response.data,
+            metadata: {
+              type: 'WALLET_TOPUP',
+            },
           },
-        },
-      });
+        });
+      } catch (err) {
+        console.log('Error saving transaction:', err);
+      }
 
       return {
         authorizationUrl: response.data.data.authorization_url,
@@ -88,6 +92,7 @@ export class PaystackService {
         reference,
       };
     } catch (error) {
+      console.log(error);
       throw new InternalServerErrorException(
         'Failed to initialize payment: ' + error.message,
       );
