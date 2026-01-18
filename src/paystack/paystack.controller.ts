@@ -10,22 +10,22 @@ import {
   Param,
   Headers,
   UseGuards,
-  Req,
 } from '@nestjs/common';
 import { PaystackService } from './paystack.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-
+import { CurrentUser } from 'src/common/decorators/current-user.decorator';
+@UseGuards(JwtAuthGuard)
 @Controller('payment')
 export class PaystackController {
   constructor(private paystackService: PaystackService) {}
 
   @Post('wallet/topup')
-  @UseGuards(JwtAuthGuard)
   async topupWallet(
-    @Req() req,
     @Body() body: { amount: number; email: string; orderId: string },
+    @CurrentUser() user,
   ) {
-    const userId = req.user.id;
+    const userId = user.sub as string;
+
     return this.paystackService.initializeWalletTopup({
       amount: body.amount,
       email: body.email,
@@ -35,18 +35,19 @@ export class PaystackController {
   }
 
   @Post('order/initialize')
-  @UseGuards(JwtAuthGuard)
   async initializeOrderPayment(
-    @Req() req,
+    @CurrentUser() user,
     @Body() body: { orderId: string; amount: number; email: string },
   ) {
-    const userId = req.user.id;
-    return this.paystackService.initializeOrderPayment(
-      userId,
-      body.orderId,
-      body.amount,
-      body.email,
-    );
+    const userId = user.sub as string;
+
+    console.log(userId, 'userId');
+    return this.paystackService.initializeOrderPayment({
+      userId: userId,
+      orderId: body.orderId,
+      amount: body.amount,
+      email: body.email,
+    });
   }
 
   @Get('verify/:reference')
@@ -64,8 +65,8 @@ export class PaystackController {
 
   @Get('transactions')
   @UseGuards(JwtAuthGuard)
-  async getUserTransactions(@Req() req) {
-    const userId = req.user.id;
+  async getUserTransactions(@CurrentUser() user) {
+    const userId = user.sub as string;
     return this.paystackService.getUserTransactions(userId);
   }
 
@@ -73,5 +74,10 @@ export class PaystackController {
   @UseGuards(JwtAuthGuard)
   async getTransaction(@Param('reference') reference: string) {
     return this.paystackService.getTransaction(reference);
+  }
+
+  @Get('transaction/all')
+  async getAllTransaction() {
+    return this.paystackService.getAllTransaction();
   }
 }

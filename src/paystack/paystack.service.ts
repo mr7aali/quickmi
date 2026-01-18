@@ -27,21 +27,17 @@ export class PaystackService {
   }
 
   // Initialize payment for wallet topup
-  async initializeWalletTopup(
-    {
-      userId,
-      amount,
-      email,
-      orderId,
-    }: {
-      userId: string;
-      amount: number;
-      email: string;
-      orderId: string;
-    },
-    // amount?: number,
-    // email?: string,
-  ) {
+  async initializeWalletTopup({
+    userId,
+    amount,
+    email,
+    orderId,
+  }: {
+    userId: string;
+    amount: number;
+    email: string;
+    orderId: string;
+  }) {
     try {
       const reference = this.generateReference();
       const amountInKobo = Math.round(amount * 100); // Convert to kobo
@@ -68,23 +64,19 @@ export class PaystackService {
       );
 
       // Save transaction to database
-      try {
-        await this.prisma.paystackTransaction.create({
-          data: {
-            userId,
-            orderId,
-            reference,
-            amount,
-            status: 'pending',
-            paystackResponse: response.data,
-            metadata: {
-              type: 'WALLET_TOPUP',
-            },
+      await this.prisma.paystackTransaction.create({
+        data: {
+          userId,
+          orderId,
+          reference,
+          amount,
+          status: 'pending',
+          paystackResponse: response.data,
+          metadata: {
+            type: 'WALLET_TOPUP',
           },
-        });
-      } catch (err) {
-        console.log('Error saving transaction:', err);
-      }
+        },
+      });
 
       return {
         authorizationUrl: response.data.data.authorization_url,
@@ -100,12 +92,17 @@ export class PaystackService {
   }
 
   // Initialize payment for order
-  async initializeOrderPayment(
-    userId: string,
-    orderId: string,
-    amount: number,
-    email: string,
-  ) {
+  async initializeOrderPayment({
+    userId,
+    orderId,
+    amount,
+    email,
+  }: {
+    userId: string;
+    orderId: string;
+    amount: number;
+    email: string;
+  }) {
     try {
       const reference = this.generateReference();
       const amountInKobo = Math.round(amount * 100);
@@ -318,6 +315,10 @@ export class PaystackService {
     });
   }
 
+  // Get transaction by reference
+  async getAllTransaction() {
+    return this.prisma.paystackTransaction.findMany({});
+  }
   // Get user transactions
   async getUserTransactions(userId: string) {
     return this.prisma.paystackTransaction.findMany({
