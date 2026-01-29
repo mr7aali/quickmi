@@ -1,98 +1,287 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Multi-Service Delivery & Logistics Platform
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A comprehensive NestJS backend application for a multi-service delivery and logistics platform that connects customers, riders, and merchants for on-demand and scheduled delivery services.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Overview
 
-## Description
+This platform enables seamless coordination between three primary user types:
+- **Customers**: Place orders for delivery services
+- **Riders**: Fulfill delivery orders and earn through a wallet system
+- **Merchants**: Manage their business and delivery needs
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+The system supports multiple delivery categories, real-time tracking, integrated wallet payments, proof of delivery, and comprehensive user verification.
 
-## Project setup
+## Core Features
+
+### 1. User Management & Authentication
+- **Multi-Role System**: Support for customers, riders, and merchants
+- **User Verification**: Document-based verification system with multiple verification types
+- **Account Security**: User blocking capabilities and account restrictions
+- **Profile Management**: Role-specific profiles (Rider profiles with vehicle info, Merchant business profiles)
+
+### 2. Rider Management
+- **Rider Types**: Support for different rider categories (bike, car, truck, etc.)
+- **Online/Offline Status**: Real-time availability tracking
+- **Rating System**: Performance-based rating system
+- **Vehicle Information**: Vehicle registration and tracking
+
+### 3. Order Management
+- **Multi-Category Orders**: Support for various order types and categories
+- **Scheduled Deliveries**: Support for both immediate and scheduled orders
+- **Location Tracking**: Precise pickup and dropoff coordinates (lat/lng)
+- **Order Status Workflow**: Complete order lifecycle management
+- **Order Proofs**: Image and video proof of pickup/delivery
+- **Order Assignment**: Automatic or manual rider assignment
+
+### 4. Real-Time Tracking
+- **Live GPS Tracking**: Real-time location updates for active orders
+- **Location History**: Track rider movement during delivery
+- **ETA Calculations**: Estimated time of arrival updates
+
+### 5. Wallet & Payment System
+- **Digital Wallets**: Individual wallet for each user
+- **Transaction Management**: Complete transaction history and tracking
+- **Multiple Transaction Types**: Credits, debits, refunds, earnings
+- **Order-Linked Payments**: Automatic payment processing for orders
+- **Transaction References**: External payment gateway integration support
+- **Balance Management**: Real-time balance updates
+
+### 6. Communication System
+- **Order-Based Chat**: Real-time messaging between customers and riders
+- **Message History**: Complete conversation logs per order
+- **Notification System**: Push notifications for order updates, messages, and system alerts
+- **Read Status Tracking**: Track notification read status
+
+### 7. Quality Assurance
+- **Dual Rating System**: Customers rate riders, riders rate customers
+- **Review Comments**: Detailed feedback with each rating
+- **Rating Analytics**: Track user ratings over time
+- **Service Quality Monitoring**: Identify and reward top performers
+
+### 8. Compliance & Safety
+- **Cancellation Tracking**: Log all order cancellations with reasons
+- **User Restrictions**: Temporary or permanent user restrictions
+- **Restriction Management**: Time-based restriction enforcement
+- **Violation Tracking**: Monitor user behavior and enforce policies
+
+### 9. Proof of Service
+- **Photo Documentation**: Image capture at pickup and delivery
+- **Video Recording**: Video proof for high-value deliveries
+- **Timestamped Records**: Automatic timestamp on all proofs
+- **Proof Types**: Multiple proof categories (pickup, delivery, damage, etc.)
+
+## Technical Architecture
+
+### Tech Stack
+- **Framework**: NestJS 11 (TypeScript)
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: JWT (Passport)
+- **Real-Time**: WebSockets for live tracking and chat
+- **File Storage**: Cloudinary for images and videos
+- **Validation**: class-validator, class-transformer
+- **Password Hashing**: bcrypt
+- **Geolocation**: PostGIS extension for spatial queries
+
+### Database Schema Highlights
+
+#### Core Entities
+- **Users**: Centralized user management (id, role, full_name, phone, verification status)
+- **User Verifications**: KYC/document verification (verification_type, document_url, status)
+- **Rider Profiles**: Rider-specific data (rider_type, vehicle_number, online status, rating)
+- **Merchant Profiles**: Business information (business_name, approval status)
+
+#### Order Management
+- **Orders**: Complete order lifecycle (pickup/dropoff addresses, coordinates, status, amount)
+- **Order Proofs**: Multimedia evidence (proof_type, image_url, video_url)
+- **Live Tracking**: Real-time GPS coordinates (lat, lng, updated_at)
+
+#### Financial System
+- **Wallets**: User balance management
+- **Wallet Transactions**: Transaction ledger (type, amount, reference, status)
+
+#### Communication & Feedback
+- **Chat Messages**: Order-based messaging
+- **Notifications**: System and order notifications
+- **Ratings**: Bidirectional rating system
+
+#### Compliance
+- **Cancellation Logs**: Audit trail for cancellations
+- **Restrictions**: User restriction management
+
+## Key Use Cases
+
+### For Customers
+1. Place on-demand or scheduled delivery orders
+2. Track deliveries in real-time
+3. Communicate with riders through in-app chat
+4. Rate and review service quality
+5. Manage wallet balance and view transaction history
+6. Receive notifications for order updates
+
+### For Riders
+1. Toggle online/offline status
+2. Receive and accept delivery requests
+3. Navigate to pickup and dropoff locations
+4. Upload proof of pickup and delivery
+5. Earn money through completed deliveries
+6. Rate customers
+7. Track earnings and wallet balance
+8. Communicate with customers
+
+### For Merchants
+1. Manage business profile
+2. Place bulk delivery orders
+3. Track multiple deliveries
+4. Manage payments and invoices
+
+### For Administrators
+1. Verify user documents and approve accounts
+2. Monitor order flow and system health
+3. Handle disputes and cancellations
+4. Enforce restrictions on violating users
+5. Analyze platform metrics and performance
+
+
+## Security Features
+
+- JWT-based authentication with access and refresh tokens
+- Role-based access control (RBAC)
+- Phone number verification
+- Document verification for riders and merchants
+- Encrypted password storage
+- Rate limiting on sensitive endpoints
+- Input validation and sanitization
+- SQL injection protection via Prisma ORM
+- XSS protection
+- CORS configuration
+
+## Real-Time Features
+
+- Live order tracking via WebSockets
+- Real-time chat messaging
+- Push notifications
+- Rider location updates
+- Order status changes broadcast
+
+## Business Logic
+
+### Order Workflow
+1. Customer creates order with pickup/dropoff details
+2. System finds available riders based on location and type
+3. Rider accepts order
+4. Rider navigates to pickup location
+5. Rider uploads pickup proof
+6. Real-time tracking begins
+7. Rider delivers to dropoff location
+8. Rider uploads delivery proof
+9. Payment processed from customer to rider
+10. Both parties rate each other
+
+### Wallet System
+- Automatic deduction from customer wallet on order placement
+- Automatic credit to rider wallet on order completion
+- Commission deduction for platform (configurable)
+- Refund processing for cancelled orders
+- Withdrawal requests for riders
+
+### Restriction System
+- Automatic restrictions for excessive cancellations
+- Manual restrictions by admin for policy violations
+- Time-based restriction expiry
+- Restriction escalation for repeat offenders
+
+## Scalability Considerations
+
+- Database indexing on frequently queried fields (user_id, order_id, status, created_at)
+- Geospatial indexing for location-based queries
+- Caching layer for frequently accessed data (Redis)
+- Message queue for asynchronous tasks (Bull/RabbitMQ)
+- CDN for static assets and proof images
+- Horizontal scaling support
+- Database read replicas for reporting queries
+
+## Future Enhancements
+
+- AI-based rider assignment optimization
+- Dynamic pricing based on demand
+- Multi-language support
+- Referral and rewards program
+- Subscription plans for frequent users
+- Analytics dashboard for merchants
+- Route optimization
+- Weather-based adjustments
+- Insurance integration
+- Corporate accounts for businesses
+- API for third-party integrations
+
+## Installation & Setup
 
 ```bash
-$ yarn install
+# Clone the repository
+git clone <repository-url>
+cd delivery-platform
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env
+
+# Generate Prisma Client
+npx prisma generate
+
+# Run migrations
+npx prisma migrate dev
+
+# Start development server
+npm run start:dev
 ```
 
-## Compile and run the project
+## Environment Variables
+
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/delivery_db?schema=public"
+JWT_ACCESS_SECRET=your-secret-key
+JWT_REFRESH_SECRET=your-refresh-secret
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
+TWILIO_ACCOUNT_SID=your-twilio-sid
+TWILIO_AUTH_TOKEN=your-twilio-token
+REDIS_URL=redis://localhost:6379
+PORT=3000
+```
+
+## Database Migrations
 
 ```bash
-# development
-$ yarn run start
+# Create a new migration
+npx prisma migrate dev --name migration_name
 
-# watch mode
-$ yarn run start:dev
+# Apply migrations
+npx prisma migrate deploy
 
-# production mode
-$ yarn run start:prod
+# Reset database (development only)
+npx prisma migrate reset
 ```
 
-## Run tests
+## Testing
 
 ```bash
-# unit tests
-$ yarn run test
+# Unit tests
+npm run test
 
-# e2e tests
-$ yarn run test:e2e
+# E2E tests
+npm run test:e2e
 
-# test coverage
-$ yarn run test:cov
+# Test coverage
+npm run test:cov
 ```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ yarn install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+UNLICENSED
+
+---
+
+**Note**: This is a production-ready platform designed for high scalability, reliability, and user experience. The architecture supports multiple deployment strategies including monolithic, microservices, or serverless approaches.
